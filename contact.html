@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — CodeVolt</title>
+<meta name="description" content="Start a project with Aditya. WhatsApp, email or send the form.">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-screen-label="Contact">
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas class="scene" id="scene"></canvas>
+<div class="grain"></div>
+<div class="volt-loader" id="voltLoader" aria-hidden="true">
+  <div class="vl-core">
+    <svg class="vl-bolt" viewBox="0 0 24 24" fill="none"><path d="M13.5 2 5 13.2h5.2L9 22l9.6-12.2h-5.4L15 2z"/></svg>
+    <div class="vl-track"><span class="vl-charge"></span></div>
+    <div class="vl-label">Charging <b>CodeVolt</b></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <defs><linearGradient id="cvGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d7eff"/><stop offset="1" stop-color="#46e0ff"/></linearGradient></defs>
+          <path class="mk-ring" d="M16 2.4 27.8 9.2V22.8L16 29.6 4.2 22.8V9.2Z" fill="none" stroke="url(#cvGrad)" stroke-width="1.3" opacity=".45"/>
+          <path class="mk-hex" d="M16 5 25.5 10.5V21.5L16 27 6.5 21.5V10.5Z" fill="none" stroke="url(#cvGrad)" stroke-width="2" stroke-linejoin="round"/>
+          <path class="mk-bolt" d="M18.3 8 11 17.4h4.1L13.5 24 21.2 13.9h-4.2L18.3 8z" fill="url(#cvGrad)"/>
+        </svg>
+      </span>
+      <span class="logo-word">CODE<span class="lt">VOLT</span></span>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#form"><span>Start a Project</span></a>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="index.html"><span>01</span>Home</a>
+  <a href="work.html"><span>02</span>Work</a>
+  <a href="services.html"><span>03</span>Services</a>
+  <a href="contact.html"><span>04</span>Contact</a>
+</nav>
+
+<main class="shell">
+
+<!-- PAGE HEAD -->
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumb reveal"><span class="text-teal">Contact</span> / Let's talk</div>
+    <h1 class="reveal d1">LET'S<br>SHIP IT.</h1>
+    <p class="lead reveal d2">Tell me a little about your project and I'll reply within one business day — usually sooner. Whatever you're building, CodeVolt can wire it up fast. Prefer to chat first? WhatsApp me directly.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section-pad" id="form" style="padding-top:1.5rem;">
+  <div class="wrap contact-grid">
+
+    <!-- FORM -->
+    <form class="contact-form reveal" id="projForm" novalidate>
+      <div class="field-row">
+        <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" placeholder="e.g. Rahul Mehta" required></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@business.com" required></div>
+      </div>
+
+      <div class="field">
+        <label>What do you need? (tap any)</label>
+        <div class="chips" id="chips">
+          <span class="chip">Business Website</span>
+          <span class="chip">Ordering System</span>
+          <span class="chip">Inventory</span>
+          <span class="chip">AI Chatbot</span>
+          <span class="chip">AI Automation</span>
+          <span class="chip">Data / Pipelines</span>
+          <span class="chip">Consulting</span>
+          <span class="chip">Not sure yet</span>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="budget">Budget</label>
+          <select id="budget" name="budget">
+            <option value="">Select a range</option>
+            <option>Under &#8377;25k</option>
+            <option>&#8377;25k – &#8377;60k</option>
+            <option>&#8377;60k – &#8377;1.5L</option>
+            <option>&#8377;1.5L+</option>
+            <option>Hourly / Retainer</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="timeline">Timeline</label>
+          <select id="timeline" name="timeline">
+            <option value="">Select</option>
+            <option>ASAP</option>
+            <option>2–4 weeks</option>
+            <option>1–2 months</option>
+            <option>Just exploring</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field"><label for="msg">Tell me about it</label><textarea id="msg" name="msg" placeholder="What are you building, and what's the goal?"></textarea></div>
+
+      <button class="btn btn-primary" type="submit" style="justify-content:center;"><span>Send project brief</span></button>
+      <div class="form-ok" id="formOk">Thanks — your brief is ready to send. I'll get back to you within a day. (Demo form: hook this up to your email or WhatsApp.)</div>
+      <p class="form-note">By sending you agree to be contacted about your enquiry. No spam, ever.</p>
+    </form>
+
+    <!-- SIDE -->
+    <aside class="contact-side reveal d1">
+      <a class="contact-card wa" href="https://wa.me/919999999999" target="_blank" rel="noopener">
+        <span class="cc-label">Fastest reply</span>
+        <span class="cc-val">WhatsApp</span>
+        <span class="cc-sub">+91 99999 99999 — message me directly, day or night.</span>
+      </a>
+      <a class="contact-card" href="mailto:hello@codevolt.dev">
+        <span class="cc-label">Email</span>
+        <span class="cc-val" style="color:var(--teal);">hello@codevolt.dev</span>
+        <span class="cc-sub">Best for detailed briefs and documents.</span>
+      </a>
+      <div class="contact-card">
+        <span class="cc-label">Based in</span>
+        <span class="cc-val">India &middot; IST</span>
+        <span class="cc-sub">Working with clients across India and remote startups worldwide.</span>
+      </div>
+      <div class="contact-card">
+        <span class="cc-label">Availability</span>
+        <span class="cc-val" style="font-size:1.3rem;"><span class="avail"><span class="dot"></span>2 slots for July</span></span>
+        <span class="cc-sub">Booking projects starting next month.</span>
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-pad" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">FAQ</div>
+      <h2>GOOD<br>QUESTIONS.</h2>
+    </div>
+    <div class="faq reveal">
+      <div class="faq-item">
+        <button class="faq-q"><span>How much will my project cost?</span><span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>It depends on scope, but every project gets a fixed quote after a free first call — no hourly surprises. Websites start around &#8377;18k, business systems around &#8377;45k, and AI automations around &#8377;40k. You'll always know the number before we begin.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>How long does it take?</span><span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Most websites ship in 1–2 weeks and business systems or AI builds in 3–5 weeks. You get a live link to follow progress daily, so you're never left guessing.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Do you work with small businesses or just startups?</span><span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Both — and that's the point. A restaurant in Pune and a Series-A startup get the same senior attention. I'll always explain things in plain language, no jargon.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>What happens after launch?</span><span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Every project includes 30 days of support and full handoff docs. After that, you can hire me on a monthly retainer for updates, monitoring and new features — or take it fully in-house.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Can you take over an existing project?</span><span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Yes. I regularly pick up half-finished builds, fix broken automations or add an AI layer to something you already run. Send me what you have and I'll tell you honestly what's worth keeping.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3 class="h-display">LET'S SHIP<br>SOMETHING FAST.</h3>
+        <a class="footer-mail" href="mailto:hello@codevolt.dev">hello@codevolt.dev</a>
+      </div>
+      <div>
+        <div class="col-title">Navigate</div>
+        <ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul>
+      </div>
+      <div>
+        <div class="col-title">Elsewhere</div>
+        <ul><li><a href="https://wa.me/919999999999" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#">GitHub</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">X / Twitter</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year></span> CodeVolt &middot; Studio by Aditya</span>
+      <span>Designed &amp; built in India</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="assets/scene.js"></script>
+<script>
+  if (window.initScene) window.initScene(document.getElementById('scene'), { mode: 'light', heroX: 3.6 });
+</script>
+<script src="assets/site.js"></script>
+<script>
+  // chips toggle
+  document.getElementById('chips').addEventListener('click', (e) => {
+    if (e.target.classList.contains('chip')) e.target.classList.toggle('on');
+  });
+  // form submit (demo)
+  document.getElementById('projForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('formOk').classList.add('show');
+  });
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach((q) => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const ans = q.nextElementSibling;
+      const open = item.classList.toggle('open');
+      ans.style.maxHeight = open ? ans.scrollHeight + 'px' : '0';
+    });
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="assets/supabase-client.js"></script>
+<script src="assets/dynamic.js"></script>
+</body>
+</html>

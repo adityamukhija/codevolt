@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — MAISON NOIR</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-logo">MAISON NOIR</div>
+    <div class="loader-line"></div>
+  </div>
+
+  <!-- CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" id="navbar">
+    <a href="index.html" class="nav-logo">MAISON <span>NOIR</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Collections</a></li>
+      <li><a href="products.html?cat=women">Women</a></li>
+      <li><a href="products.html?cat=men">Men</a></li>
+      <li><a href="stores.html">Boutiques</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <span class="nav-icon"><i class="fas fa-search"></i></span>
+      <span class="nav-icon"><i class="fas fa-user"></i></span>
+      <span class="nav-icon">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="badge">3</span>
+      </span>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- PRODUCT DETAIL -->
+  <div class="product-detail">
+    <div class="product-gallery">
+      <div class="product-gallery-main">
+        <img id="mainProductImage" src="" alt="Product">
+      </div>
+    </div>
+    <div class="product-detail-info" style="padding-top: 6rem;">
+      <div class="product-detail-breadcrumb">
+        <a href="index.html">Home</a> / <a href="products.html">Collections</a> / <span id="breadcrumbCurrent">Product</span>
+      </div>
+      <div class="product-detail-brand" id="productDetailBrand">MAISON NOIR</div>
+      <h1 class="product-detail-name" id="productDetailName">Product Name</h1>
+      <div class="product-detail-price" id="productDetailPrice">€0</div>
+      <p class="product-detail-desc" id="productDetailDesc">Product description.</p>
+
+      <div class="size-selector">
+        <label>Select Size</label>
+        <div class="sizes">
+          <button class="size-btn">XS</button>
+          <button class="size-btn active">S</button>
+          <button class="size-btn">M</button>
+          <button class="size-btn">L</button>
+          <button class="size-btn">XL</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 1.5rem;">
+        <label style="font-family: var(--font-sans); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pearl); display: block; margin-bottom: 0.8rem;">Quantity</label>
+        <div style="display: flex; align-items: center; gap: 1rem; border: 1px solid var(--smoke); width: fit-content;">
+          <button onclick="updateQty(-1)" style="width: 40px; height: 40px; background: transparent; border: none; color: var(--pearl); font-size: 1.2rem; cursor: pointer;">−</button>
+          <span id="qty" style="font-family: var(--font-sans); font-size: 0.9rem; color: var(--ivory); min-width: 20px; text-align: center;">1</span>
+          <button onclick="updateQty(1)" style="width: 40px; height: 40px; background: transparent; border: none; color: var(--pearl); font-size: 1.2rem; cursor: pointer;">+</button>
+        </div>
+      </div>
+
+      <div class="detail-buttons">
+        <button class="btn btn-primary" onclick="this.innerHTML='<span>Added to Bag ✓</span>'"><span>Add to Bag</span></button>
+        <button class="btn btn-outline"><i class="far fa-heart"></i>&nbsp; Wishlist</button>
+      </div>
+
+      <div style="margin-top: 3rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 2rem;">
+        <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--ash); font-family: var(--font-sans); font-size: 0.7rem; letter-spacing: 0.1em;">
+            <i class="fas fa-shipping-fast" style="color: var(--gold);"></i> Complimentary Shipping
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--ash); font-family: var(--font-sans); font-size: 0.7rem; letter-spacing: 0.1em;">
+            <i class="fas fa-undo" style="color: var(--gold);"></i> 30-Day Returns
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--ash); font-family: var(--font-sans); font-size: 0.7rem; letter-spacing: 0.1em;">
+            <i class="fas fa-gift" style="color: var(--gold);"></i> Gift Packaging
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCORDION -->
+      <div style="margin-top: 2rem;">
+        <details style="border-top: 1px solid rgba(255,255,255,0.05); padding: 1rem 0;">
+          <summary style="font-family: var(--font-sans); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pearl); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+            Product Details <span>+</span>
+          </summary>
+          <p style="margin-top: 1rem; color: var(--ash); font-size: 0.9rem; line-height: 1.8;">
+            Expertly crafted in our Italian atelier using the finest materials. Each piece undergoes 27 quality checks before leaving our workshop. Dry clean recommended. Made in Italy.
+          </p>
+        </details>
+        <details style="border-top: 1px solid rgba(255,255,255,0.05); padding: 1rem 0;">
+          <summary style="font-family: var(--font-sans); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pearl); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+            Shipping & Returns <span>+</span>
+          </summary>
+          <p style="margin-top: 1rem; color: var(--ash); font-size: 0.9rem; line-height: 1.8;">
+            Complimentary express shipping on all orders. Returns accepted within 30 days of delivery in original packaging. Contact our concierge team for assistance.
+          </p>
+        </details>
+        <details style="border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); padding: 1rem 0;">
+          <summary style="font-family: var(--font-sans); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pearl); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+            Size Guide <span>+</span>
+          </summary>
+          <p style="margin-top: 1rem; color: var(--ash); font-size: 0.9rem; line-height: 1.8;">
+            XS: EU 34 / US 0–2 · S: EU 36 / US 4–6 · M: EU 38 / US 8–10 · L: EU 40 / US 12–14 · XL: EU 42 / US 16
+          </p>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- RELATED PRODUCTS -->
+  <section class="section" style="background: var(--noir-light);">
+    <div class="section-header reveal">
+      <span class="section-label">You May Also Like</span>
+      <h2 class="section-title">Complete the <em>Look</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="products-grid" id="relatedProducts">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>MAISON NOIR</h3>
+        <p>Defining luxury fashion since 1987.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Collections</h4>
+        <ul>
+          <li><a href="products.html">New Arrivals</a></li>
+          <li><a href="products.html?cat=women">Women</a></li>
+          <li><a href="products.html?cat=men">Men</a></li>
+          <li><a href="products.html?cat=accessories">Accessories</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Maison</h4>
+        <ul>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Craftsmanship</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Client Care</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="stores.html">Store Locator</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:concierge@maisonnoir.com">concierge@maisonnoir.com</a></li>
+          <li><a href="tel:+331456789">+33 1 45 67 89 00</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Maison Noir. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+  <script src="script.js"></script>
+  <script>
+    let qty = 1;
+    function updateQty(delta) {
+      qty = Math.max(1, qty + delta);
+      document.getElementById('qty').textContent = qty;
+    }
+  </script>
+</body>
+</html>

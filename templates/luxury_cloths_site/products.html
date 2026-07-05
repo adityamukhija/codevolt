@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collections — MAISON NOIR</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-logo">MAISON NOIR</div>
+    <div class="loader-line"></div>
+  </div>
+
+  <!-- CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" id="navbar">
+    <a href="index.html" class="nav-logo">MAISON <span>NOIR</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html" style="color: var(--gold);">Collections</a></li>
+      <li><a href="products.html?cat=women">Women</a></li>
+      <li><a href="products.html?cat=men">Men</a></li>
+      <li><a href="stores.html">Boutiques</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <span class="nav-icon"><i class="fas fa-search"></i></span>
+      <span class="nav-icon"><i class="fas fa-user"></i></span>
+      <span class="nav-icon">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="badge">3</span>
+      </span>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="products-page-header">
+    <span class="section-label">Our Universe</span>
+    <h1 class="section-title">The <em>Collection</em></h1>
+    <div class="section-divider"></div>
+    <p class="products-count" id="productsCount">Showing 50 pieces</p>
+  </div>
+
+  <!-- FILTERS + TOOLBAR -->
+  <div class="products-toolbar">
+    <div class="products-filter" style="margin-bottom: 0;">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="women">Women</button>
+      <button class="filter-btn" data-filter="men">Men</button>
+      <button class="filter-btn" data-filter="accessories">Accessories</button>
+    </div>
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      <div class="products-sort">
+        <select id="sortSelect">
+          <option value="newest">Newest First</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Name: A–Z</option>
+        </select>
+      </div>
+      <div class="view-toggle">
+        <button class="view-btn active" title="Grid View"><i class="fas fa-th"></i></button>
+        <button class="view-btn" title="List View"><i class="fas fa-list"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section class="section" style="padding-top: 3rem;">
+    <div class="products-grid" id="allProductsGrid">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- EDITORIAL BANNER -->
+  <section class="editorial">
+    <div class="editorial-content reveal-left" style="background: var(--noir);">
+      <span class="editorial-season">Private Appointment</span>
+      <h2 class="editorial-title">Experience Our <em>Atelier</em></h2>
+      <p class="editorial-text">Book a private viewing at any of our boutiques worldwide. Our style advisors will curate a selection tailored to your unique aesthetic.</p>
+      <a href="stores.html" class="btn btn-primary"><span>Find a Boutique</span></a>
+    </div>
+    <div class="editorial-image reveal-right">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=1000&fit=crop" alt="Atelier">
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="section newsletter" id="contact">
+    <div class="section-header reveal">
+      <span class="section-label">Exclusive Access</span>
+      <h2 class="section-title">Join the <em>Inner Circle</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="reveal">
+      <p style="text-align: center; max-width: 500px; margin: 0 auto; color: var(--silver); font-size: 1.05rem;">Be first to know about new arrivals, exclusive events, and private sales.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='SUBSCRIBED ✓'; this.querySelector('input').value='';">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>MAISON NOIR</h3>
+        <p>Defining luxury fashion since 1987. Where heritage meets modernity, and every stitch tells a story of uncompromising excellence.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Collections</h4>
+        <ul>
+          <li><a href="products.html">New Arrivals</a></li>
+          <li><a href="products.html?cat=women">Women</a></li>
+          <li><a href="products.html?cat=men">Men</a></li>
+          <li><a href="products.html?cat=accessories">Accessories</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Maison</h4>
+        <ul>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Craftsmanship</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Client Care</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="stores.html">Store Locator</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:concierge@maisonnoir.com">concierge@maisonnoir.com</a></li>
+          <li><a href="tel:+331456789">+33 1 45 67 89 00</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Maison Noir. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+  <script src="script.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const cat = params.get('cat');
+    if (cat) {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('active');
+        if (b.dataset.filter === cat) b.classList.add('active');
+      });
+      renderAllProducts(cat);
+    }
+  </script>
+</body>
+</html>

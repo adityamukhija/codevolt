@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Templates — CodeVolt</title>
+<meta name="description" content="Ready-to-deploy web templates for restaurants, fashion brands, and more — built and customised by CodeVolt.">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
+<style>
+/* ============================================================
+   Template Showcase — tile grid
+   ============================================================ */
+
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.template-card {
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: border-color .35s var(--ease), box-shadow .35s var(--ease), transform .35s var(--ease);
+}
+.template-card:hover {
+  border-color: rgba(61,126,255,.45);
+  box-shadow: 0 0 0 1px rgba(61,126,255,.28), 0 24px 55px -16px rgba(61,126,255,.32);
+  transform: translateY(-4px);
+}
+
+/* Browser chrome */
+.browser-frame { background: #090f1c; flex-shrink: 0; }
+.browser-bar {
+  display: flex; align-items: center; gap: 5px;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255,255,255,.04);
+}
+.bd { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.bd.r { background: #ff5f57; }
+.bd.y { background: #febc2e; }
+.bd.g { background: #28c840; }
+.browser-url {
+  flex: 1; height: 20px; margin: 0 7px;
+  background: rgba(255,255,255,.04);
+  border-radius: 3px;
+  display: flex; align-items: center;
+  padding: 0 8px;
+  font-family: var(--mono); font-size: .55rem;
+  color: rgba(255,255,255,.2); letter-spacing: .02em;
+  overflow: hidden; white-space: nowrap;
+}
+
+/* Scaled iframe preview */
+.preview-viewport {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: #040810;
+  flex-shrink: 0;
+}
+.preview-scaler {
+  width: 1280px;
+  transform-origin: top left;
+  pointer-events: none;
+}
+.preview-scaler iframe {
+  width: 1280px;
+  height: 680px;
+  border: none;
+  display: block;
+}
+
+/* Hover overlay */
+.preview-overlay {
+  position: absolute; inset: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent;
+  transition: background .3s;
+}
+.preview-overlay-btn {
+  display: flex; align-items: center; gap: .5rem;
+  font-family: var(--mono); font-size: .66rem;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: #fff;
+  background: rgba(5,8,15,.88);
+  border: 1px solid rgba(61,126,255,.5);
+  padding: .65rem 1.3rem;
+  opacity: 0;
+  transform: translateY(6px) scale(.97);
+  transition: opacity .22s var(--ease), transform .22s var(--ease);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  box-shadow: 0 0 20px rgba(61,126,255,.2);
+}
+.preview-viewport:hover .preview-overlay { background: rgba(5,8,15,.2); }
+.preview-viewport:hover .preview-overlay-btn { opacity: 1; transform: none; }
+
+/* Tile footer */
+.template-info {
+  padding: 1.2rem 1.4rem 1.4rem;
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 1rem;
+  border-top: 1px solid var(--line-2);
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+.template-info-left { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
+.tpl-cat { font-family: var(--mono); font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+.template-info h3 { font-family: var(--disp); font-size: 1.6rem; line-height: 1; font-weight: 700; transition: color .3s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.template-card:hover .template-info h3 { color: var(--teal); }
+.template-actions { display: flex; align-items: center; gap: .9rem; flex-shrink: 0; }
+
+/* ============================================================
+   Fullscreen Modal
+   ============================================================ */
+.template-modal {
+  position: fixed; inset: 0; z-index: 5000;
+  background: #000;
+  display: flex; flex-direction: column;
+  opacity: 0; pointer-events: none;
+  transition: opacity .25s var(--ease);
+}
+.template-modal.open { opacity: 1; pointer-events: auto; }
+
+.modal-header {
+  height: 50px; flex-shrink: 0;
+  background: #090f1c;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 0 1.2rem; gap: 1rem;
+}
+.modal-left { display: flex; align-items: center; gap: 7px; }
+.modal-bd { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.modal-bd.r { background: #ff5f57; }
+.modal-bd.y { background: #febc2e; }
+.modal-bd.g { background: #28c840; }
+.modal-title { font-family: var(--mono); font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-left: 4px; }
+.modal-right { display: flex; align-items: center; gap: .8rem; }
+.modal-close {
+  width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+  color: var(--muted); cursor: pointer; font-size: 1rem; line-height: 1;
+  transition: background .2s, color .2s, border-color .2s; border-radius: 2px;
+}
+.modal-close:hover { background: rgba(255,60,60,.12); color: #ff5050; border-color: rgba(255,60,60,.3); }
+.modal-iframe { flex: 1; width: 100%; border: none; display: block; }
+
+/* Responsive */
+@media (max-width: 480px) {
+  .template-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .template-info { flex-direction: column; align-items: flex-start; gap: .8rem; }
+}
+</style>
+</head>
+<body data-screen-label="Work">
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas class="scene" id="scene"></canvas>
+<div class="grain"></div>
+<div class="volt-loader" id="voltLoader" aria-hidden="true">
+  <div class="vl-core">
+    <svg class="vl-bolt" viewBox="0 0 24 24" fill="none"><path d="M13.5 2 5 13.2h5.2L9 22l9.6-12.2h-5.4L15 2z"/></svg>
+    <div class="vl-track"><span class="vl-charge"></span></div>
+    <div class="vl-label">Charging <b>CodeVolt</b></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <defs><linearGradient id="cvGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d7eff"/><stop offset="1" stop-color="#46e0ff"/></linearGradient></defs>
+          <path class="mk-ring" d="M16 2.4 27.8 9.2V22.8L16 29.6 4.2 22.8V9.2Z" fill="none" stroke="url(#cvGrad)" stroke-width="1.3" opacity=".45"/>
+          <path class="mk-hex" d="M16 5 25.5 10.5V21.5L16 27 6.5 21.5V10.5Z" fill="none" stroke="url(#cvGrad)" stroke-width="2" stroke-linejoin="round"/>
+          <path class="mk-bolt" d="M18.3 8 11 17.4h4.1L13.5 24 21.2 13.9h-4.2L18.3 8z" fill="url(#cvGrad)"/>
+        </svg>
+      </span>
+      <span class="logo-word">CODE<span class="lt">VOLT</span></span>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html" aria-current="page">Work</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="contact.html"><span>Start a Project</span></a>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="index.html"><span>01</span>Home</a>
+  <a href="work.html"><span>02</span>Work</a>
+  <a href="services.html"><span>03</span>Services</a>
+  <a href="contact.html"><span>04</span>Contact</a>
+</nav>
+
+<main class="shell">
+
+<!-- PAGE HEAD -->
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumb reveal"><span class="text-teal">Work</span> / Templates I build</div>
+    <h1 class="reveal d1">READY-TO-<br>DEPLOY<br>TEMPLATES</h1>
+    <p class="lead reveal d2">Real, fully-coded templates — not mockups. Click preview to browse them live, then tell me which one fits your business and I'll customise it for you.</p>
+  </div>
+</section>
+
+<!-- TEMPLATE GRID -->
+<section class="section-pad" style="padding-top:1.5rem;">
+  <div class="wrap">
+    <div class="template-grid">
+
+      <!-- LUXURY FASHION -->
+      <article class="template-card reveal">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <span class="bd r"></span><span class="bd y"></span><span class="bd g"></span>
+            <span class="browser-url">maison-noir.codevolt.dev</span>
+          </div>
+          <div class="preview-viewport" id="vp-luxury">
+            <div class="preview-scaler" id="sc-luxury">
+              <iframe src="templates/luxury_cloths_site/index.html" loading="lazy" scrolling="no" title="Maison Noir — Luxury Fashion Template"></iframe>
+            </div>
+            <div class="preview-overlay" onclick="openTemplate('luxury')">
+              <div class="preview-overlay-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                Preview fullscreen
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="template-info">
+          <div class="template-info-left">
+            <span class="tpl-cat">Fashion &middot; E-Commerce</span>
+            <h3>Maison Noir</h3>
+          </div>
+          <div class="template-actions">
+            <button class="btn btn-primary btn-sm" onclick="openTemplate('luxury')"><span>Preview</span></button>
+            <a class="btn-text" href="contact.html">Build mine <span class="arr">&rarr;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- RESTAURANT -->
+      <article class="template-card reveal d1">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <span class="bd r"></span><span class="bd y"></span><span class="bd g"></span>
+            <span class="browser-url">saffron-sage.codevolt.dev</span>
+          </div>
+          <div class="preview-viewport" id="vp-restaurant">
+            <div class="preview-scaler" id="sc-restaurant">
+              <iframe src="templates/templated_restaurant_site/index.html" loading="lazy" scrolling="no" title="Saffron &amp; Sage — Restaurant Template"></iframe>
+            </div>
+            <div class="preview-overlay" onclick="openTemplate('restaurant')">
+              <div class="preview-overlay-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                Preview fullscreen
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="template-info">
+          <div class="template-info-left">
+            <span class="tpl-cat">Restaurant &middot; Fine Dining</span>
+            <h3>Saffron &amp; Sage</h3>
+          </div>
+          <div class="template-actions">
+            <button class="btn btn-primary btn-sm" onclick="openTemplate('restaurant')"><span>Preview</span></button>
+            <a class="btn-text" href="contact.html">Build mine <span class="arr">&rarr;</span></a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <div class="wrap cta-inner reveal">
+    <h2 class="h-display cta-h">WANT ONE<br>FOR YOUR <em class="stroke">BRAND?</em></h2>
+    <p>Pick the template that fits, tell me your brand and requirements, and I'll have a live site ready in days — not weeks.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="contact.html"><span>Start a Project</span></a>
+      <a class="btn-text" href="services.html">See services &amp; pricing <span class="arr">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FULLSCREEN MODAL -->
+<div class="template-modal" id="templateModal" role="dialog" aria-modal="true" aria-label="Template preview">
+  <div class="modal-header">
+    <div class="modal-left">
+      <span class="modal-bd r"></span>
+      <span class="modal-bd y"></span>
+      <span class="modal-bd g"></span>
+      <span class="modal-title" id="modalTitle"></span>
+    </div>
+    <div class="modal-right">
+      <a class="btn btn-primary btn-sm" href="contact.html"><span>Build mine</span></a>
+      <button class="modal-close" onclick="closeTemplate()" aria-label="Close preview">&#x2715;</button>
+    </div>
+  </div>
+  <iframe class="modal-iframe" id="modalIframe" title="Template fullscreen preview"></iframe>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3 class="h-display">LET'S SHIP<br>SOMETHING FAST.</h3>
+        <a class="footer-mail" href="mailto:hello@codevolt.dev">hello@codevolt.dev</a>
+      </div>
+      <div>
+        <div class="col-title">Navigate</div>
+        <ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul>
+      </div>
+      <div>
+        <div class="col-title">Elsewhere</div>
+        <ul><li><a href="https://wa.me/919999999999" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#">GitHub</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">X / Twitter</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year></span> CodeVolt &middot; Studio by Aditya</span>
+      <span>Designed &amp; built in India</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="assets/scene.js"></script>
+<script>
+  if (window.initScene) window.initScene(document.getElementById('scene'), { mode: 'light', heroX: 3.6 });
+</script>
+<script src="assets/site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="assets/supabase-client.js"></script>
+<script src="assets/dynamic.js"></script>
+
+<script>
+// ---- Scale iframe previews to fit their containers ----
+function scalePreview(vpId, scId) {
+  const vp = document.getElementById(vpId);
+  const sc = document.getElementById(scId);
+  if (!vp || !sc) return;
+  const scale = vp.offsetWidth / 1280;
+  sc.style.transform = 'scale(' + scale + ')';
+  vp.style.height = Math.round(680 * scale) + 'px';
+}
+function initScales() {
+  scalePreview('vp-luxury', 'sc-luxury');
+  scalePreview('vp-restaurant', 'sc-restaurant');
+}
+window.addEventListener('load', initScales);
+window.addEventListener('resize', initScales);
+
+// ---- Fullscreen modal ----
+var TEMPLATES = {
+  luxury: {
+    title: 'Maison Noir — Luxury Fashion Template',
+    src: 'templates/luxury_cloths_site/index.html'
+  },
+  restaurant: {
+    title: 'Saffron & Sage — Restaurant Template',
+    src: 'templates/templated_restaurant_site/index.html'
+  }
+};
+
+function openTemplate(key) {
+  var t = TEMPLATES[key];
+  var modal = document.getElementById('templateModal');
+  var iframe = document.getElementById('modalIframe');
+  var title  = document.getElementById('modalTitle');
+  title.textContent = t.title;
+  iframe.src = t.src;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeTemplate() {
+  var modal = document.getElementById('templateModal');
+  var iframe = document.getElementById('modalIframe');
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(function() { iframe.src = ''; }, 300);
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeTemplate();
+});
+</script>
+</body>
+</html>

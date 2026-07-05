@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services &amp; Pricing — CodeVolt</title>
+<meta name="description" content="Websites, business systems, AI automations and consulting — with starting-from pricing.">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-screen-label="Services">
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas class="scene" id="scene"></canvas>
+<div class="grain"></div>
+<div class="volt-loader" id="voltLoader" aria-hidden="true">
+  <div class="vl-core">
+    <svg class="vl-bolt" viewBox="0 0 24 24" fill="none"><path d="M13.5 2 5 13.2h5.2L9 22l9.6-12.2h-5.4L15 2z"/></svg>
+    <div class="vl-track"><span class="vl-charge"></span></div>
+    <div class="vl-label">Charging <b>CodeVolt</b></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <defs><linearGradient id="cvGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d7eff"/><stop offset="1" stop-color="#46e0ff"/></linearGradient></defs>
+          <path class="mk-ring" d="M16 2.4 27.8 9.2V22.8L16 29.6 4.2 22.8V9.2Z" fill="none" stroke="url(#cvGrad)" stroke-width="1.3" opacity=".45"/>
+          <path class="mk-hex" d="M16 5 25.5 10.5V21.5L16 27 6.5 21.5V10.5Z" fill="none" stroke="url(#cvGrad)" stroke-width="2" stroke-linejoin="round"/>
+          <path class="mk-bolt" d="M18.3 8 11 17.4h4.1L13.5 24 21.2 13.9h-4.2L18.3 8z" fill="url(#cvGrad)"/>
+        </svg>
+      </span>
+      <span class="logo-word">CODE<span class="lt">VOLT</span></span>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="services.html" aria-current="page">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="contact.html"><span>Start a Project</span></a>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="index.html"><span>01</span>Home</a>
+  <a href="work.html"><span>02</span>Work</a>
+  <a href="services.html"><span>03</span>Services</a>
+  <a href="contact.html"><span>04</span>Contact</a>
+</nav>
+
+<main class="shell">
+
+<!-- PAGE HEAD -->
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumb reveal"><span class="text-teal">Services</span> / What I build &amp; what it costs</div>
+    <h1 class="reveal d1">SERVICES</h1>
+    <p class="lead reveal d2">CodeVolt covers the whole stack — from a simple website for your shop to AI systems that run quietly in the background. Electric, fast and dev-forward: honest scope, fixed quotes and software shipped at speed.</p>
+  </div>
+</section>
+
+<!-- TRACKS -->
+<section class="wrap" style="margin-bottom:1rem;">
+  <div class="tracks reveal">
+    <div class="track biz">
+      <div class="t-label">For Businesses</div>
+      <h3>Get online. Sell more. Run smoother.</h3>
+      <p>Shops, restaurants, clinics and local businesses across India who need software that just works — and a person who'll explain it in plain language.</p>
+    </div>
+    <div class="track startup">
+      <div class="t-label">For Startups</div>
+      <h3>Ship the hard parts. Automate the rest.</h3>
+      <p>Founders and small teams who need an extra pair of senior hands for AI features, automations, data plumbing and the infra nobody has time to build.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE DETAIL GRID -->
+<section class="section-pad" style="padding-top:1rem;">
+  <div class="wrap">
+    <div class="svc2-grid">
+
+      <div class="svc2 reveal">
+        <div class="svc2-top"><span class="svc2-no">01</span><span class="badge biz">Business</span></div>
+        <h3>Business Websites</h3>
+        <p>Fast, modern sites that build trust and turn visitors into customers — not just a digital business card.</p>
+        <ul><li>Custom design</li><li>Mobile-ready</li><li>Contact / enquiry</li><li>SEO basics</li></ul>
+        <div class="svc2-foot"><span class="svc2-price from">&#8377;18k<small>Starting from</small></span><span class="tags"><span>Landing</span><span>Booking</span></span></div>
+      </div>
+
+      <div class="svc2 reveal d1">
+        <div class="svc2-top"><span class="svc2-no">02</span><span class="badge biz">Business</span></div>
+        <h3>Ordering Systems</h3>
+        <p>QR-to-table or online ordering with a kitchen/admin view and payments — built for restaurants, cafes and shops.</p>
+        <ul><li>Live menu</li><li>Order flow</li><li>Payments</li><li>Admin panel</li></ul>
+        <div class="svc2-foot"><span class="svc2-price from">&#8377;45k<small>Starting from</small></span><span class="tags"><span>Restaurant</span><span>Retail</span></span></div>
+      </div>
+
+      <div class="svc2 reveal">
+        <div class="svc2-top"><span class="svc2-no">03</span><span class="badge biz">Business</span></div>
+        <h3>Inventory Management</h3>
+        <p>Know your stock, suppliers and sales at a glance — with low-stock alerts and clean reports.</p>
+        <ul><li>Stock tracking</li><li>Supplier log</li><li>Alerts</li><li>Reports</li></ul>
+        <div class="svc2-foot"><span class="svc2-price from">&#8377;50k<small>Starting from</small></span><span class="tags"><span>Dashboard</span><span>Reports</span></span></div>
+      </div>
+
+      <div class="svc2 reveal d1">
+        <div class="svc2-top"><span class="svc2-no">04</span><span class="badge startup">Startup</span></div>
+        <h3>AI Chatbots</h3>
+        <p>Support and sales assistants trained on your own docs, products and FAQs — available 24/7 on your site or WhatsApp.</p>
+        <ul><li>Trained on you</li><li>Web / WhatsApp</li><li>Lead capture</li><li>Handoff</li></ul>
+        <div class="svc2-foot"><span class="svc2-price from">&#8377;40k<small>Starting from</small></span><span class="tags"><span>Support</span><span>Sales</span></span></div>
+      </div>
+
+      <div class="svc2 reveal">
+        <div class="svc2-top"><span class="svc2-no">05</span><span class="badge startup">Startup</span></div>
+        <h3>AI Automations</h3>
+        <p>Auto-reply and classify emails, process documents, and wire up workflows so your team stops doing repetitive work.</p>
+        <ul><li>Email triage</li><li>Doc processing</li><li>Workflows</li><li>Integrations</li></ul>
+        <div class="svc2-foot"><span class="svc2-price from">&#8377;40k<small>Starting from</small></span><span class="tags"><span>Email</span><span>Workflows</span></span></div>
+      </div>
+
+      <div class="svc2 reveal d1">
+        <div class="svc2-top"><span class="svc2-no">06</span><span class="badge startup">Startup</span></div>
+        <h3>Data &amp; Pipelines</h3>
+        <p>Move and transform data reliably between your tools and databases — scheduled, monitored and built to scale.</p>
+        <ul><li>ETL / sync</li><li>Scheduling</li><li>Validation</li><li>Scale-ready</li></ul>
+        <div class="svc2-foot"><span class="svc2-price from">&#8377;55k<small>Starting from</small></span><span class="tags"><span>ETL</span><span>Sync</span></span></div>
+      </div>
+
+      <div class="svc2 reveal">
+        <div class="svc2-top"><span class="svc2-no">07</span><span class="badge startup">Startup</span></div>
+        <h3>Logging &amp; Monitoring</h3>
+        <p>Stop flying blind. Centralised logs, dashboards and alerts so you know the moment something breaks.</p>
+        <ul><li>Log pipeline</li><li>Dashboards</li><li>Alerting</li><li>Uptime</li></ul>
+        <div class="svc2-foot"><span class="svc2-price from">&#8377;35k<small>Starting from</small></span><span class="tags"><span>Observability</span><span>Alerts</span></span></div>
+      </div>
+
+      <div class="svc2 reveal d1">
+        <div class="svc2-top"><span class="svc2-no">08</span><span class="badge both">Both</span></div>
+        <h3>Consulting &amp; Advisory</h3>
+        <p>Not sure what to build? Get a senior developer on call for architecture, AI strategy, code reviews and roadmapping.</p>
+        <ul><li>Strategy calls</li><li>Architecture</li><li>Code reviews</li><li>Roadmaps</li></ul>
+        <div class="svc2-foot"><span class="svc2-price from">&#8377;2k<small>Per hour</small></span><span class="tags"><span>Strategy</span><span>Reviews</span></span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section-pad" id="pricing" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Packages</div>
+      <h2>SIMPLE PRICING.<br>NO SURPRISES.</h2>
+      <p>Every project gets a fixed quote after our first call. These are honest starting points — final price depends on scope.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="price-name">Starter Site</div>
+        <div class="price-amt"><span class="cur">&#8377;</span>18k<small>One-time, from</small></div>
+        <p>A clean 1–3 page site to get your business online and credible.</p>
+        <ul><li>Custom design</li><li>Mobile-ready</li><li>Contact form</li><li>Launch + handoff</li></ul>
+        <a class="btn btn-ghost" href="contact.html">Get started</a>
+      </div>
+
+      <div class="price-card feat reveal d1">
+        <div class="price-flag">Most popular</div>
+        <div class="price-name">Business System</div>
+        <div class="price-amt"><span class="cur">&#8377;</span>45k<small>One-time, from</small></div>
+        <p>Ordering, inventory or booking systems with an admin dashboard.</p>
+        <ul><li>Custom workflows</li><li>Admin dashboard</li><li>Payments setup</li><li>Team training</li></ul>
+        <a class="btn btn-primary" href="contact.html"><span>Get started</span></a>
+      </div>
+
+      <div class="price-card reveal d2">
+        <div class="price-name">AI Automation</div>
+        <div class="price-amt"><span class="cur">&#8377;</span>40k<small>One-time, from</small></div>
+        <p>Chatbots, email automation, data pipelines and monitoring.</p>
+        <ul><li>Custom AI workflow</li><li>Integrations</li><li>Monitoring</li><li>Handoff docs</li></ul>
+        <a class="btn btn-ghost" href="contact.html">Get started</a>
+      </div>
+
+      <div class="price-card reveal d3">
+        <div class="price-name">Consulting</div>
+        <div class="price-amt"><span class="cur">&#8377;</span>2k<small>Per hour</small></div>
+        <p>Advisory, architecture and reviews — by the hour or on retainer.</p>
+        <ul><li>Strategy calls</li><li>Code reviews</li><li>Roadmapping</li><li>On-call support</li></ul>
+        <a class="btn btn-ghost" href="contact.html">Book a call</a>
+      </div>
+    </div>
+    <p class="price-note">Startup retainers &amp; monthly maintenance plans available — let's talk about what fits.</p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section-pad process" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">How I Work</div>
+      <h2>FOUR STEPS.<br>ZERO <span class="text-purple">MYSTERY.</span></h2>
+    </div>
+    <div class="proc-grid">
+      <div class="proc-step reveal"><div class="proc-no">01</div><h3>Discover</h3><p>A free call to understand your goals. You leave with a fixed quote and a clear timeline.</p></div>
+      <div class="proc-step reveal d1"><div class="proc-no">02</div><h3>Design</h3><p>I map the flow and design key screens so we agree on look &amp; feel before any code.</p></div>
+      <div class="proc-step reveal d2"><div class="proc-no">03</div><h3>Build</h3><p>Tight iterations with a live link you can check daily. No black box, no ghosting.</p></div>
+      <div class="proc-step reveal d3"><div class="proc-no">04</div><h3>Ship &amp; Support</h3><p>Launch, docs and 30 days of support included. Retainers for ongoing help.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <div class="wrap cta-inner reveal">
+    <h2 class="h-display cta-h">NOT SURE WHICH<br>ONE YOU <em class="stroke">NEED?</em></h2>
+    <p>Tell me about your business and what's slowing you down. I'll point you to the right fix — even if it's not me.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="contact.html"><span>Start a Project</span></a>
+      <a class="btn-text" href="https://wa.me/919999999999" target="_blank" rel="noopener">WhatsApp me <span class="arr">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3 class="h-display">LET'S SHIP<br>SOMETHING FAST.</h3>
+        <a class="footer-mail" href="mailto:hello@codevolt.dev">hello@codevolt.dev</a>
+      </div>
+      <div>
+        <div class="col-title">Navigate</div>
+        <ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul>
+      </div>
+      <div>
+        <div class="col-title">Elsewhere</div>
+        <ul><li><a href="https://wa.me/919999999999" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#">GitHub</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">X / Twitter</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year></span> CodeVolt &middot; Studio by Aditya</span>
+      <span>Designed &amp; built in India</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="assets/scene.js"></script>
+<script>
+  if (window.initScene) window.initScene(document.getElementById('scene'), { mode: 'light', heroX: 3.4 });
+</script>
+<script src="assets/site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="assets/supabase-client.js"></script>
+<script src="assets/dynamic.js"></script>
+</body>
+</html>

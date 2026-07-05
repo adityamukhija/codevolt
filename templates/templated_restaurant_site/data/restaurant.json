@@ -1,0 +1,342 @@
+{
+  "restaurant": {
+    "name": "Saffron & Sage",
+    "tagline": "Farm-to-Table Fine Dining",
+    "description": "A celebration of seasonal ingredients, crafted with passion and served with warmth in the heart of the city.",
+    "established": 2012,
+    "cuisine": "Contemporary Mediterranean",
+    "heroImage": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=80",
+    "logoIcon": "fa-utensils"
+  },
+  "about": {
+    "title": "Our Story",
+    "subtitle": "Rooted in tradition, inspired by the seasons",
+    "paragraphs": [
+      "Saffron & Sage began as a small kitchen with a big dream — to bring the warmth of Mediterranean home cooking to a fine dining experience. Every dish tells a story of the farmers, fishermen, and artisans who make our ingredients exceptional.",
+      "Chef Elena Vasquez trained in Barcelona and Tuscany before returning home to create a menu that honors both heritage and innovation. We source within 50 miles whenever possible, and change our menu with the harvest."
+    ],
+    "stats": [
+      { "value": "12+", "label": "Years of Excellence" },
+      { "value": "48", "label": "Local Partners" },
+      { "value": "3", "label": "Award-Winning Chefs" },
+      { "value": "4.9", "label": "Guest Rating" }
+    ],
+    "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80"
+  },
+  "chef": {
+    "name": "Elena Vasquez",
+    "title": "Executive Chef & Founder",
+    "bio": "With two Michelin stars and a philosophy that food should nourish both body and soul, Chef Elena leads our kitchen with creativity and heart.",
+    "image": "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&q=80",
+    "quote": "Cooking is an act of love. Every plate we send out carries a piece of our story."
+  },
+  "menu": {
+    "title": "Seasonal Menu",
+    "subtitle": "Crafted daily from the finest local ingredients",
+    "featuredIds": ["herb-crusted-lamb-rack", "pan-seared-sea-bass", "burrata-heirloom-tomatoes", "dark-chocolate-souffle"],
+    "categories": [
+      {
+        "id": "starters",
+        "name": "Starters",
+        "items": [
+          {
+            "id": "burrata-heirloom-tomatoes",
+            "name": "Burrata & Heirloom Tomatoes",
+            "description": "Creamy burrata, basil oil, aged balsamic, sourdough crisps",
+            "longDescription": "Our burrata is flown in fresh from Puglia twice weekly. Paired with peak-season heirloom tomatoes from Sonoma, fragrant basil oil, and 25-year aged balsamic from Modena. Finished with house-made sourdough crisps for the perfect textural contrast.",
+            "price": 18,
+            "image": "https://images.unsplash.com/photo-1608897012099-3f234229d491?w=800&q=80",
+            "dietary": ["vegetarian"],
+            "ingredients": ["Burrata", "Heirloom tomatoes", "Basil oil", "Aged balsamic", "Sourdough crisps"],
+            "winePairing": "Vermentino, Sardegna 2022",
+            "chefNote": "Best enjoyed at room temperature — ask your server to plate it moments before serving."
+          },
+          {
+            "id": "seared-scallops",
+            "name": "Seared Scallops",
+            "description": "Cauliflower purée, crispy pancetta, lemon beurre blanc",
+            "longDescription": "Diver scallops seared to a golden caramelized crust, resting on silky cauliflower purée enriched with brown butter. Crispy pancetta adds salt and crunch, while a bright lemon beurre blanc ties every element together.",
+            "price": 24,
+            "image": "https://images.unsplash.com/photo-1559847844-d7214264ead3?w=800&q=80",
+            "dietary": [],
+            "ingredients": ["Diver scallops", "Cauliflower", "Pancetta", "Lemon", "Butter", "Shallots"],
+            "winePairing": "Chablis Premier Cru 2021",
+            "chefNote": "We source scallops from a single fishery in Maine for consistent sweetness."
+          },
+          {
+            "id": "wild-mushroom-tart",
+            "name": "Wild Mushroom Tart",
+            "description": "Foraged mushrooms, truffle cream, micro herbs",
+            "longDescription": "A buttery, flaky tart shell filled with a medley of foraged and cultivated mushrooms — porcini, maitake, and chanterelle — bound in a luxurious truffle cream. Garnished with seasonal micro herbs from our rooftop garden.",
+            "price": 16,
+            "image": "https://images.unsplash.com/photo-1604908176997-431836f4a0f0?w=800&q=80",
+            "dietary": ["vegetarian"],
+            "ingredients": ["Wild mushrooms", "Puff pastry", "Truffle cream", "Micro herbs", "Parmesan"],
+            "winePairing": "Pinot Noir, Willamette Valley 2020",
+            "chefNote": "Mushroom blend changes weekly based on forager availability."
+          },
+          {
+            "id": "tuna-tartare",
+            "name": "Yellowfin Tuna Tartare",
+            "description": "Avocado mousse, sesame crisps, yuzu ponzu, tobiko",
+            "longDescription": "Sushi-grade yellowfin tuna hand-cut and dressed with yuzu ponzu, layered over velvety avocado mousse. Topped with sesame crisps and jewel-like tobiko for bursts of briny flavor.",
+            "price": 22,
+            "image": "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=800&q=80",
+            "dietary": ["gluten-free"],
+            "ingredients": ["Yellowfin tuna", "Avocado", "Yuzu ponzu", "Sesame", "Tobiko"],
+            "winePairing": "Sake Junmai Daiginjo",
+            "chefNote": "The tuna is dry-aged in-house for 48 hours to concentrate flavor."
+          },
+          {
+            "id": "soup-of-the-day",
+            "name": "Chef's Soup of the Day",
+            "description": "Rotating seasonal preparation, artisan bread",
+            "longDescription": "Each day our kitchen crafts a new soup inspired by what's freshest at the market — from roasted tomato bisque to wild nettle velouté. Served with warm artisan bread from our partner bakery.",
+            "price": 14,
+            "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80",
+            "dietary": ["vegetarian"],
+            "ingredients": ["Seasonal vegetables", "House stock", "Herbs", "Artisan bread"],
+            "winePairing": "Ask your server for today's pairing",
+            "chefNote": "Today's soup is written on the chalkboard at the host stand."
+          }
+        ]
+      },
+      {
+        "id": "mains",
+        "name": "Mains",
+        "items": [
+          {
+            "id": "herb-crusted-lamb-rack",
+            "name": "Herb-Crusted Lamb Rack",
+            "description": "Rosemary jus, roasted root vegetables, mint gremolata",
+            "longDescription": "Colorado lamb rack encrusted with rosemary, thyme, and garlic, roasted to a perfect blush pink. Accompanied by caramelized root vegetables and a vibrant mint gremolata that cuts through the richness of the rosemary jus.",
+            "price": 42,
+            "image": "https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80",
+            "dietary": ["gluten-free"],
+            "ingredients": ["Lamb rack", "Rosemary", "Root vegetables", "Mint", "Garlic", "Lamb jus"],
+            "winePairing": "Rioja Reserva 2018",
+            "chefNote": "Our signature dish — order it medium-rare for the best experience."
+          },
+          {
+            "id": "pan-seared-sea-bass",
+            "name": "Pan-Seared Sea Bass",
+            "description": "Saffron risotto, fennel salad, citrus beurre blanc",
+            "longDescription": "Line-caught European sea bass with crispy skin, served atop saffron-infused risotto. A shaved fennel and citrus salad adds brightness, finished with a silky citrus beurre blanc.",
+            "price": 38,
+            "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=800&q=80",
+            "dietary": ["gluten-free"],
+            "ingredients": ["Sea bass", "Arborio rice", "Saffron", "Fennel", "Citrus", "Butter"],
+            "winePairing": "Albariño, Rías Baixas 2022",
+            "chefNote": "The saffron in this dish is sourced directly from La Mancha."
+          },
+          {
+            "id": "wild-mushroom-risotto",
+            "name": "Wild Mushroom Risotto",
+            "description": "Arborio rice, porcini, parmesan, truffle oil",
+            "longDescription": "Creamy arborio rice slowly stirred with porcini mushroom broth, finished with aged Parmigiano-Reggiano and a drizzle of white truffle oil. Earthy, comforting, and deeply satisfying.",
+            "price": 28,
+            "image": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=800&q=80",
+            "dietary": ["vegetarian", "gluten-free"],
+            "ingredients": ["Arborio rice", "Porcini", "Parmesan", "Truffle oil", "White wine", "Butter"],
+            "winePairing": "Barolo 2019",
+            "chefNote": "We stir each batch to order — expect a 20-minute preparation time."
+          },
+          {
+            "id": "duck-breast-orange",
+            "name": "Duck Breast à l'Orange",
+            "description": "Grand Marnier glaze, confit leg croquette, bitter greens",
+            "longDescription": "A modern interpretation of the French classic — duck breast scored and roasted with a Grand Marnier glaze, served alongside a confit leg croquette and wilted bitter greens with hazelnut vinaigrette.",
+            "price": 36,
+            "image": "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=800&q=80",
+            "dietary": [],
+            "ingredients": ["Duck breast", "Grand Marnier", "Duck leg confit", "Bitter greens", "Hazelnuts"],
+            "winePairing": "Pinot Noir, Burgundy 2020",
+            "chefNote": "The duck is dry-aged for 7 days before service."
+          },
+          {
+            "id": "grilled-octopus",
+            "name": "Grilled Octopus",
+            "description": "Smoked paprika, chickpea purée, charred lemon",
+            "longDescription": "Tender octopus braised then grilled over open flame for smoky char. Served on silky chickpea purée with smoked paprika oil and charred lemon halves.",
+            "price": 32,
+            "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80",
+            "dietary": ["gluten-free", "dairy-free"],
+            "ingredients": ["Octopus", "Chickpeas", "Smoked paprika", "Lemon", "Olive oil", "Garlic"],
+            "winePairing": "Assyrtiko, Santorini 2021",
+            "chefNote": "Octopus is braised for 3 hours before grilling — never chewy."
+          }
+        ]
+      },
+      {
+        "id": "desserts",
+        "name": "Desserts",
+        "items": [
+          {
+            "id": "dark-chocolate-souffle",
+            "name": "Dark Chocolate Soufflé",
+            "description": "Valrhona chocolate, vanilla bean ice cream",
+            "longDescription": "A show-stopping Valrhona dark chocolate soufflé, baked to order and rising dramatically at your table. Served with a quenelle of Madagascar vanilla bean ice cream that melts into the warm center.",
+            "price": 14,
+            "image": "https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=800&q=80",
+            "dietary": ["vegetarian"],
+            "ingredients": ["Valrhona chocolate", "Eggs", "Butter", "Sugar", "Vanilla ice cream"],
+            "winePairing": "Ruby Port",
+            "chefNote": "Please order with your mains — requires 25 minutes to prepare."
+          },
+          {
+            "id": "lemon-olive-oil-cake",
+            "name": "Lemon Olive Oil Cake",
+            "description": "Mascarpone cream, candied citrus, honey drizzle",
+            "longDescription": "Moist, fragrant cake made with estate olive oil and Meyer lemons. Topped with whipped mascarpone, hand-candied citrus peel, and a drizzle of local wildflower honey.",
+            "price": 12,
+            "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&q=80",
+            "dietary": ["vegetarian"],
+            "ingredients": ["Meyer lemons", "Olive oil", "Mascarpone", "Candied citrus", "Honey"],
+            "winePairing": "Moscato d'Asti",
+            "chefNote": "Light and not too sweet — perfect after a rich meal."
+          },
+          {
+            "id": "seasonal-fruit-tart",
+            "name": "Seasonal Fruit Tart",
+            "description": "Pâté sucrée, pastry cream, fresh market berries",
+            "longDescription": "Buttery pâté sucrée shell filled with vanilla pastry cream and artfully arranged seasonal fruit from the farmer's market — berries in summer, figs in autumn, citrus in winter.",
+            "price": 13,
+            "image": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=800&q=80",
+            "dietary": ["vegetarian"],
+            "ingredients": ["Pastry cream", "Seasonal fruit", "Pâté sucrée", "Vanilla", "Apricot glaze"],
+            "winePairing": "Late Harvest Riesling",
+            "chefNote": "Fruit selection changes daily — each tart is unique."
+          },
+          {
+            "id": "tiramisu",
+            "name": "Tiramisù",
+            "description": "Espresso-soaked ladyfingers, mascarpone, cocoa",
+            "longDescription": "Our take on the Italian classic — espresso-soaked ladyfingers layered with cloud-light mascarpone cream, finished with a dusting of Valrhona cocoa and a shot of aged rum.",
+            "price": 13,
+            "image": "https://images.unsplash.com/photo-1571877227209-a0d98ea607e9?w=800&q=80",
+            "dietary": ["vegetarian"],
+            "ingredients": ["Mascarpone", "Espresso", "Ladyfingers", "Cocoa", "Eggs", "Rum"],
+            "winePairing": "Vin Santo",
+            "chefNote": "Made fresh each morning, sets for 6 hours before serving."
+          }
+        ]
+      },
+      {
+        "id": "drinks",
+        "name": "Cocktails & Wine",
+        "items": [
+          {
+            "id": "house-spritz",
+            "name": "Saffron Spritz",
+            "description": "Aperol, prosecco, saffron bitters, orange wheel",
+            "longDescription": "Our house aperitivo — Aperol and prosecco elevated with house-made saffron bitters and a charred orange wheel. The perfect start to your evening.",
+            "price": 16,
+            "image": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7b1e?w=800&q=80",
+            "dietary": [],
+            "ingredients": ["Aperol", "Prosecco", "Saffron bitters", "Orange", "Soda"],
+            "winePairing": "N/A — this IS the aperitif",
+            "chefNote": "Named after the restaurant — our most-ordered cocktail."
+          },
+          {
+            "id": "barrel-aged-old-fashioned",
+            "name": "Barrel-Aged Old Fashioned",
+            "description": "Bourbon, demerara, angostura, expressed orange",
+            "longDescription": "A pre-batched Old Fashioned aged in oak barrels for 6 weeks, developing deep caramel and vanilla notes. Stirred to order and served over a single hand-cut ice sphere.",
+            "price": 18,
+            "image": "https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=800&q=80",
+            "dietary": [],
+            "ingredients": ["Bourbon", "Demerara syrup", "Angostura bitters", "Orange peel"],
+            "winePairing": "Pairs with red meat mains",
+            "chefNote": "Limited barrels — when it's gone, it's gone until the next batch."
+          },
+          {
+            "id": "sommelier-wine-flight",
+            "name": "Sommelier's Wine Flight",
+            "description": "Three 3oz pours curated nightly by our sommelier",
+            "longDescription": "Let our sommelier guide you through three hand-selected pours that showcase the evening's best bottles — often featuring small-production wines you won't find elsewhere in the city.",
+            "price": 28,
+            "image": "https://images.unsplash.com/photo-1550966871-3ed3c47e275c?w=800&q=80",
+            "dietary": [],
+            "ingredients": ["Rotating wine selection"],
+            "winePairing": "Ask the sommelier for food pairings",
+            "chefNote": "Selections are written on the wine board near the bar."
+          }
+        ]
+      }
+    ]
+  },
+  "gallery": [
+    { "src": "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80", "alt": "Elegant dining room" },
+    { "src": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80", "alt": "Signature dish" },
+    { "src": "https://images.unsplash.com/photo-1550966871-3ed3c47e275c?w=600&q=80", "alt": "Wine selection" },
+    { "src": "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600&q=80", "alt": "Chef at work" },
+    { "src": "https://images.unsplash.com/photo-1467003909585-2f8a0df88040?w=600&q=80", "alt": "Fresh ingredients" },
+    { "src": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80", "alt": "Outdoor terrace" }
+  ],
+  "testimonials": [
+    { "text": "An unforgettable evening. Every course was a masterpiece, and the service felt genuinely personal.", "author": "James Whitfield", "role": "Food Critic, The Daily Table" },
+    { "text": "The best farm-to-table experience in the city. You can taste the care in every bite.", "author": "Sofia Marchetti", "role": "Guest" },
+    { "text": "Chef Elena's tasting menu is a journey. We come back every season for the new menu.", "author": "David & Rachel Chen", "role": "Regular Guests" }
+  ],
+  "hours": [
+    { "day": "Monday", "hours": "Closed" },
+    { "day": "Tuesday – Thursday", "hours": "5:00 PM – 10:00 PM" },
+    { "day": "Friday – Saturday", "hours": "5:00 PM – 11:00 PM" },
+    { "day": "Sunday", "hours": "11:00 AM – 3:00 PM (Brunch)" }
+  ],
+  "contact": {
+    "address": "247 Harvest Lane, West End District",
+    "city": "San Francisco, CA 94102",
+    "phone": "(415) 555-0192",
+    "email": "reservations@saffronandsage.com",
+    "social": {
+      "instagram": "https://instagram.com",
+      "facebook": "https://facebook.com",
+      "twitter": "https://twitter.com"
+    }
+  },
+  "marquee": ["Farm Fresh", "Seasonal Menu", "Award Winning", "Wine Pairings", "Private Events", "Chef's Table", "Local Sourced", "Since 2012"],
+  "themes": [
+    {
+      "id": "noir",
+      "name": "Noir Elegance",
+      "description": "Dark luxury with gold accents"
+    },
+    {
+      "id": "bistro",
+      "name": "Modern Bistro",
+      "description": "Bright contemporary with coral accents"
+    },
+    {
+      "id": "rustic",
+      "name": "Rustic Warmth",
+      "description": "Earthy farmhouse tones"
+    }
+  ],
+  "layouts": [
+    {
+      "id": "classic",
+      "name": "Classic Fine Dining",
+      "description": "Fullscreen hero, list menu, full sections",
+      "sections": ["marquee", "about", "menu", "chef", "gallery", "testimonials", "contact"],
+      "menuStyle": "list",
+      "heroStyle": "fullscreen"
+    },
+    {
+      "id": "modern",
+      "name": "Modern Showcase",
+      "description": "Split hero, featured dishes, card grid menu",
+      "sections": ["featured", "about", "menu", "testimonials", "contact"],
+      "menuStyle": "cards",
+      "heroStyle": "split"
+    },
+    {
+      "id": "magazine",
+      "name": "Magazine Editorial",
+      "description": "Banner hero, combined about/chef, masonry menu",
+      "sections": ["about-chef", "menu", "gallery", "marquee", "contact"],
+      "menuStyle": "masonry",
+      "heroStyle": "banner"
+    }
+  ]
+}

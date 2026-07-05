@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="noir" data-layout="classic">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dish — Saffron & Sage</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body class="sub-page">
+
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <i class="fas fa-utensils loader-icon"></i>
+      <div class="loader-text">Loading</div>
+      <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <div class="appearance-switcher" id="appearanceSwitcher">
+    <div class="appearance-control">
+      <label for="layoutSelect">
+        <i class="fas fa-layer-group"></i>
+        <span>Structure</span>
+      </label>
+      <select id="layoutSelect" aria-label="Choose site structure"></select>
+    </div>
+    <div class="appearance-control">
+      <label for="themeSelect">
+        <i class="fas fa-palette"></i>
+        <span>Theme</span>
+      </label>
+      <select id="themeSelect" aria-label="Choose color theme"></select>
+    </div>
+  </div>
+
+  <nav class="navbar scrolled" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <i class="fas fa-utensils"></i>
+      <span data-bind="name">Saffron & Sage</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="index.html#chef">Chef</a></li>
+      <li><a href="index.html#gallery">Gallery</a></li>
+      <li><a href="index.html#contact">Reserve</a></li>
+    </ul>
+    <a href="index.html#contact" class="nav-cta">Book a Table</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="index.html#chef">Chef</a></li>
+      <li><a href="index.html#gallery">Gallery</a></li>
+      <li><a href="index.html#contact">Reserve</a></li>
+    </ul>
+  </div>
+
+  <div class="dish-detail" id="dishDetail">
+    <div class="dish-detail-gallery reveal-left">
+      <div class="dish-detail-img-wrap">
+        <img id="dishImage" src="" alt="">
+      </div>
+    </div>
+    <div class="dish-detail-info reveal-right">
+      <nav class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="menu.html" id="dishBreadcrumbMenu">Menu</a>
+        <span>/</span>
+        <span id="dishBreadcrumbCurrent">Dish</span>
+      </nav>
+      <span class="dish-detail-cat" id="dishCategory"></span>
+      <h1 class="dish-detail-name" id="dishName"></h1>
+      <div class="dish-detail-price" id="dishPrice"></div>
+      <div id="dishDietary"></div>
+      <p class="dish-detail-desc" id="dishDesc"></p>
+
+      <div class="dish-detail-meta">
+        <div class="dish-meta-item">
+          <i class="fas fa-wine-glass-alt"></i>
+          <div>
+            <strong>Wine Pairing</strong>
+            <p id="dishWine"></p>
+          </div>
+        </div>
+        <div class="dish-meta-item">
+          <i class="fas fa-hat-chef"></i>
+          <div>
+            <strong>Chef's Note</strong>
+            <p id="dishChefNote"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dish-ingredients">
+        <h3>Ingredients</h3>
+        <ul id="dishIngredients"></ul>
+      </div>
+
+      <div class="dish-detail-actions">
+        <a href="index.html#contact" class="btn btn-primary">Reserve a Table</a>
+        <a href="menu.html" class="btn btn-outline-dark" id="dishBackMenu">Back to Menu</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="section related-dishes-section">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-label reveal">More to Explore</span>
+        <h2 class="section-title reveal">You May Also Like</h2>
+      </div>
+      <div class="menu-cards-grid" id="relatedDishes"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo footer-logo">
+          <i class="fas fa-utensils"></i>
+          <span data-bind="name"></span>
+        </a>
+        <p data-bind="tagline"></p>
+      </div>
+      <p class="footer-copy">&copy; <span data-bind="year"></span> <span data-bind="name"></span>. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="shared.js"></script>
+  <script src="dish.js"></script>
+</body>
+</html>

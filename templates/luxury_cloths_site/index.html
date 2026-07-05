@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAISON NOIR — Luxury Fashion House</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-logo">MAISON NOIR</div>
+    <div class="loader-line"></div>
+  </div>
+
+  <!-- CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">MAISON <span>NOIR</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Collections</a></li>
+      <li><a href="products.html#women">Women</a></li>
+      <li><a href="products.html#men">Men</a></li>
+      <li><a href="stores.html">Boutiques</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <span class="nav-icon"><i class="fas fa-search"></i></span>
+      <span class="nav-icon"><i class="fas fa-user"></i></span>
+      <span class="nav-icon">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="badge">3</span>
+      </span>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-particles" id="heroParticles"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-subtitle">Autumn / Winter 2026 Collection</p>
+      <h1 class="hero-title">The Art of<br><em>Timeless</em> Elegance</h1>
+      <p class="hero-desc">Where master craftsmanship meets contemporary vision. Each piece tells a story of heritage, refined for the modern connoisseur.</p>
+      <div class="hero-buttons">
+        <a href="products.html" class="btn btn-primary"><span>Explore Collection</span></a>
+        <a href="#lookbook" class="btn btn-outline">View Lookbook</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-item">Haute Couture <span class="dot"></span></div>
+      <div class="marquee-item">Italian Leather <span class="dot"></span></div>
+      <div class="marquee-item">Handcrafted Excellence <span class="dot"></span></div>
+      <div class="marquee-item">Silk & Cashmere <span class="dot"></span></div>
+      <div class="marquee-item">Limited Editions <span class="dot"></span></div>
+      <div class="marquee-item">Bespoke Tailoring <span class="dot"></span></div>
+      <div class="marquee-item">Sustainable Luxury <span class="dot"></span></div>
+      <div class="marquee-item">Since 1987 <span class="dot"></span></div>
+      <div class="marquee-item">Haute Couture <span class="dot"></span></div>
+      <div class="marquee-item">Italian Leather <span class="dot"></span></div>
+      <div class="marquee-item">Handcrafted Excellence <span class="dot"></span></div>
+      <div class="marquee-item">Silk & Cashmere <span class="dot"></span></div>
+      <div class="marquee-item">Limited Editions <span class="dot"></span></div>
+      <div class="marquee-item">Bespoke Tailoring <span class="dot"></span></div>
+      <div class="marquee-item">Sustainable Luxury <span class="dot"></span></div>
+      <div class="marquee-item">Since 1987 <span class="dot"></span></div>
+    </div>
+  </div>
+
+  <!-- COLLECTIONS -->
+  <section class="section" id="collections">
+    <div class="section-header reveal">
+      <span class="section-label">Curated Selection</span>
+      <h2 class="section-title">Explore Our <em>Collections</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="collections-grid">
+      <a href="products.html?cat=women" class="collection-card reveal" style="transition-delay: 0.1s">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&h=800&fit=crop" alt="Women's Collection">
+        <div class="collection-overlay">
+          <span class="collection-label">New Season</span>
+          <h3 class="collection-name">Women's Couture</h3>
+          <p class="collection-count">24 Pieces</p>
+        </div>
+        <span class="collection-arrow">↗</span>
+      </a>
+      <a href="products.html?cat=men" class="collection-card reveal" style="transition-delay: 0.2s">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=800&fit=crop" alt="Men's Collection">
+        <div class="collection-overlay">
+          <span class="collection-label">Tailored</span>
+          <h3 class="collection-name">Men's Atelier</h3>
+          <p class="collection-count">18 Pieces</p>
+        </div>
+        <span class="collection-arrow">↗</span>
+      </a>
+      <a href="products.html?cat=accessories" class="collection-card reveal" style="transition-delay: 0.3s">
+        <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=600&h=800&fit=crop" alt="Accessories">
+        <div class="collection-overlay">
+          <span class="collection-label">Artisan Craft</span>
+          <h3 class="collection-name">Accessories</h3>
+          <p class="collection-count">8 Pieces</p>
+        </div>
+        <span class="collection-arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section" style="background: var(--noir-light);" id="featured">
+    <div class="section-header reveal">
+      <span class="section-label">Hand-Picked</span>
+      <h2 class="section-title">Featured <em>Pieces</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="products-grid" id="featuredGrid">
+      <!-- Populated by JS -->
+    </div>
+    <div style="text-align: center; margin-top: 4rem;" class="reveal">
+      <a href="products.html" class="btn btn-outline">View All Collections</a>
+    </div>
+  </section>
+
+  <!-- EDITORIAL / LOOKBOOK -->
+  <section class="editorial" id="lookbook">
+    <div class="editorial-image reveal-left">
+      <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&h=1000&fit=crop" alt="Lookbook">
+    </div>
+    <div class="editorial-content reveal-right">
+      <span class="editorial-season">AW 2026 Lookbook</span>
+      <h2 class="editorial-title">Crafted for Those Who <em>Define</em> Style</h2>
+      <p class="editorial-text">Our Autumn/Winter collection draws inspiration from the chiaroscuro of Renaissance masters — bold contrasts, deep textures, and silhouettes that command presence without saying a word.</p>
+      <a href="products.html" class="btn btn-primary"><span>Discover the Story</span></a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section stats-section">
+    <div class="stats-grid">
+      <div class="stat-item reveal" style="transition-delay: 0.1s">
+        <div class="stat-number" data-target="37">0</div>
+        <div class="stat-label">Years of Heritage</div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay: 0.2s">
+        <div class="stat-number" data-target="42">0</div>
+        <div class="stat-label">Global Boutiques</div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay: 0.3s">
+        <div class="stat-number" data-target="180">0</div>
+        <div class="stat-label">Master Artisans</div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay: 0.4s">
+        <div class="stat-number" data-target="12">0</div>
+        <div class="stat-label">Countries</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section" id="testimonials">
+    <div class="section-header reveal">
+      <span class="section-label">Voices of Distinction</span>
+      <h2 class="section-title">What Our <em>Patrons</em> Say</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="testimonials-slider reveal">
+      <div class="testimonial active">
+        <p class="testimonial-quote">Maison Noir doesn't just make clothing — they craft experiences. Every garment feels like it was made for royalty, yet whispers understated elegance.</p>
+        <p class="testimonial-author">Alessandra Fontaine</p>
+        <p class="testimonial-role">Creative Director, Vogue Italia</p>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-quote">The attention to detail is extraordinary. From the hand-stitched buttonholes to the perfectly weighted fabrics — this is what true luxury looks like.</p>
+        <p class="testimonial-author">James Harrington III</p>
+        <p class="testimonial-role">Fashion Correspondent, The Times</p>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-quote">I've worn Maison Noir to every major gala this season. Nothing else comes close to the way their pieces make you feel — powerful, refined, timeless.</p>
+        <p class="testimonial-author">Victoria Chen-Nakamura</p>
+        <p class="testimonial-role">Philanthropist & Collector</p>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-quote">In a world of fast fashion, Maison Noir is a sanctuary. Their commitment to sustainability without compromising on luxury is unmatched.</p>
+        <p class="testimonial-author">Dr. Emilia Rostova</p>
+        <p class="testimonial-role">Sustainability Advocate</p>
+      </div>
+      <div class="testimonial-dots" id="testimonialDots"></div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section style="padding: 0;">
+    <div style="text-align: center; padding: 4rem 2rem 2rem; background: var(--noir-light);" class="reveal">
+      <span class="section-label">@MaisonNoir</span>
+      <h2 class="section-title" style="font-size: 1.8rem;">Follow Our <em>Journey</em></h2>
+    </div>
+    <div class="instagram-grid">
+      <div class="instagram-item"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=400&fit=crop" alt=""></div>
+      <div class="instagram-item"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&h=400&fit=crop" alt=""></div>
+      <div class="instagram-item"><img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=400&h=400&fit=crop" alt=""></div>
+      <div class="instagram-item"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&h=400&fit=crop" alt=""></div>
+      <div class="instagram-item"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&h=400&fit=crop" alt=""></div>
+      <div class="instagram-item"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=400&fit=crop" alt=""></div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="section newsletter" id="contact">
+    <div class="section-header reveal">
+      <span class="section-label">Stay Connected</span>
+      <h2 class="section-title">Join the <em>Inner Circle</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="reveal">
+      <p style="text-align: center; max-width: 500px; margin: 0 auto; color: var(--silver); font-size: 1.05rem;">Receive exclusive access to private viewings, early releases, and invitations to our seasonal soirées.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='SUBSCRIBED ✓'; this.querySelector('input').value='';">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>MAISON NOIR</h3>
+        <p>Defining luxury fashion since 1987. Where heritage meets modernity, and every stitch tells a story of uncompromising excellence.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Collections</h4>
+        <ul>
+          <li><a href="products.html">New Arrivals</a></li>
+          <li><a href="products.html">Women</a></li>
+          <li><a href="products.html">Men</a></li>
+          <li><a href="products.html">Accessories</a></li>
+          <li><a href="products.html">Sale</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Maison</h4>
+        <ul>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Craftsmanship</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Client Care</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="stores.html">Store Locator</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:concierge@maisonnoir.com">concierge@maisonnoir.com</a></li>
+          <li><a href="tel:+331456789">+33 1 45 67 89 00</a></li>
+          <li><a href="#">12 Rue du Faubourg<br>Saint-Honoré, Paris</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Maison Noir. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Preferences</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

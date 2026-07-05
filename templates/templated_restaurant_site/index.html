@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="noir" data-layout="classic" data-menu-style="list" data-hero-style="fullscreen">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saffron & Sage — Fine Dining</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <i class="fas fa-utensils loader-icon"></i>
+      <div class="loader-text">Loading</div>
+      <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <div class="appearance-switcher" id="appearanceSwitcher">
+    <div class="appearance-control">
+      <label for="layoutSelect">
+        <i class="fas fa-layer-group"></i>
+        <span>Structure</span>
+      </label>
+      <select id="layoutSelect" aria-label="Choose site structure"></select>
+    </div>
+    <div class="appearance-control">
+      <label for="themeSelect">
+        <i class="fas fa-palette"></i>
+        <span>Theme</span>
+      </label>
+      <select id="themeSelect" aria-label="Choose color theme"></select>
+    </div>
+  </div>
+
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <i class="fas fa-utensils"></i>
+      <span data-bind="name">Saffron & Sage</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="#chef">Chef</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Reserve</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Book a Table</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="#chef">Chef</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Reserve</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO — structure changes per data-hero-style -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="" alt="" class="hero-img" id="heroImg">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-split-panel" id="heroSplitPanel"></div>
+    <div class="hero-content">
+      <p class="hero-tag reveal" id="heroTagline"></p>
+      <h1 class="hero-title reveal" data-bind="name" id="heroTitle"></h1>
+      <p class="hero-desc reveal" id="heroDesc"></p>
+      <div class="hero-actions reveal">
+        <a href="menu.html" class="btn btn-primary">View Menu</a>
+        <a href="#contact" class="btn btn-outline">Reserve Now</a>
+      </div>
+      <div class="hero-meta reveal">
+        <span id="heroCuisine"></span>
+        <span class="meta-dot"></span>
+        <span id="heroEstablished"></span>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Discover</span>
+      <div class="scroll-indicator"></div>
+    </div>
+  </section>
+
+  <div class="marquee-section" data-section="marquee">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- FEATURED — Modern Bistro only -->
+  <section class="section featured-section" data-section="featured" id="featured">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label reveal">Chef's Picks</span>
+        <h2 class="section-title reveal">Signature Dishes</h2>
+        <p class="section-subtitle reveal">Our most celebrated plates, crafted with seasonal precision.</p>
+      </div>
+      <div class="featured-grid" id="featuredGrid"></div>
+      <div class="section-cta reveal">
+        <a href="menu.html" class="btn btn-primary">Explore Full Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="about" data-section="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image reveal-left">
+          <img src="" alt="Restaurant interior" id="aboutImg">
+          <div class="about-image-accent"></div>
+        </div>
+        <div class="about-content">
+          <span class="section-label reveal">Our Story</span>
+          <h2 class="section-title reveal" id="aboutTitle"></h2>
+          <p class="section-subtitle reveal" id="aboutSubtitle"></p>
+          <div id="aboutParagraphs"></div>
+          <div class="stats-grid" id="statsGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT + CHEF combined — Rustic only -->
+  <section class="section about-chef-section" data-section="about-chef" id="aboutChef">
+    <div class="container">
+      <div class="about-chef-grid">
+        <div class="about-chef-images reveal-left">
+          <img src="" alt="Restaurant" id="aboutChefImg1" class="about-chef-img-main">
+          <img src="" alt="Chef" id="aboutChefImg2" class="about-chef-img-chef">
+        </div>
+        <div class="about-chef-content">
+          <span class="section-label reveal">Our Story</span>
+          <h2 class="section-title reveal" id="aboutChefTitle"></h2>
+          <div id="aboutChefParagraphs"></div>
+          <div class="about-chef-divider"></div>
+          <blockquote class="chef-quote reveal" id="aboutChefQuote"></blockquote>
+          <p class="chef-signature reveal" id="aboutChefSignature"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section menu-section" id="menu" data-section="menu">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-label reveal">Dining</span>
+        <h2 class="section-title reveal" id="menuTitle"></h2>
+        <p class="section-subtitle reveal" id="menuSubtitle"></p>
+      </div>
+      <div class="menu-tabs reveal" id="menuTabs"></div>
+      <div class="menu-content" id="menuContent"></div>
+      <div class="section-cta center reveal">
+        <a href="menu.html" class="btn btn-outline-dark">View Complete Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section chef-section" id="chef" data-section="chef">
+    <div class="container">
+      <div class="chef-grid">
+        <div class="chef-image-wrap reveal-left">
+          <img src="" alt="Executive Chef" id="chefImg">
+        </div>
+        <div class="chef-content">
+          <span class="section-label reveal">Meet the Chef</span>
+          <h2 class="section-title reveal" id="chefName"></h2>
+          <p class="chef-title reveal" id="chefTitle"></p>
+          <p class="chef-bio reveal" id="chefBio"></p>
+          <blockquote class="chef-quote reveal" id="chefQuote"></blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section gallery-section" id="gallery" data-section="gallery">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-label reveal">Atmosphere</span>
+        <h2 class="section-title reveal">A Feast for the Eyes</h2>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+      <div class="gallery-scroll" id="galleryScroll"></div>
+    </div>
+  </section>
+
+  <section class="section testimonials-section" data-section="testimonials">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-label reveal">Reviews</span>
+        <h2 class="section-title reveal">What Our Guests Say</h2>
+      </div>
+      <div class="testimonials-wrap">
+        <div class="testimonials-slider" id="testimonialsSlider"></div>
+        <div class="testimonials-cards" id="testimonialsCards"></div>
+      </div>
+      <div class="testimonial-dots" id="testimonialDots"></div>
+    </div>
+  </section>
+
+  <section class="section contact-section" id="contact" data-section="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <span class="section-label reveal">Visit Us</span>
+          <h2 class="section-title reveal">Reserve Your Table</h2>
+          <p class="section-subtitle reveal">Join us for an unforgettable culinary experience.</p>
+          <div class="contact-details reveal">
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <strong>Location</strong>
+                <p id="contactAddress"></p>
+                <p id="contactCity"></p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <div>
+                <strong>Phone</strong>
+                <p id="contactPhone"></p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <div>
+                <strong>Email</strong>
+                <p id="contactEmail"></p>
+              </div>
+            </div>
+          </div>
+          <div class="hours-block reveal">
+            <h3>Opening Hours</h3>
+            <ul id="hoursList"></ul>
+          </div>
+          <div class="social-links reveal" id="socialLinks"></div>
+        </div>
+        <form class="reservation-form reveal-right" id="reservationForm">
+          <h3>Make a Reservation</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="resName">Full Name</label>
+              <input type="text" id="resName" required placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label for="resEmail">Email</label>
+              <input type="email" id="resEmail" required placeholder="you@email.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="resDate">Date</label>
+              <input type="date" id="resDate" required>
+            </div>
+            <div class="form-group">
+              <label for="resTime">Time</label>
+              <select id="resTime" required>
+                <option value="">Select time</option>
+                <option value="17:00">5:00 PM</option>
+                <option value="17:30">5:30 PM</option>
+                <option value="18:00">6:00 PM</option>
+                <option value="18:30">6:30 PM</option>
+                <option value="19:00">7:00 PM</option>
+                <option value="19:30">7:30 PM</option>
+                <option value="20:00">8:00 PM</option>
+                <option value="20:30">8:30 PM</option>
+                <option value="21:00">9:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="resGuests">Guests</label>
+            <select id="resGuests" required>
+              <option value="">Number of guests</option>
+              <option value="1">1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5">5 Guests</option>
+              <option value="6">6 Guests</option>
+              <option value="7+">7+ Guests</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="resNotes">Special Requests</label>
+            <textarea id="resNotes" rows="3" placeholder="Allergies, celebrations, seating preferences..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <span>Confirm Reservation</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+          <p class="form-note">Demo form — no data is sent.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo footer-logo">
+          <i class="fas fa-utensils"></i>
+          <span data-bind="name"></span>
+        </a>
+        <p data-bind="tagline"></p>
+      </div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="menu.html">Menu</a>
+        <a href="#chef">Chef</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Reserve</a>
+      </div>
+      <p class="footer-copy">&copy; <span data-bind="year"></span> <span data-bind="name"></span>. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="shared.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

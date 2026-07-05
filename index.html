@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeVolt — Build Fast. Ship Forward.</title>
+<meta name="description" content="CodeVolt: electric, fast, dev-forward software. Websites, business systems and AI automations for Indian businesses and startups.">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-screen-label="Home">
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas class="scene" id="scene"></canvas>
+<div class="grain"></div>
+<div class="volt-loader" id="voltLoader" aria-hidden="true">
+  <div class="vl-core">
+    <svg class="vl-bolt" viewBox="0 0 24 24" fill="none"><path d="M13.5 2 5 13.2h5.2L9 22l9.6-12.2h-5.4L15 2z"/></svg>
+    <div class="vl-track"><span class="vl-charge"></span></div>
+    <div class="vl-label">Charging <b>CodeVolt</b></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <defs><linearGradient id="cvGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d7eff"/><stop offset="1" stop-color="#46e0ff"/></linearGradient></defs>
+          <path class="mk-ring" d="M16 2.4 27.8 9.2V22.8L16 29.6 4.2 22.8V9.2Z" fill="none" stroke="url(#cvGrad)" stroke-width="1.3" opacity=".45"/>
+          <path class="mk-hex" d="M16 5 25.5 10.5V21.5L16 27 6.5 21.5V10.5Z" fill="none" stroke="url(#cvGrad)" stroke-width="2" stroke-linejoin="round"/>
+          <path class="mk-bolt" d="M18.3 8 11 17.4h4.1L13.5 24 21.2 13.9h-4.2L18.3 8z" fill="url(#cvGrad)"/>
+        </svg>
+      </span>
+      <span class="logo-word">CODE<span class="lt">VOLT</span></span>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="contact.html"><span>Start a Project</span></a>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="index.html"><span>01</span>Home</a>
+  <a href="work.html"><span>02</span>Work</a>
+  <a href="services.html"><span>03</span>Services</a>
+  <a href="contact.html"><span>04</span>Contact</a>
+</nav>
+
+<main class="shell">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow reveal">Electric &middot; Fast &middot; Dev-Forward</div>
+      <h1 class="h-display hero-title reveal d1">
+        BUILD FAST.<br>
+        <em class="stroke">SHIP FORWARD.</em>
+      </h1>
+      <p class="hero-sub reveal d2">
+        From restaurant ordering systems to AI automations, CodeVolt designs and ships
+        high-voltage software for Indian businesses and startups — wired to move
+        fast and built to scale forward.
+      </p>
+      <div class="hero-actions reveal d3">
+        <a class="btn btn-primary" href="contact.html"><span>Start a Project</span></a>
+        <a class="btn-text" href="work.html">See selected work <span class="arr">&rarr;</span></a>
+      </div>
+      <div class="hero-meta reveal d4">
+        <span class="avail"><span class="dot"></span>Available &middot; 2 slots for July</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap hero-stats reveal">
+    <div class="stat"><div class="stat-num"><span data-count="40">0</span><sup>+</sup></div><div class="stat-label">Projects Shipped</div></div>
+    <div class="stat"><div class="stat-num"><span data-count="9">0</span></div><div class="stat-label">Industries Served</div></div>
+    <div class="stat"><div class="stat-num"><span data-count="3">0</span><sup>wk</sup></div><div class="stat-label">Avg. Delivery</div></div>
+    <div class="stat"><div class="stat-num"><span data-count="100">0</span><sup>%</sup></div><div class="stat-label">On-Time Ship Rate</div></div>
+  </div>
+  <div class="side-label">CodeVolt &middot; Studio &middot; <span data-year></span></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Business Websites</span><span class="sep">/</span>
+    <span>Ordering Systems</span><span class="sep">/</span>
+    <span>Inventory Dashboards</span><span class="sep">/</span>
+    <span class="m-accent">AI Chatbots</span><span class="sep">/</span>
+    <span>Email Automation</span><span class="sep">/</span>
+    <span>Data Pipelines</span><span class="sep">/</span>
+    <span>Logging &amp; Monitoring</span><span class="sep">/</span>
+    <span class="m-accent">Consulting</span><span class="sep">/</span>
+    <span>Business Websites</span><span class="sep">/</span>
+    <span>Ordering Systems</span><span class="sep">/</span>
+    <span>Inventory Dashboards</span><span class="sep">/</span>
+    <span class="m-accent">AI Chatbots</span><span class="sep">/</span>
+    <span>Email Automation</span><span class="sep">/</span>
+    <span>Data Pipelines</span><span class="sep">/</span>
+    <span>Logging &amp; Monitoring</span><span class="sep">/</span>
+    <span class="m-accent">Consulting</span><span class="sep">/</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section-pad" id="services">
+  <div class="wrap">
+    <div class="services-top reveal">
+      <div class="section-head">
+        <div class="eyebrow">What I Build</div>
+        <h2>WE WIRE<br>EVERY PART OF<br>YOUR STACK.</h2>
+      </div>
+      <p class="services-intro">
+        Whether you run a shop in Pune or a startup chasing scale, you get the same thing:
+        clean, reliable software shipped fast — and someone who actually picks up the phone.
+      </p>
+    </div>
+
+    <div class="svc-grid">
+      <a class="svc-card card-hover reveal" href="services.html">
+        <div class="svc-no">01</div>
+        <h3>Business Websites</h3>
+        <p>Fast, beautiful sites that turn visitors into paying customers.</p>
+        <div class="tags"><span>Landing</span><span>Contact</span><span>Booking</span></div>
+      </a>
+      <a class="svc-card card-hover reveal d1" href="services.html">
+        <div class="svc-no">02</div>
+        <h3>Ordering Systems</h3>
+        <p>Online menus &amp; order processing for restaurants, cafes &amp; shops.</p>
+        <div class="tags"><span>Restaurant</span><span>Payments</span></div>
+      </a>
+      <a class="svc-card card-hover reveal d2" href="services.html">
+        <div class="svc-no">03</div>
+        <h3>Inventory Management</h3>
+        <p>Track stock, suppliers &amp; sales from one clean dashboard.</p>
+        <div class="tags"><span>Dashboard</span><span>Reports</span></div>
+      </a>
+      <a class="svc-card card-hover reveal" href="services.html">
+        <div class="svc-no accent">04</div>
+        <h3>AI Chatbots</h3>
+        <p>Support &amp; sales bots trained on your own business knowledge.</p>
+        <div class="tags"><span>Support</span><span>Sales</span><span>24/7</span></div>
+      </a>
+      <a class="svc-card card-hover reveal d1" href="services.html">
+        <div class="svc-no accent">05</div>
+        <h3>AI Automations</h3>
+        <p>Email auto-reply &amp; classification, document processing, workflows.</p>
+        <div class="tags"><span>Email</span><span>Workflows</span></div>
+      </a>
+      <a class="svc-card card-hover reveal d2" href="services.html">
+        <div class="svc-no accent">06</div>
+        <h3>Data &amp; Logging</h3>
+        <p>Pipelines, logging &amp; monitoring so you always know what's happening.</p>
+        <div class="tags"><span>ETL</span><span>Observability</span></div>
+      </a>
+    </div>
+
+    <div class="svc-foot reveal">
+      <span class="svc-foot-line">+ Consulting &amp; technical advisory, on call.</span>
+      <a class="btn-text" href="services.html">All services &amp; pricing <span class="arr">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- WORK TEASER -->
+<section class="section-pad work-teaser" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Selected Work</div>
+      <h2>SHIPPED &amp; <span class="text-teal">RUNNING.</span></h2>
+    </div>
+
+    <div class="work-list">
+      <a class="work-row card-hover reveal" href="work.html">
+        <div class="work-meta"><span class="work-idx">01</span><span class="work-cat">Restaurant &middot; Ordering</span></div>
+        <div>
+          <h3 class="work-name">Spice Route POS</h3>
+          <p class="work-desc">A QR-to-table ordering &amp; kitchen system for a 3-outlet restaurant. Orders up 28%.</p>
+        </div>
+        <div class="ph work-thumb" data-label="Ordering UI"></div>
+      </a>
+      <a class="work-row card-hover reveal d1" href="work.html">
+        <div class="work-meta"><span class="work-idx">02</span><span class="work-cat">SaaS &middot; AI Automation</span></div>
+        <div>
+          <h3 class="work-name">ReplyDesk AI</h3>
+          <p class="work-desc">Email classifier &amp; auto-responder that handles 70% of a startup's support inbox.</p>
+        </div>
+        <div class="ph work-thumb" data-label="AI Inbox"></div>
+      </a>
+      <a class="work-row card-hover reveal d2" href="work.html">
+        <div class="work-meta"><span class="work-idx">03</span><span class="work-cat">Retail &middot; Inventory</span></div>
+        <div>
+          <h3 class="work-name">StockSync</h3>
+          <p class="work-desc">Real-time inventory &amp; supplier dashboard for a regional electronics chain.</p>
+        </div>
+        <div class="ph work-thumb" data-label="Dashboard"></div>
+      </a>
+    </div>
+
+    <div class="svc-foot reveal">
+      <span class="svc-foot-line">A few of the things I've shipped recently.</span>
+      <a class="btn-text" href="work.html">View all case studies <span class="arr">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section-pad process" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">How I Work</div>
+      <h2>NO AGENCY DRAG.<br>JUST <span class="text-purple">VOLTAGE.</span></h2>
+    </div>
+    <div class="proc-grid">
+      <div class="proc-step reveal">
+        <div class="proc-no">01</div>
+        <h3>Discover</h3>
+        <p>A quick call to understand your business, your customers, and what "done" looks like. You get a fixed quote — no surprises.</p>
+      </div>
+      <div class="proc-step reveal d1">
+        <div class="proc-no">02</div>
+        <h3>Design</h3>
+        <p>I map the flow and design the screens before writing code, so we agree on the look and feel early.</p>
+      </div>
+      <div class="proc-step reveal d2">
+        <div class="proc-no">03</div>
+        <h3>Build</h3>
+        <p>I ship in tight iterations with a live link you can check daily. You're never left wondering where things stand.</p>
+      </div>
+      <div class="proc-step reveal d3">
+        <div class="proc-no">04</div>
+        <h3>Ship &amp; Support</h3>
+        <p>Launch, hand-off docs, and 30 days of support included. Need ongoing help? I stay on retainer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section-pad" id="words">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">In Their Words</div>
+      <h2>CLIENTS WHO<br>CAME BACK.</h2>
+    </div>
+    <div class="quotes">
+      <figure class="quote reveal">
+        <blockquote>CodeVolt built our online ordering system in three weeks. Our regulars now order from the table without flagging a waiter. Sales are up and the staff love it.</blockquote>
+        <figcaption><span class="q-name">Rahul M.</span><span class="q-role">Owner, Spice Route &middot; Pune</span></figcaption>
+      </figure>
+      <figure class="quote reveal d1">
+        <blockquote>We needed an AI layer on our support inbox yesterday. He scoped it, shipped it, and now most tickets are auto-handled. Genuinely felt like having a senior engineer on the team.</blockquote>
+        <figcaption><span class="q-name">Priya S.</span><span class="q-role">Founder, ReplyDesk &middot; Bangalore</span></figcaption>
+      </figure>
+      <figure class="quote reveal d2">
+        <blockquote>Clear communication, fair pricing, and he actually explains things. We've hired him for three projects now and will again.</blockquote>
+        <figcaption><span class="q-name">Imran K.</span><span class="q-role">Director, Volt Electronics</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT TEASER -->
+<section class="section-pad about-teaser" id="about">
+  <div class="wrap about-grid">
+    <div class="ph about-photo reveal" data-label="Your photo"></div>
+    <div class="about-copy reveal d1">
+      <div class="eyebrow">About</div>
+      <h2 class="h-display about-h">CODEVOLT IS<br>ONE DEV.<br><span class="stroke-p">ADITYA.</span></h2>
+      <p>CodeVolt is a one-person studio — and that person is me, Aditya, a full-stack &amp; AI developer based in India. I've spent the last six years building software for small businesses and startups — the kind of work where the thing has to actually run, every day, for real people.</p>
+      <p>I work solo and direct, which means no account managers, no hand-offs, and no jargon. Just one person who designs it, builds it, ships it, and stands behind it.</p>
+      <div class="about-actions">
+        <a class="btn btn-ghost" href="contact.html">Work with me</a>
+        <a class="btn-text" href="services.html">What I offer <span class="arr">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="wrap cta-inner reveal">
+    <h2 class="h-display cta-h">READY TO MOVE<br><em class="stroke">FAST?</em></h2>
+    <p>Tell me what you're working on. I'll reply within a day with honest thoughts and a clear next step — whether we work together or not.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="contact.html"><span>Start a Project</span></a>
+      <a class="btn-text" href="https://wa.me/919999999999" target="_blank" rel="noopener">WhatsApp me <span class="arr">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3 class="h-display">LET'S SHIP<br>SOMETHING FAST.</h3>
+        <a class="footer-mail" href="mailto:hello@codevolt.dev">hello@codevolt.dev</a>
+      </div>
+      <div>
+        <div class="col-title">Navigate</div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="col-title">Elsewhere</div>
+        <ul>
+          <li><a href="https://wa.me/919999999999" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">X / Twitter</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year></span> CodeVolt &middot; Studio by Aditya</span>
+      <span>Designed &amp; built in India</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="assets/scene.js"></script>
+<script>
+  if (window.initScene) window.initScene(document.getElementById('scene'), { mode: 'full' });
+</script>
+<script src="assets/site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="assets/supabase-client.js"></script>
+<script src="assets/dynamic.js"></script>
+</body>
+</html>

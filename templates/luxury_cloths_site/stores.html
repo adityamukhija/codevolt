@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boutiques — MAISON NOIR</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-logo">MAISON NOIR</div>
+    <div class="loader-line"></div>
+  </div>
+
+  <!-- CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" id="navbar">
+    <a href="index.html" class="nav-logo">MAISON <span>NOIR</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Collections</a></li>
+      <li><a href="products.html?cat=women">Women</a></li>
+      <li><a href="products.html?cat=men">Men</a></li>
+      <li><a href="stores.html" style="color: var(--gold);">Boutiques</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <span class="nav-icon"><i class="fas fa-search"></i></span>
+      <span class="nav-icon"><i class="fas fa-user"></i></span>
+      <span class="nav-icon">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="badge">3</span>
+      </span>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="store-locator-hero">
+    <div class="hero-content" style="z-index: 2;">
+      <span class="section-label" style="animation: heroFadeUp 0.8s 0.3s ease forwards; opacity: 0;">Our Global Presence</span>
+      <h1 class="section-title" style="animation: heroFadeUp 0.8s 0.5s ease forwards; opacity: 0; font-size: clamp(2rem, 5vw, 4rem);">Find Your <em>Boutique</em></h1>
+      <div class="section-divider" style="animation: heroFadeUp 0.8s 0.7s ease forwards; opacity: 0;"></div>
+      <p style="margin-top: 1.5rem; color: var(--silver); font-size: 1.1rem; max-width: 500px; animation: heroFadeUp 0.8s 0.9s ease forwards; opacity: 0;">
+        Visit our boutiques across 12 countries for a private shopping experience curated just for you.
+      </p>
+    </div>
+  </div>
+
+  <!-- STORE LOCATOR -->
+  <div class="store-container">
+    <div class="store-sidebar">
+      <div class="store-search">
+        <input type="text" id="storeSearch" placeholder="Search by city, country, or boutique type...">
+      </div>
+      <div class="store-list" id="storeList">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+    <div class="store-map">
+      <div id="map"></div>
+    </div>
+  </div>
+
+  <!-- SERVICES SECTION -->
+  <section class="section" style="background: var(--noir-light);">
+    <div class="section-header reveal">
+      <span class="section-label">In-Boutique Services</span>
+      <h2 class="section-title">The <em>Experience</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="stats-grid" style="max-width: 1000px; margin: 0 auto;">
+      <div class="stat-item reveal" style="transition-delay: 0.1s; text-align: center;">
+        <div style="font-size: 2.5rem; color: var(--gold); margin-bottom: 1rem;"><i class="fas fa-user-tie"></i></div>
+        <h4 style="font-family: var(--font-display); font-size: 1.2rem; color: var(--cream); margin-bottom: 0.5rem;">Personal Styling</h4>
+        <p style="color: var(--ash); font-size: 0.9rem;">One-on-one consultations with our expert stylists</p>
+      </div>
+      <div class="stat-item reveal" style="transition-delay: 0.2s; text-align: center;">
+        <div style="font-size: 2.5rem; color: var(--gold); margin-bottom: 1rem;"><i class="fas fa-ruler"></i></div>
+        <h4 style="font-family: var(--font-display); font-size: 1.2rem; color: var(--cream); margin-bottom: 0.5rem;">Bespoke Tailoring</h4>
+        <p style="color: var(--ash); font-size: 0.9rem;">Made-to-measure services for the perfect fit</p>
+      </div>
+      <div class="stat-item reveal" style="transition-delay: 0.3s; text-align: center;">
+        <div style="font-size: 2.5rem; color: var(--gold); margin-bottom: 1rem;"><i class="fas fa-glass-cheers"></i></div>
+        <h4 style="font-family: var(--font-display); font-size: 1.2rem; color: var(--cream); margin-bottom: 0.5rem;">VIP Lounge</h4>
+        <p style="color: var(--ash); font-size: 0.9rem;">Champagne & refreshments in our private salon</p>
+      </div>
+      <div class="stat-item reveal" style="transition-delay: 0.4s; text-align: center;">
+        <div style="font-size: 2.5rem; color: var(--gold); margin-bottom: 1rem;"><i class="fas fa-gift"></i></div>
+        <h4 style="font-family: var(--font-display); font-size: 1.2rem; color: var(--cream); margin-bottom: 0.5rem;">Gift Services</h4>
+        <p style="color: var(--ash); font-size: 0.9rem;">Luxury packaging and engraving available</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPOINTMENT CTA -->
+  <section class="editorial">
+    <div class="editorial-image reveal-left">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=1000&fit=crop" alt="Boutique Interior">
+    </div>
+    <div class="editorial-content reveal-right">
+      <span class="editorial-season">Private Shopping</span>
+      <h2 class="editorial-title">Book Your <em>Appointment</em></h2>
+      <p class="editorial-text">Experience the Maison Noir difference. Our boutique teams offer private viewings, personal styling sessions, and bespoke tailoring consultations by appointment.</p>
+      <a href="mailto:concierge@maisonnoir.com" class="btn btn-primary"><span>Request Appointment</span></a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>MAISON NOIR</h3>
+        <p>Defining luxury fashion since 1987. Where heritage meets modernity.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Collections</h4>
+        <ul>
+          <li><a href="products.html">New Arrivals</a></li>
+          <li><a href="products.html?cat=women">Women</a></li>
+          <li><a href="products.html?cat=men">Men</a></li>
+          <li><a href="products.html?cat=accessories">Accessories</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Maison</h4>
+        <ul>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Craftsmanship</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Client Care</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="stores.html">Store Locator</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:concierge@maisonnoir.com">concierge@maisonnoir.com</a></li>
+          <li><a href="tel:+331456789">+33 1 45 67 89 00</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Maison Noir. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
