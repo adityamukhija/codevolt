@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — CodeVolt Admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="dashboard-page">
+
+<aside class="sidebar" id="sidebar">
+  <div class="sb-logo">
+    <svg viewBox="0 0 32 32" fill="none" width="24" height="24">
+      <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d7eff"/><stop offset="1" stop-color="#46e0ff"/></linearGradient></defs>
+      <path d="M16 5 25.5 10.5V21.5L16 27 6.5 21.5V10.5Z" fill="none" stroke="url(#g2)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M18.3 8 11 17.4h4.1L13.5 24 21.2 13.9h-4.2L18.3 8z" fill="url(#g2)"/>
+    </svg>
+    <span>CODEVOLT <span class="lt">ADMIN</span></span>
+  </div>
+  <nav class="sb-nav">
+    <a class="sb-link active" data-section="availability">
+      <span class="sb-icon">⚡</span>Availability
+    </a>
+    <a class="sb-link" data-section="projects">
+      <span class="sb-icon">🗂</span>Projects
+    </a>
+    <a class="sb-link" data-section="services">
+      <span class="sb-icon">⚙️</span>Services
+    </a>
+    <a class="sb-link" data-section="pricing">
+      <span class="sb-icon">💰</span>Pricing
+    </a>
+    <a class="sb-link" data-section="testimonials">
+      <span class="sb-icon">💬</span>Testimonials
+    </a>
+  </nav>
+  <div class="sb-footer">
+    <a class="sb-site-link" href="../index.html" target="_blank">↗ View site</a>
+    <button class="sb-logout" id="logoutBtn">Sign out</button>
+  </div>
+</aside>
+
+<main class="admin-main">
+  <div id="section-content">
+    <div class="loading-state">Loading…</div>
+  </div>
+</main>
+
+<!-- Modal -->
+<div class="modal-overlay hidden" id="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modal-title"></h3>
+      <button class="modal-close" id="modal-close">&times;</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot">
+      <button class="btn-cancel" id="modal-cancel">Cancel</button>
+      <button class="btn-save"   id="modal-save">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../assets/supabase-client.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -71,7 +71,9 @@
   <div class="wrap contact-grid">
 
     <!-- FORM -->
-    <form class="contact-form reveal" id="projForm" novalidate>
+    <form class="contact-form reveal" id="projForm" novalidate action="https://formspree.io/adityamukhija6830@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New CodeVolt project inquiry">
+      <input type="hidden" name="needs" id="needsField" value="">
       <div class="field-row">
         <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" placeholder="e.g. Rahul Mehta" required></div>
         <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@business.com" required></div>
@@ -117,21 +119,22 @@
 
       <div class="field"><label for="msg">Tell me about it</label><textarea id="msg" name="msg" placeholder="What are you building, and what's the goal?"></textarea></div>
 
-      <button class="btn btn-primary" type="submit" style="justify-content:center;"><span>Send project brief</span></button>
-      <div class="form-ok" id="formOk">Thanks — your brief is ready to send. I'll get back to you within a day. (Demo form: hook this up to your email or WhatsApp.)</div>
+      <button class="btn btn-primary" type="submit" style="justify-content:center;" id="submitBtn"><span>Send project brief</span></button>
+      <div class="form-ok" id="formOk">Thanks — your brief is on its way. I'll get back to you within a day.</div>
+      <div class="form-ok" id="formErr" style="display:none;color:#ff6b6b;">Something went wrong sending that — please WhatsApp or email me directly instead.</div>
       <p class="form-note">By sending you agree to be contacted about your enquiry. No spam, ever.</p>
     </form>
 
     <!-- SIDE -->
     <aside class="contact-side reveal d1">
-      <a class="contact-card wa" href="https://wa.me/919999999999" target="_blank" rel="noopener">
+      <a class="contact-card wa" href="https://wa.me/917011161414" target="_blank" rel="noopener">
         <span class="cc-label">Fastest reply</span>
         <span class="cc-val">WhatsApp</span>
         <span class="cc-sub">+91 99999 99999 — message me directly, day or night.</span>
       </a>
-      <a class="contact-card" href="mailto:hello@codevolt.dev">
+      <a class="contact-card" href="mailto:adityamukhija6830@gmail.com">
         <span class="cc-label">Email</span>
-        <span class="cc-val" style="color:var(--teal);">hello@codevolt.dev</span>
+        <span class="cc-val" style="color:var(--teal);">adityamukhija6830@gmail.com</span>
         <span class="cc-sub">Best for detailed briefs and documents.</span>
       </a>
       <div class="contact-card">
@@ -189,7 +192,7 @@
     <div class="footer-grid">
       <div>
         <h3 class="h-display">LET'S SHIP<br>SOMETHING FAST.</h3>
-        <a class="footer-mail" href="mailto:hello@codevolt.dev">hello@codevolt.dev</a>
+        <a class="footer-mail" href="mailto:adityamukhija6830@gmail.com">adityamukhija6830@gmail.com</a>
       </div>
       <div>
         <div class="col-title">Navigate</div>
@@ -197,7 +200,7 @@
       </div>
       <div>
         <div class="col-title">Elsewhere</div>
-        <ul><li><a href="https://wa.me/919999999999" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#">GitHub</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">X / Twitter</a></li></ul>
+        <ul><li><a href="https://wa.me/917011161414" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#">GitHub</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">X / Twitter</a></li></ul>
       </div>
     </div>
     <div class="footer-bottom">
@@ -218,10 +221,37 @@
   document.getElementById('chips').addEventListener('click', (e) => {
     if (e.target.classList.contains('chip')) e.target.classList.toggle('on');
   });
-  // form submit (demo)
-  document.getElementById('projForm').addEventListener('submit', (e) => {
+  // form submit
+  document.getElementById('projForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    document.getElementById('formOk').classList.add('show');
+    const form = e.target;
+    const btn = document.getElementById('submitBtn');
+    const ok = document.getElementById('formOk');
+    const err = document.getElementById('formErr');
+    ok.classList.remove('show');
+    err.style.display = 'none';
+
+    const selectedChips = Array.from(document.querySelectorAll('#chips .chip.on')).map((c) => c.textContent);
+    document.getElementById('needsField').value = selectedChips.join(', ');
+
+    btn.disabled = true;
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (res.ok) {
+        ok.classList.add('show');
+        form.reset();
+        document.querySelectorAll('#chips .chip.on').forEach((c) => c.classList.remove('on'));
+      } else {
+        err.style.display = 'block';
+      }
+    } catch {
+      err.style.display = 'block';
+    }
+    btn.disabled = false;
   });
   // FAQ accordion
   document.querySelectorAll('.faq-q').forEach((q) => {

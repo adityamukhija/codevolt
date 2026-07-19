@@ -14,7 +14,7 @@
 
 .template-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
   gap: 1.5rem;
   margin-top: 2rem;
 }
@@ -156,6 +156,581 @@
   .template-grid { grid-template-columns: 1fr; gap: 1rem; }
   .template-info { flex-direction: column; align-items: flex-start; gap: .8rem; }
 }
+
+/* ============================================================
+   Live AI Chat Demo
+   ============================================================ */
+.chat-demo {
+  max-width: 640px;
+  margin: 2rem auto 0;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.chat-demo-bar {
+  display: flex; align-items: center; gap: .6rem;
+  padding: .8rem 1.1rem;
+  background: #090f1c;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.chat-demo-dot { width: 8px; height: 8px; border-radius: 50%; background: #4cff91; box-shadow: 0 0 8px rgba(76,255,145,.7); flex-shrink: 0; animation: chatPulse 2s infinite; }
+@keyframes chatPulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+.chat-demo-name { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--white); }
+.chat-demo-sub { font-family: var(--mono); font-size: .6rem; letter-spacing: .06em; color: var(--muted); margin-left: auto; }
+
+.chat-messages {
+  height: 400px;
+  overflow-y: auto;
+  padding: 1.25rem;
+  display: flex; flex-direction: column; gap: .8rem;
+  scroll-behavior: smooth;
+}
+.chat-msg {
+  max-width: 82%;
+  padding: .7rem 1rem;
+  font-family: var(--body); font-size: .87rem; line-height: 1.55;
+  animation: chatMsgIn .32s var(--ease);
+}
+.chat-msg.bot { align-self: flex-start; background: var(--bg-2); border: 1px solid var(--line-2); color: var(--white); border-radius: 2px 10px 10px 10px; }
+.chat-msg.user { align-self: flex-end; background: var(--teal); color: #fff; border-radius: 10px 2px 10px 10px; }
+.chat-msg b { color: var(--purple); }
+.chat-msg.bot b { color: var(--purple); }
+.chat-msg.user b { color: #fff; }
+@keyframes chatMsgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.chat-typing { align-self: flex-start; display: flex; gap: 4px; padding: .85rem 1.1rem; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 2px 10px 10px 10px; }
+.chat-typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: chatTypingDot 1.2s infinite ease-in-out; }
+.chat-typing span:nth-child(2) { animation-delay: .15s; }
+.chat-typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes chatTypingDot { 0%, 60%, 100% { opacity: .3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+
+.chat-suggestions { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0 1.25rem 1rem; }
+.chat-chip {
+  font-family: var(--mono); font-size: .66rem; letter-spacing: .03em;
+  padding: .45rem .8rem;
+  border: 1px solid var(--line); color: var(--muted);
+  background: transparent; cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.chat-chip:hover { border-color: var(--teal); color: var(--teal); }
+.chat-chip:disabled { opacity: .35; cursor: not-allowed; }
+
+.chat-input-row { display: flex; gap: .6rem; padding: 1rem 1.25rem; border-top: 1px solid var(--line-2); }
+.chat-input {
+  flex: 1; background: var(--bg); border: 1px solid var(--line); color: var(--white);
+  padding: .75rem 1rem; font-family: var(--body); font-size: .87rem;
+}
+.chat-input:focus { outline: none; border-color: var(--teal); }
+.chat-send {
+  background: var(--teal); color: #fff; border: none; padding: 0 1.2rem;
+  font-family: var(--body); font-size: .8rem; font-weight: 500;
+  cursor: pointer; transition: background .2s;
+}
+.chat-send:hover { background: var(--purple); }
+.chat-send:disabled { opacity: .4; cursor: not-allowed; }
+
+.chat-demo-note {
+  text-align: center; margin-top: .9rem;
+  font-family: var(--mono); font-size: .62rem; letter-spacing: .06em;
+  color: var(--muted);
+}
+
+.section-head-center { margin: 0 auto; align-items: center; text-align: center; }
+.section-head-center .eyebrow { justify-content: center; }
+.section-head-center p { margin: 0 auto; }
+
+@media (max-width: 480px) {
+  .chat-messages { height: 340px; }
+  .chat-msg { max-width: 92%; }
+}
+
+/* ============================================================
+   Live Automation Demo — email classifier / invoice extractor
+   ============================================================ */
+.automation-demo {
+  max-width: 900px;
+  margin: 2rem auto 0;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  overflow: hidden;
+}
+.automation-bar {
+  display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+  padding: .8rem 1.1rem;
+  background: #090f1c;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.automation-tabs { display: flex; gap: .4rem; margin-left: auto; }
+.automation-tab {
+  font-family: var(--mono); font-size: .6rem; letter-spacing: .05em; text-transform: uppercase;
+  padding: .4rem .7rem;
+  border: 1px solid var(--line); background: transparent; color: var(--muted);
+  cursor: pointer; transition: border-color .2s, color .2s, background .2s;
+}
+.automation-tab:hover { color: var(--white); border-color: rgba(255,255,255,.2); }
+.automation-tab.active { background: var(--purple); color: #04111f; border-color: var(--purple); }
+
+.automation-body { display: grid; grid-template-columns: 1fr 1fr; }
+@media (max-width: 760px) { .automation-body { grid-template-columns: 1fr; } }
+
+.automation-input-panel {
+  padding: 1.25rem;
+  display: flex; flex-direction: column; gap: .8rem;
+  border-right: 1px solid var(--line-2);
+}
+@media (max-width: 760px) { .automation-input-panel { border-right: none; border-bottom: 1px solid var(--line-2); } }
+
+.automation-label { font-family: var(--mono); font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.automation-textarea {
+  background: var(--bg); border: 1px solid var(--line); color: var(--white);
+  padding: .85rem 1rem; font-family: var(--body); font-size: .84rem; line-height: 1.5;
+  min-height: 170px; resize: vertical;
+}
+.automation-textarea:focus { outline: none; border-color: var(--purple); }
+
+.automation-samples { display: flex; flex-wrap: wrap; gap: .5rem; }
+.automation-sample {
+  font-family: var(--mono); font-size: .62rem; padding: .4rem .7rem;
+  border: 1px solid var(--line); color: var(--muted); background: transparent; cursor: pointer; transition: border-color .2s, color .2s;
+}
+.automation-sample:hover { border-color: var(--purple); color: var(--purple); }
+.automation-sample:disabled, .automation-analyze:disabled { opacity: .4; cursor: not-allowed; }
+
+.automation-output-panel { padding: 1.25rem; display: flex; flex-direction: column; gap: .65rem; min-height: 300px; }
+.automation-placeholder { margin: auto; color: var(--muted-2); font-family: var(--mono); font-size: .7rem; text-align: center; max-width: 220px; line-height: 1.6; }
+.automation-processing { margin: auto; display: flex; align-items: center; gap: .5rem; color: var(--muted); font-family: var(--mono); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; }
+.automation-spinner { width: 12px; height: 12px; border: 2px solid var(--line); border-top-color: var(--purple); border-radius: 50%; animation: autoSpin .7s linear infinite; }
+@keyframes autoSpin { to { transform: rotate(360deg); } }
+
+.automation-field {
+  border: 1px solid var(--line-2); background: var(--bg-2);
+  padding: .65rem .9rem;
+  opacity: 0; transform: translateY(8px);
+  animation: autoFieldIn .4s var(--ease) forwards;
+}
+@keyframes autoFieldIn { to { opacity: 1; transform: none; } }
+.automation-field-label { font-family: var(--mono); font-size: .58rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .3rem; }
+.automation-field-value { font-family: var(--body); font-size: .89rem; color: var(--white); line-height: 1.5; word-break: break-word; }
+.automation-field-value.accent { color: var(--purple); font-weight: 600; }
+
+.automation-confidence-bar { height: 4px; background: var(--line-2); margin-top: .5rem; overflow: hidden; }
+.automation-confidence-fill { height: 100%; background: var(--purple); width: 0%; transition: width .7s var(--ease) .25s; }
+
+.automation-reply-box {
+  border: 1px solid var(--line-2); background: var(--bg-2); padding: .85rem 1rem;
+  font-family: var(--body); font-size: .84rem; line-height: 1.55; color: var(--white);
+  opacity: 0; animation: autoFieldIn .4s var(--ease) forwards; animation-delay: .45s;
+}
+
+/* ============================================================
+   Live Inventory CRUD Demo — StockSync
+   ============================================================ */
+.inventory-demo {
+  max-width: 980px;
+  margin: 2rem auto 0;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  overflow: hidden;
+}
+.inventory-bar {
+  display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+  padding: .8rem 1.1rem;
+  background: #090f1c;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.inv-reset-link {
+  margin-left: auto;
+  font-family: var(--mono); font-size: .6rem; letter-spacing: .05em;
+  color: var(--muted); background: none; border: none; text-decoration: underline;
+  cursor: pointer; transition: color .2s;
+}
+.inv-reset-link:hover { color: var(--teal); }
+
+.inventory-stats {
+  display: flex; gap: 2rem; flex-wrap: wrap;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--line-2);
+}
+.inv-stat-num { font-family: var(--disp); font-size: 1.7rem; font-weight: 700; line-height: 1; color: var(--white); }
+.inv-stat-num.warn { color: #febc2e; }
+.inv-stat-num.danger { color: #ff6b6b; }
+.inv-stat-label { font-family: var(--mono); font-size: .58rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: .3rem; }
+
+.inventory-toolbar {
+  display: flex; gap: .7rem; align-items: center; flex-wrap: wrap;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--line-2);
+}
+.inv-search {
+  flex: 1; min-width: 160px;
+  background: var(--bg); border: 1px solid var(--line); color: var(--white);
+  padding: .6rem .9rem; font-family: var(--body); font-size: .82rem;
+}
+.inv-search:focus { outline: none; border-color: var(--teal); }
+
+.inv-add-form {
+  display: none; flex-wrap: wrap; gap: .7rem; align-items: flex-end;
+  padding: 1rem 1.25rem;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--line-2);
+}
+.inv-add-form.open { display: flex; }
+.inv-field { display: flex; flex-direction: column; gap: .3rem; min-width: 120px; }
+.inv-field label { font-family: var(--mono); font-size: .56rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+.inv-input, .inv-select {
+  background: var(--bg); border: 1px solid var(--line); color: var(--white);
+  padding: .5rem .65rem; font-family: var(--body); font-size: .82rem;
+  appearance: none;
+}
+.inv-input:focus, .inv-select:focus { outline: none; border-color: var(--teal); }
+.inv-select {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%236a7585'/></svg>");
+  background-repeat: no-repeat; background-position: right .6rem center;
+  padding-right: 1.6rem;
+}
+
+.inventory-table-wrap { overflow-x: auto; }
+.inventory-table { width: 100%; border-collapse: collapse; font-family: var(--body); font-size: .82rem; }
+.inventory-table th {
+  text-align: left; padding: .7rem 1.1rem;
+  font-family: var(--mono); font-size: .58rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
+  border-bottom: 1px solid var(--line-2); white-space: nowrap;
+}
+.inventory-table td { padding: .6rem 1.1rem; border-bottom: 1px solid var(--line-2); color: var(--white); vertical-align: middle; }
+.inventory-table tr:last-child td { border-bottom: none; }
+.inventory-table tr.editing td { background: rgba(61,126,255,.06); }
+.inventory-table td.num { font-family: var(--mono); }
+
+.inv-badge {
+  display: inline-flex; align-items: center; gap: .35rem;
+  font-family: var(--mono); font-size: .6rem; letter-spacing: .04em; text-transform: uppercase;
+  padding: .28rem .55rem; border: 1px solid;
+}
+.inv-badge.ok { color: #4cff91; border-color: rgba(76,255,145,.35); background: rgba(76,255,145,.06); }
+.inv-badge.low { color: #febc2e; border-color: rgba(254,188,46,.35); background: rgba(254,188,46,.06); }
+.inv-badge.out { color: #ff6b6b; border-color: rgba(255,107,107,.35); background: rgba(255,107,107,.06); }
+
+.inv-actions { display: flex; gap: .4rem; white-space: nowrap; }
+.inv-icon-btn {
+  min-width: 28px; height: 28px; padding: 0 .5rem; display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: 1px solid var(--line); color: var(--muted);
+  cursor: pointer; transition: border-color .2s, color .2s, background .2s;
+  font-size: .8rem; line-height: 1; font-family: var(--body);
+}
+.inv-icon-btn:hover { border-color: var(--teal); color: var(--teal); }
+.inv-icon-btn.danger:hover { border-color: #ff6b6b; color: #ff6b6b; }
+.inv-icon-btn.confirming { min-width: auto; white-space: nowrap; font-family: var(--mono); font-size: .62rem; letter-spacing: .03em; text-transform: uppercase; border-color: #ff6b6b; color: #ff6b6b; background: rgba(255,107,107,.1); }
+
+.inventory-empty { padding: 2.5rem 1rem; text-align: center; color: var(--muted-2); font-family: var(--mono); font-size: .74rem; }
+
+@media (max-width: 640px) {
+  .inventory-table { font-size: .76rem; }
+  .inventory-table th, .inventory-table td { padding: .55rem .7rem; }
+}
+
+/* ============================================================
+   Live Data Pipeline Demo — PulseFlow
+   ============================================================ */
+.pipeline-demo {
+  max-width: 980px;
+  margin: 2rem auto 0;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  overflow: hidden;
+}
+.pipeline-bar {
+  display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+  padding: .8rem 1.1rem;
+  background: #090f1c;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.pipeline-controls { display: flex; align-items: center; gap: .5rem; margin-left: auto; flex-wrap: wrap; }
+.pipeline-btn {
+  font-family: var(--mono); font-size: .62rem; letter-spacing: .04em; text-transform: uppercase;
+  padding: .4rem .75rem;
+  border: 1px solid var(--line); background: transparent; color: var(--muted);
+  cursor: pointer; transition: border-color .2s, color .2s, background .2s;
+}
+.pipeline-btn:hover { color: var(--white); border-color: rgba(255,255,255,.2); }
+.pipeline-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+.pipeline-btn.danger-btn:hover { border-color: #ff6b6b; color: #ff6b6b; }
+.pipeline-speed { min-width: 90px; padding: .38rem .55rem; font-size: .68rem; }
+
+.pipeline-alert {
+  display: none; align-items: center; gap: .6rem;
+  padding: .65rem 1.1rem;
+  background: rgba(255,107,107,.08); border-bottom: 1px solid rgba(255,107,107,.3);
+  color: #ff6b6b; font-family: var(--mono); font-size: .68rem; letter-spacing: .02em;
+}
+.pipeline-alert.show { display: flex; }
+.pipeline-alert-dot { width: 6px; height: 6px; border-radius: 50%; background: #ff6b6b; flex-shrink: 0; animation: chatPulse 1s infinite; }
+
+.pipeline-flow {
+  display: flex; align-items: flex-start;
+  padding: 1.5rem 1.25rem 1rem;
+  border-bottom: 1px solid var(--line-2);
+  overflow-x: auto;
+}
+.pipeline-node { display: flex; flex-direction: column; align-items: center; gap: .5rem; min-width: 92px; flex-shrink: 0; }
+.pipeline-badge {
+  width: 44px; height: 44px;
+  border: 1px solid var(--line); color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: .7rem;
+  transition: border-color .3s, color .3s, box-shadow .3s;
+}
+.pipeline-node.active .pipeline-badge { border-color: var(--teal); color: var(--teal); box-shadow: 0 0 12px rgba(61,126,255,.4); }
+.pipeline-node.erroring .pipeline-badge { border-color: #ff6b6b; color: #ff6b6b; box-shadow: 0 0 12px rgba(255,107,107,.45); }
+.pipeline-node-name { font-family: var(--mono); font-size: .6rem; letter-spacing: .06em; text-transform: uppercase; color: var(--white); }
+.pipeline-node-count { font-family: var(--disp); font-size: 1.15rem; font-weight: 700; color: var(--muted); line-height: 1; }
+.pipeline-node.active .pipeline-node-count { color: var(--teal); }
+
+.pipeline-line { flex: 1; height: 2px; background: var(--line-2); position: relative; min-width: 20px; margin-top: 21px; }
+.pipeline-packet {
+  position: absolute; top: -3px; left: 0;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--teal); box-shadow: 0 0 8px rgba(61,126,255,.8);
+  opacity: 0;
+}
+.pipeline-packet.flying { animation: pipelinePacket .8s linear; }
+.pipeline-packet.erroring { background: #ff6b6b; box-shadow: 0 0 8px rgba(255,107,107,.8); }
+@keyframes pipelinePacket { 0% { opacity: 1; left: 0; } 92% { opacity: 1; } 100% { opacity: 0; left: 100%; } }
+
+.pipeline-stats { display: flex; gap: 2rem; flex-wrap: wrap; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line-2); align-items: flex-end; }
+.pipeline-stat { display: flex; flex-direction: column; gap: .3rem; }
+.pipeline-spark { display: block; margin-top: .2rem; }
+
+.pipeline-log {
+  height: 220px; overflow-y: auto;
+  background: var(--bg);
+  font-family: var(--mono); font-size: .7rem; line-height: 1.7;
+  padding: .9rem 1.1rem;
+}
+.pipeline-log-line { display: flex; gap: .6rem; opacity: 0; animation: chatMsgIn .25s var(--ease) forwards; }
+.pipeline-log-time { color: var(--muted-2); flex-shrink: 0; }
+.pipeline-log-level { flex-shrink: 0; font-weight: 700; width: 42px; }
+.pipeline-log-level.info { color: var(--muted); }
+.pipeline-log-level.warn { color: #febc2e; }
+.pipeline-log-level.error { color: #ff6b6b; }
+.pipeline-log-msg { color: var(--white); word-break: break-word; }
+
+@media (max-width: 640px) {
+  .pipeline-flow { padding: 1.25rem .9rem .9rem; }
+  .pipeline-node { min-width: 76px; }
+  .pipeline-log { font-size: .66rem; }
+}
+
+/* ============================================================
+   Demo Directory — overview / benefit cards
+   ============================================================ */
+.demo-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+.demo-dir-card {
+  border: 1px solid var(--line-2); background: var(--bg);
+  padding: 1.5rem; display: flex; flex-direction: column; gap: .6rem;
+  transition: border-color .3s var(--ease), background .3s var(--ease), transform .3s var(--ease);
+}
+.demo-dir-card:hover { border-color: rgba(61,126,255,.4); background: var(--panel); transform: translateY(-4px); }
+.demo-dir-no { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; color: var(--teal); }
+.demo-dir-card h3 { font-family: var(--disp); font-size: 1.35rem; font-weight: 700; text-transform: uppercase; line-height: 1.05; }
+.demo-dir-desc { color: var(--muted); font-size: .85rem; line-height: 1.55; }
+.demo-dir-meta { display: flex; flex-direction: column; gap: .45rem; margin-top: .3rem; padding-top: .8rem; border-top: 1px solid var(--line-2); }
+.demo-dir-meta-row { font-size: .78rem; line-height: 1.5; color: var(--white); }
+.demo-dir-meta-label { font-family: var(--mono); font-size: .58rem; letter-spacing: .07em; text-transform: uppercase; color: var(--teal); display: block; margin-bottom: .15rem; }
+.demo-dir-link {
+  margin-top: .6rem; font-family: var(--mono); font-size: .68rem; letter-spacing: .04em;
+  color: var(--white); text-decoration: none; display: inline-flex; align-items: center; gap: .4rem;
+  transition: color .2s, gap .2s;
+}
+.demo-dir-link:hover { color: var(--teal); gap: .6rem; }
+
+/* ============================================================
+   Live Log Analytics Demo — LogLens (Athena + Grafana style)
+   ============================================================ */
+.logquery-demo {
+  max-width: 980px;
+  margin: 2rem auto 0;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  overflow: hidden;
+}
+.logquery-bar {
+  display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+  padding: .8rem 1.1rem;
+  background: #090f1c;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.logquery-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
+.logquery-label { font-family: var(--mono); font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.logquery-editor {
+  width: 100%; background: var(--bg); border: 1px solid var(--line); color: var(--white);
+  font-family: var(--mono); font-size: .78rem; line-height: 1.6;
+  padding: .9rem 1rem; min-height: 120px; resize: vertical;
+}
+.logquery-editor:focus { outline: none; border-color: var(--teal); }
+.logquery-toolbar { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
+.logquery-run-note { font-family: var(--mono); font-size: .62rem; color: var(--muted-2); }
+
+.logquery-meta {
+  display: flex; gap: 1.4rem; flex-wrap: wrap;
+  font-family: var(--mono); font-size: .68rem; color: var(--muted);
+  padding: .8rem 0; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2);
+}
+.logquery-meta b { color: var(--white); font-weight: 700; }
+
+.logquery-results { display: none; flex-direction: column; gap: 1rem; }
+.logquery-results.show { display: flex; }
+.logquery-panel-title { font-family: var(--mono); font-size: .62rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.logquery-chart-wrap { background: var(--bg); border: 1px solid var(--line-2); padding: 1rem; }
+.logquery-annotation {
+  margin-top: .7rem; display: flex; align-items: center; gap: .5rem;
+  font-family: var(--mono); font-size: .68rem; color: #febc2e;
+  padding: .5rem .7rem; background: rgba(254,188,46,.06); border: 1px solid rgba(254,188,46,.3);
+}
+.logquery-annotation.critical { color: #ff6b6b; background: rgba(255,107,107,.06); border-color: rgba(255,107,107,.3); }
+.logquery-annotation-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+.logquery-bars { display: flex; flex-direction: column; gap: .65rem; }
+.logquery-bar-row { display: grid; grid-template-columns: 140px 1fr 74px; align-items: center; gap: .7rem; font-family: var(--mono); font-size: .72rem; }
+.logquery-bar-label { color: var(--white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.logquery-bar-track { height: 10px; background: var(--line-2); position: relative; overflow: hidden; }
+.logquery-bar-fill { height: 100%; background: #3d7eff; transition: width .6s var(--ease); }
+.logquery-bar-fill.warn { background: #febc2e; }
+.logquery-bar-fill.danger { background: #ff6b6b; }
+.logquery-bar-value { text-align: right; color: var(--muted); white-space: nowrap; }
+.logquery-bar-badge {
+  display: inline-block; font-size: .56rem; letter-spacing: .04em; text-transform: uppercase;
+  padding: .1rem .35rem; border: 1px solid currentColor; margin-left: .4rem; vertical-align: middle;
+}
+
+.logquery-table-wrap { overflow-x: auto; }
+.logquery-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: .72rem; }
+.logquery-table th {
+  text-align: left; padding: .5rem .8rem; color: var(--muted);
+  border-bottom: 1px solid var(--line-2); text-transform: uppercase; letter-spacing: .05em; font-size: .6rem;
+}
+.logquery-table td { padding: .45rem .8rem; border-bottom: 1px solid var(--line-2); color: var(--white); }
+.logquery-table tr:last-child td { border-bottom: none; }
+.logquery-table td.status-ok { color: #4cff91; }
+.logquery-table td.status-warn { color: #febc2e; }
+.logquery-table td.status-error { color: #ff6b6b; }
+
+.logquery-svg text { font-family: var(--mono); font-size: 8px; fill: var(--muted); }
+
+@media (max-width: 640px) {
+  .logquery-bar-row { grid-template-columns: 90px 1fr 60px; }
+  .logquery-table { font-size: .66rem; }
+}
+
+/* ============================================================
+   Live Booking Demo — Bloom Salon appointment scheduler
+   ============================================================ */
+.booking-demo {
+  max-width: 780px;
+  margin: 2rem auto 0;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  overflow: hidden;
+}
+.booking-bar {
+  display: flex; align-items: center; gap: .6rem;
+  padding: .8rem 1.1rem;
+  background: #090f1c;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.booking-stepper { display: flex; align-items: flex-start; padding: 1.25rem 1.25rem 0; }
+.booking-step { display: flex; flex-direction: column; align-items: center; gap: .4rem; flex-shrink: 0; }
+.booking-step-badge {
+  width: 30px; height: 30px; border: 1px solid var(--line); color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: .68rem; transition: border-color .3s, color .3s, background .3s;
+}
+.booking-step.active .booking-step-badge { border-color: var(--teal); color: #fff; background: var(--teal); }
+.booking-step.done .booking-step-badge { border-color: var(--teal); color: var(--teal); }
+.booking-step-label { font-family: var(--mono); font-size: .56rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.booking-step.active .booking-step-label, .booking-step.done .booking-step-label { color: var(--white); }
+.booking-step-line { flex: 1; height: 1px; background: var(--line-2); margin: 0 .4rem; margin-top: 15px; transition: background .3s; }
+.booking-step-line.done { background: var(--teal); }
+
+.booking-summary-bar {
+  display: none; flex-wrap: wrap; gap: 1.2rem;
+  margin: 1rem 1.25rem 0; padding: .7rem .9rem;
+  background: var(--bg); border: 1px solid var(--line-2);
+  font-family: var(--mono); font-size: .68rem; color: var(--muted);
+}
+.booking-summary-bar.show { display: flex; }
+.booking-summary-bar b { color: var(--white); }
+
+.booking-panel { padding: 1.5rem 1.25rem; }
+.booking-panel-title { font-family: var(--disp); font-size: 1.35rem; font-weight: 700; text-transform: uppercase; line-height: 1.05; margin-bottom: .25rem; }
+.booking-panel-sub { color: var(--muted); font-size: .82rem; margin-bottom: 1.2rem; }
+
+.booking-service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; }
+.booking-service-card {
+  border: 1px solid var(--line-2); background: var(--bg);
+  padding: 1rem 1.1rem; cursor: pointer; transition: border-color .2s, background .2s, box-shadow .2s;
+  display: flex; flex-direction: column; gap: .35rem; text-align: left;
+}
+.booking-service-card:hover { border-color: rgba(61,126,255,.4); }
+.booking-service-card.selected { border-color: var(--teal); background: rgba(61,126,255,.06); box-shadow: 0 0 0 1px rgba(61,126,255,.3); }
+.booking-service-name { font-family: var(--body); font-weight: 600; color: var(--white); font-size: .88rem; }
+.booking-service-desc { font-size: .74rem; color: var(--muted); line-height: 1.4; }
+.booking-service-meta { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .7rem; color: var(--muted); margin-top: .2rem; }
+.booking-service-meta .price { color: var(--teal); font-weight: 700; }
+
+.booking-field-label { font-family: var(--mono); font-size: .6rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-bottom: .5rem; }
+.booking-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.3rem; }
+.booking-chip {
+  font-family: var(--mono); font-size: .68rem; padding: .5rem .85rem;
+  border: 1px solid var(--line); color: var(--muted); background: transparent; cursor: pointer;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.booking-chip:hover { border-color: rgba(61,126,255,.4); color: var(--white); }
+.booking-chip.selected { background: var(--teal); border-color: var(--teal); color: #fff; }
+.booking-chip .day-num { display: block; font-family: var(--disp); font-size: 1rem; font-weight: 700; margin-top: .15rem; }
+
+.booking-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: .55rem; }
+.booking-slot {
+  border: 1px solid var(--line); background: var(--bg); color: var(--white);
+  text-align: center; padding: .55rem .3rem; font-family: var(--mono); font-size: .7rem;
+  cursor: pointer; transition: border-color .2s, color .2s, background .2s;
+}
+.booking-slot:hover:not(.unavailable) { border-color: var(--teal); color: var(--teal); }
+.booking-slot.selected { background: var(--teal); border-color: var(--teal); color: #fff; }
+.booking-slot.unavailable { color: var(--muted-2); border-color: var(--line-2); cursor: not-allowed; text-decoration: line-through; opacity: .5; }
+
+.booking-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-bottom: .3rem; }
+.booking-form-grid .full { grid-column: 1 / -1; }
+@media (max-width: 500px) { .booking-form-grid { grid-template-columns: 1fr; } }
+
+.booking-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1.4rem; gap: .8rem; }
+
+.booking-confirm { text-align: center; padding: 1rem 0 .5rem; }
+.booking-confirm-icon {
+  width: 56px; height: 56px; margin: 0 auto 1rem; border: 1px solid #4cff91; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; color: #4cff91;
+}
+.booking-confirm-card {
+  max-width: 380px; margin: 1.3rem auto 0; text-align: left;
+  border: 1px solid var(--line-2); background: var(--bg); padding: 1.1rem 1.3rem;
+}
+.booking-confirm-row { display: flex; justify-content: space-between; padding: .4rem 0; border-bottom: 1px solid var(--line-2); font-size: .82rem; }
+.booking-confirm-row:last-child { border-bottom: none; }
+.booking-confirm-row span:first-child { color: var(--muted); font-family: var(--mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .04em; }
+.booking-confirm-row span:last-child { color: var(--white); font-weight: 600; text-align: right; }
+.booking-confirm-note { margin-top: 1rem; color: var(--muted-2); font-family: var(--mono); font-size: .64rem; }
+
+@media (max-width: 560px) {
+  .booking-step-label { display: none; }
+  .booking-stepper { padding: 1rem .9rem 0; }
+}
 </style>
 </head>
 <body data-screen-label="Work">
@@ -283,7 +858,519 @@
         </div>
       </article>
 
+      <!-- CORNER SHOP -->
+      <article class="template-card reveal d2">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <span class="bd r"></span><span class="bd y"></span><span class="bd g"></span>
+            <span class="browser-url">corner-and-co.codevolt.dev</span>
+          </div>
+          <div class="preview-viewport" id="vp-shop">
+            <div class="preview-scaler" id="sc-shop">
+              <iframe src="templates/corner_shop_site/index.html" loading="lazy" scrolling="no" title="Corner &amp; Co — General Store Template"></iframe>
+            </div>
+            <div class="preview-overlay" onclick="openTemplate('shop')">
+              <div class="preview-overlay-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                Preview fullscreen
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="template-info">
+          <div class="template-info-left">
+            <span class="tpl-cat">Retail &middot; General Store</span>
+            <h3>Corner &amp; Co</h3>
+          </div>
+          <div class="template-actions">
+            <button class="btn btn-primary btn-sm" onclick="openTemplate('shop')"><span>Preview</span></button>
+            <a class="btn-text" href="contact.html">Build mine <span class="arr">&rarr;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- SALON -->
+      <article class="template-card reveal">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <span class="bd r"></span><span class="bd y"></span><span class="bd g"></span>
+            <span class="browser-url">bloom-salon.codevolt.dev</span>
+          </div>
+          <div class="preview-viewport" id="vp-salon">
+            <div class="preview-scaler" id="sc-salon">
+              <iframe src="templates/bloom_salon_site/index.html" loading="lazy" scrolling="no" title="Bloom Salon &amp; Spa Template"></iframe>
+            </div>
+            <div class="preview-overlay" onclick="openTemplate('salon')">
+              <div class="preview-overlay-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                Preview fullscreen
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="template-info">
+          <div class="template-info-left">
+            <span class="tpl-cat">Beauty &middot; Salon &amp; Spa</span>
+            <h3>Bloom Salon &amp; Spa</h3>
+          </div>
+          <div class="template-actions">
+            <button class="btn btn-primary btn-sm" onclick="openTemplate('salon')"><span>Preview</span></button>
+            <a class="btn-text" href="contact.html">Build mine <span class="arr">&rarr;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- B2B LOGISTICS -->
+      <article class="template-card reveal d1">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <span class="bd r"></span><span class="bd y"></span><span class="bd g"></span>
+            <span class="browser-url">vantage-logistics.codevolt.dev</span>
+          </div>
+          <div class="preview-viewport" id="vp-b2b">
+            <div class="preview-scaler" id="sc-b2b">
+              <iframe src="templates/vantage_b2b_site/index.html" loading="lazy" scrolling="no" title="Vantage Logistics — B2B Template"></iframe>
+            </div>
+            <div class="preview-overlay" onclick="openTemplate('b2b')">
+              <div class="preview-overlay-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                Preview fullscreen
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="template-info">
+          <div class="template-info-left">
+            <span class="tpl-cat">B2B &middot; Logistics &amp; SaaS</span>
+            <h3>Vantage Logistics</h3>
+          </div>
+          <div class="template-actions">
+            <button class="btn btn-primary btn-sm" onclick="openTemplate('b2b')"><span>Preview</span></button>
+            <a class="btn-text" href="contact.html">Build mine <span class="arr">&rarr;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CAMPAIGN -->
+      <article class="template-card reveal d2">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <span class="bd r"></span><span class="bd y"></span><span class="bd g"></span>
+            <span class="browser-url">deshmukh-ward12.codevolt.dev</span>
+          </div>
+          <div class="preview-viewport" id="vp-campaign">
+            <div class="preview-scaler" id="sc-campaign">
+              <iframe src="templates/forward_campaign_site/index.html" loading="lazy" scrolling="no" title="Deshmukh for Ward 12 — Campaign Template"></iframe>
+            </div>
+            <div class="preview-overlay" onclick="openTemplate('campaign')">
+              <div class="preview-overlay-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                Preview fullscreen
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="template-info">
+          <div class="template-info-left">
+            <span class="tpl-cat">Civic &middot; Campaign (demo only)</span>
+            <h3>Deshmukh for Ward 12</h3>
+          </div>
+          <div class="template-actions">
+            <button class="btn btn-primary btn-sm" onclick="openTemplate('campaign')"><span>Preview</span></button>
+            <a class="btn-text" href="contact.html">Build mine <span class="arr">&rarr;</span></a>
+          </div>
+        </div>
+      </article>
+
     </div>
+  </div>
+</section>
+
+<!-- DEMO DIRECTORY -->
+<section class="section-pad" id="demo-directory" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Live Demos</div>
+      <h2>PROOF,<br>NOT <span class="text-teal">PROMISES.</span></h2>
+      <p>
+        Everything below is a real, working build you can click through yourself &mdash; not a screenshot, not a slide.
+        Each one maps to a service I offer, so you can see exactly what you'd be getting before you ever talk to me.
+      </p>
+    </div>
+
+    <div class="demo-directory-grid">
+      <div class="demo-dir-card reveal">
+        <span class="demo-dir-no">01</span>
+        <h3>AI Chatbot</h3>
+        <p class="demo-dir-desc">A front-desk assistant that answers menu, hours, delivery and booking questions instantly, day or night.</p>
+        <div class="demo-dir-meta">
+          <div class="demo-dir-meta-row"><span class="demo-dir-meta-label">Best for</span>Restaurants, salons, clinics, and local businesses fielding the same questions all day</div>
+          <div class="demo-dir-meta-row"><span class="demo-dir-meta-label">The benefit</span>Cuts repetitive calls and DMs so your team spends time on customers, not FAQs</div>
+        </div>
+        <a class="demo-dir-link" href="#ai-demo">Try the demo <span class="arr">&rarr;</span></a>
+      </div>
+
+      <div class="demo-dir-card reveal d1">
+        <span class="demo-dir-no">02</span>
+        <h3>AI Automation</h3>
+        <p class="demo-dir-desc">Classifies inbound emails by urgency and intent, and pulls structured fields straight out of invoices.</p>
+        <div class="demo-dir-meta">
+          <div class="demo-dir-meta-row"><span class="demo-dir-meta-label">Best for</span>Support teams, agencies, and finance or ops teams buried in inbox and paperwork</div>
+          <div class="demo-dir-meta-row"><span class="demo-dir-meta-label">The benefit</span>Routes urgent tickets first and kills manual data entry from documents</div>
+        </div>
+        <a class="demo-dir-link" href="#automation-demo">Try the demo <span class="arr">&rarr;</span></a>
+      </div>
+
+      <div class="demo-dir-card reveal d2">
+        <span class="demo-dir-no">03</span>
+        <h3>Inventory Management</h3>
+        <p class="demo-dir-desc">A real add / edit / delete stock dashboard with live low-stock and out-of-stock alerts.</p>
+        <div class="demo-dir-meta">
+          <div class="demo-dir-meta-row"><span class="demo-dir-meta-label">Best for</span>Retailers, distributors, and small manufacturers tracking physical stock</div>
+          <div class="demo-dir-meta-row"><span class="demo-dir-meta-label">The benefit</span>Flags a stockout before it costs you a sale, without a spreadsheet</div>
+        </div>
+        <a class="demo-dir-link" href="#inventory-demo">Try the demo <span class="arr">&rarr;</span></a>
+      </div>
+
+      <div class="demo-dir-card reveal">
+        <span class="demo-dir-no">04</span>
+        <h3>Data Pipeline Monitoring</h3>
+        <p class="demo-dir-desc">A live ETL pipeline showing throughput, error rates and structured logs updating in real time.</p>
+        <div class="demo-dir-meta">
+          <div class="demo-dir-meta-row"><span class="demo-dir-meta-label">Best for</span>SaaS products, e-commerce backends, and anything moving data between systems</div>
+          <div class="demo-dir-meta-row"><span class="demo-dir-meta-label">The benefit</span>Surfaces a failure the moment it happens, not when a customer complains</div>
+        </div>
+        <a class="demo-dir-link" href="#pipeline-demo">Try the demo <span class="arr">&rarr;</span></a>
+      </div>
+
+      <div class="demo-dir-card reveal d1">
+        <span class="demo-dir-no">05</span>
+        <h3>Log Analytics Console</h3>
+        <p class="demo-dir-desc">A SQL-over-logs query console with Grafana-style charts, modeled on an Athena + Grafana observability stack.</p>
+        <div class="demo-dir-meta">
+          <div class="demo-dir-meta-row"><span class="demo-dir-meta-label">Best for</span>Engineering teams running production infra who need to debug an incident fast</div>
+          <div class="demo-dir-meta-row"><span class="demo-dir-meta-label">The benefit</span>Turns raw logs into an answer in seconds instead of grepping files at 2am</div>
+        </div>
+        <a class="demo-dir-link" href="#logquery-demo">Try the demo <span class="arr">&rarr;</span></a>
+      </div>
+
+      <div class="demo-dir-card reveal d2">
+        <span class="demo-dir-no">06</span>
+        <h3>Appointment Booking</h3>
+        <p class="demo-dir-desc">A real multi-step flow &mdash; pick a service, stylist and open time slot, then confirm.</p>
+        <div class="demo-dir-meta">
+          <div class="demo-dir-meta-row"><span class="demo-dir-meta-label">Best for</span>Salons, clinics, consultants, and any business that runs on appointments</div>
+          <div class="demo-dir-meta-row"><span class="demo-dir-meta-label">The benefit</span>Cuts no-shows and phone tag by letting clients book themselves, any hour</div>
+        </div>
+        <a class="demo-dir-link" href="#booking-demo">Try the demo <span class="arr">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE AI DEMO -->
+<section class="section-pad" id="ai-demo" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head section-head-center reveal">
+      <div class="eyebrow">Live Demo &middot; Try it yourself</div>
+      <h2>ASK VOLT CAFE'S<br><span class="text-teal">AI ASSISTANT.</span></h2>
+      <p>
+        A real, working chatbot I built for a demo cafe — not a screenshot. This is the same kind of AI front-desk
+        assistant I can wire up for your business. Ask it about the menu, hours, or delivery below.
+      </p>
+    </div>
+
+    <div class="chat-demo reveal">
+      <div class="chat-demo-bar">
+        <span class="chat-demo-dot"></span>
+        <span class="chat-demo-name">Volt Cafe &middot; AI Assistant</span>
+        <span class="chat-demo-sub">Interactive demo</span>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-suggestions" id="chatSuggestions"></div>
+      <div class="chat-input-row">
+        <input class="chat-input" id="chatInput" type="text" placeholder="Ask about the menu, hours, delivery…" autocomplete="off" maxlength="200">
+        <button class="chat-send" id="chatSend" type="button">Send</button>
+      </div>
+    </div>
+    <div class="chat-demo-note">Demo business &middot; scripted responses &middot; built entirely client-side, no server or API involved</div>
+  </div>
+</section>
+
+<!-- LIVE AUTOMATION DEMO -->
+<section class="section-pad" id="automation-demo" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head section-head-center reveal">
+      <div class="eyebrow">Live Demo &middot; AI Automation</div>
+      <h2>WATCH AUTOMATION<br><span class="text-purple">HAPPEN.</span></h2>
+      <p>
+        Two more working builds &mdash; an email classifier and a document field extractor, the same kind of automation
+        that handles a real support inbox or invoice pile. Paste your own text or try a sample.
+      </p>
+    </div>
+
+    <div class="automation-demo reveal">
+      <div class="automation-bar">
+        <span class="chat-demo-dot"></span>
+        <span class="chat-demo-name" id="autoBarTitle">Email Classifier</span>
+        <div class="automation-tabs">
+          <button class="automation-tab active" data-mode="email" type="button">Email Classifier</button>
+          <button class="automation-tab" data-mode="doc" type="button">Invoice Extractor</button>
+        </div>
+      </div>
+
+      <div class="automation-body">
+        <div class="automation-input-panel">
+          <label class="automation-label" id="autoInputLabel" for="autoInput">Paste an email to classify</label>
+          <textarea class="automation-textarea" id="autoInput" placeholder="Paste an email here…"></textarea>
+          <div class="automation-samples" id="autoSamples"></div>
+          <button class="btn btn-primary btn-sm automation-analyze" id="autoAnalyzeBtn" type="button" style="justify-content:center;"><span id="autoAnalyzeLabel">Classify email</span></button>
+        </div>
+        <div class="automation-output-panel" id="autoOutput">
+          <div class="automation-placeholder">Output will appear here once you analyze something.</div>
+        </div>
+      </div>
+    </div>
+    <div class="chat-demo-note">Rule-based pattern matching &middot; built entirely client-side, no server or API involved</div>
+  </div>
+</section>
+
+<!-- LIVE INVENTORY CRUD DEMO -->
+<section class="section-pad" id="inventory-demo" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head section-head-center reveal">
+      <div class="eyebrow">Live Demo &middot; Inventory Management</div>
+      <h2>MANAGE STOCK<br><span class="text-teal">IN REAL TIME.</span></h2>
+      <p>
+        A working inventory dashboard for StockSync, the electronics-chain system I built. Add items, edit stock levels,
+        delete SKUs &mdash; every change is real and saved to your browser.
+      </p>
+    </div>
+
+    <div class="inventory-demo reveal">
+      <div class="inventory-bar">
+        <span class="chat-demo-dot"></span>
+        <span class="chat-demo-name">StockSync &middot; Inventory</span>
+        <button class="inv-reset-link" id="invResetBtn" type="button">Reset demo data</button>
+      </div>
+
+      <div class="inventory-stats">
+        <div>
+          <div class="inv-stat-num" id="invStatTotal">0</div>
+          <div class="inv-stat-label">Total SKUs</div>
+        </div>
+        <div>
+          <div class="inv-stat-num warn" id="invStatLow">0</div>
+          <div class="inv-stat-label">Low Stock</div>
+        </div>
+        <div>
+          <div class="inv-stat-num danger" id="invStatOut">0</div>
+          <div class="inv-stat-label">Out of Stock</div>
+        </div>
+      </div>
+
+      <div class="inventory-toolbar">
+        <input class="inv-search" id="invSearch" type="text" placeholder="Search by name, category or SKU…" autocomplete="off">
+        <button class="btn btn-primary btn-sm" id="invAddToggle" type="button"><span>+ Add Item</span></button>
+      </div>
+
+      <div class="inv-add-form" id="invAddForm">
+        <div class="inv-field" style="flex:2;min-width:180px;">
+          <label for="invNewName">Item name</label>
+          <input class="inv-input" id="invNewName" type="text" placeholder="e.g. LED Bulb 9W">
+        </div>
+        <div class="inv-field">
+          <label for="invNewCategory">Category</label>
+          <select class="inv-select" id="invNewCategory">
+            <option>Lighting</option>
+            <option>Cables &amp; Chargers</option>
+            <option>Audio</option>
+            <option>Smart Home</option>
+            <option>Appliances</option>
+          </select>
+        </div>
+        <div class="inv-field" style="min-width:90px;">
+          <label for="invNewStock">Stock</label>
+          <input class="inv-input" id="invNewStock" type="number" min="0" value="0">
+        </div>
+        <div class="inv-field" style="min-width:90px;">
+          <label for="invNewReorder">Reorder at</label>
+          <input class="inv-input" id="invNewReorder" type="number" min="0" value="5">
+        </div>
+        <div class="inv-field" style="min-width:100px;">
+          <label for="invNewPrice">Price (&#8377;)</label>
+          <input class="inv-input" id="invNewPrice" type="number" min="0" value="0">
+        </div>
+        <button class="btn btn-primary btn-sm" id="invAddSave" type="button" style="justify-content:center;"><span>Save</span></button>
+        <button class="btn btn-ghost btn-sm" id="invAddCancel" type="button" style="justify-content:center;">Cancel</button>
+      </div>
+
+      <div class="inventory-table-wrap">
+        <table class="inventory-table">
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Item</th>
+              <th>Category</th>
+              <th>Stock</th>
+              <th>Reorder At</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="invTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="chat-demo-note">Real add / edit / delete &middot; saved to your browser&#39;s local storage &middot; no server, no database, no cost</div>
+  </div>
+</section>
+
+<!-- LIVE DATA PIPELINE DEMO -->
+<section class="section-pad" id="pipeline-demo" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head section-head-center reveal">
+      <div class="eyebrow">Live Demo &middot; Data &amp; Logging</div>
+      <h2>WATCH DATA<br><span class="text-purple">FLOW.</span></h2>
+      <p>
+        A simulated order-processing pipeline with the kind of real-time monitoring I build for clients &mdash;
+        live throughput, error tracking, and a structured log tail. Pause it, break it, watch it recover.
+      </p>
+    </div>
+
+    <div class="pipeline-demo reveal">
+      <div class="pipeline-bar">
+        <span class="chat-demo-dot" id="pipelineDot"></span>
+        <span class="chat-demo-name">PulseFlow &middot; Order Pipeline</span>
+        <div class="pipeline-controls">
+          <select class="inv-select pipeline-speed" id="pipelineSpeed">
+            <option value="1400">Slow</option>
+            <option value="800" selected>Normal</option>
+            <option value="350">Fast</option>
+          </select>
+          <button class="pipeline-btn active" id="pipelinePause" type="button">Pause</button>
+          <button class="pipeline-btn danger-btn" id="pipelineInjectError" type="button">Inject Error</button>
+        </div>
+      </div>
+
+      <div class="pipeline-alert" id="pipelineAlert">
+        <span class="pipeline-alert-dot"></span>
+        <span id="pipelineAlertText">Error rate above threshold &mdash; check the Transform stage.</span>
+      </div>
+
+      <div class="pipeline-flow" id="pipelineFlow">
+        <div class="pipeline-node" data-stage="ingest">
+          <div class="pipeline-badge">01</div>
+          <div class="pipeline-node-name">Ingest</div>
+          <div class="pipeline-node-count" id="countIngest">0</div>
+        </div>
+        <div class="pipeline-line"><span class="pipeline-packet" id="packet0"></span></div>
+        <div class="pipeline-node" data-stage="validate">
+          <div class="pipeline-badge">02</div>
+          <div class="pipeline-node-name">Validate</div>
+          <div class="pipeline-node-count" id="countValidate">0</div>
+        </div>
+        <div class="pipeline-line"><span class="pipeline-packet" id="packet1"></span></div>
+        <div class="pipeline-node" data-stage="transform">
+          <div class="pipeline-badge">03</div>
+          <div class="pipeline-node-name">Transform</div>
+          <div class="pipeline-node-count" id="countTransform">0</div>
+        </div>
+        <div class="pipeline-line"><span class="pipeline-packet" id="packet2"></span></div>
+        <div class="pipeline-node" data-stage="load">
+          <div class="pipeline-badge">04</div>
+          <div class="pipeline-node-name">Load</div>
+          <div class="pipeline-node-count" id="countLoad">0</div>
+        </div>
+      </div>
+
+      <div class="pipeline-stats">
+        <div class="pipeline-stat">
+          <div class="inv-stat-num" id="statThroughput">0<span style="font-size:.9rem;color:var(--muted);">/s</span></div>
+          <div class="inv-stat-label">Throughput</div>
+          <svg class="pipeline-spark" id="pipelineSpark" width="90" height="28" viewBox="0 0 90 28"></svg>
+        </div>
+        <div class="pipeline-stat">
+          <div class="inv-stat-num" id="statTotal">0</div>
+          <div class="inv-stat-label">Total Processed</div>
+        </div>
+        <div class="pipeline-stat">
+          <div class="inv-stat-num" id="statErrorRate">0%</div>
+          <div class="inv-stat-label">Error Rate</div>
+        </div>
+        <div class="pipeline-stat">
+          <div class="inv-stat-num" id="statUptime">00:00</div>
+          <div class="inv-stat-label">Uptime</div>
+        </div>
+      </div>
+
+      <div class="pipeline-log" id="pipelineLog"></div>
+    </div>
+    <div class="chat-demo-note">Simulated pipeline &middot; built entirely client-side, no server or API involved</div>
+  </div>
+</section>
+
+<!-- LIVE LOG ANALYTICS DEMO -->
+<section class="section-pad" id="logquery-demo" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head section-head-center reveal">
+      <div class="eyebrow">Live Demo &middot; Logging &amp; Observability</div>
+      <h2>QUERY LOGS<br><span class="text-teal">LIKE ATHENA.</span></h2>
+      <p>
+        A SQL-over-logs query console styled after AWS Athena, with results visualized the way I'd wire them up
+        in Grafana &mdash; the same observability stack I build for clients running production infrastructure.
+      </p>
+    </div>
+
+    <div class="logquery-demo reveal">
+      <div class="logquery-bar">
+        <span class="chat-demo-dot"></span>
+        <span class="chat-demo-name">LogLens &middot; Query Console</span>
+        <span class="chat-demo-sub">Athena + Grafana style</span>
+      </div>
+
+      <div class="logquery-body">
+        <div class="logquery-editor-row">
+          <label class="logquery-label" for="logQueryInput">Athena SQL query &middot; logs.access_logs</label>
+          <textarea class="logquery-editor" id="logQueryInput" spellcheck="false"></textarea>
+          <div class="automation-samples" id="logQuerySamples"></div>
+          <div class="logquery-toolbar">
+            <button class="btn btn-primary btn-sm" id="logQueryRunBtn" type="button" style="justify-content:center;"><span>Run Query</span></button>
+            <span class="logquery-run-note">Scans logs.access_logs (S3, partitioned by hour)</span>
+          </div>
+        </div>
+
+        <div id="logQueryOutput"></div>
+      </div>
+    </div>
+    <div class="chat-demo-note">Sample query results over generated log data &middot; built entirely client-side, no server or API involved</div>
+  </div>
+</section>
+
+<!-- LIVE BOOKING DEMO -->
+<section class="section-pad" id="booking-demo" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head section-head-center reveal">
+      <div class="eyebrow">Live Demo &middot; Appointment Booking</div>
+      <h2>BOOK IN<br><span class="text-purple">FOUR TAPS.</span></h2>
+      <p>
+        A real multi-step booking flow for Bloom Salon &mdash; pick a service, a stylist, a real open slot, and confirm.
+        The same booking system I'd wire up for any salon, clinic, or appointment-based business.
+      </p>
+    </div>
+
+    <div class="booking-demo reveal">
+      <div class="booking-bar">
+        <span class="chat-demo-dot"></span>
+        <span class="chat-demo-name">Bloom Salon &middot; Book an Appointment</span>
+      </div>
+
+      <div class="booking-stepper" id="bookingStepper"></div>
+      <div class="booking-summary-bar" id="bookingSummaryBar"></div>
+      <div class="booking-panel" id="bookingPanel"></div>
+    </div>
+    <div class="chat-demo-note">Real multi-step flow, simulated availability &middot; no real booking is made, built entirely client-side</div>
   </div>
 </section>
 
@@ -324,7 +1411,7 @@
     <div class="footer-grid">
       <div>
         <h3 class="h-display">LET'S SHIP<br>SOMETHING FAST.</h3>
-        <a class="footer-mail" href="mailto:hello@codevolt.dev">hello@codevolt.dev</a>
+        <a class="footer-mail" href="mailto:adityamukhija6830@gmail.com">adityamukhija6830@gmail.com</a>
       </div>
       <div>
         <div class="col-title">Navigate</div>
@@ -332,7 +1419,7 @@
       </div>
       <div>
         <div class="col-title">Elsewhere</div>
-        <ul><li><a href="https://wa.me/919999999999" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#">GitHub</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">X / Twitter</a></li></ul>
+        <ul><li><a href="https://wa.me/917011161414" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#">GitHub</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">X / Twitter</a></li></ul>
       </div>
     </div>
     <div class="footer-bottom">
@@ -365,6 +1452,10 @@ function scalePreview(vpId, scId) {
 function initScales() {
   scalePreview('vp-luxury', 'sc-luxury');
   scalePreview('vp-restaurant', 'sc-restaurant');
+  scalePreview('vp-shop', 'sc-shop');
+  scalePreview('vp-salon', 'sc-salon');
+  scalePreview('vp-b2b', 'sc-b2b');
+  scalePreview('vp-campaign', 'sc-campaign');
 }
 window.addEventListener('load', initScales);
 window.addEventListener('resize', initScales);
@@ -378,6 +1469,22 @@ var TEMPLATES = {
   restaurant: {
     title: 'Saffron & Sage — Restaurant Template',
     src: 'templates/templated_restaurant_site/index.html'
+  },
+  shop: {
+    title: 'Corner & Co — General Store Template',
+    src: 'templates/corner_shop_site/index.html'
+  },
+  salon: {
+    title: 'Bloom Salon & Spa Template',
+    src: 'templates/bloom_salon_site/index.html'
+  },
+  b2b: {
+    title: 'Vantage Logistics — B2B Template',
+    src: 'templates/vantage_b2b_site/index.html'
+  },
+  campaign: {
+    title: 'Deshmukh for Ward 12 — Campaign Template (demo only)',
+    src: 'templates/forward_campaign_site/index.html'
   }
 };
 
@@ -403,6 +1510,1341 @@ function closeTemplate() {
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') closeTemplate();
 });
+</script>
+
+<script>
+// ============================================================
+// Volt Cafe AI Assistant — scripted demo chatbot
+// Fully client-side: keyword-matched responses over a small
+// knowledge base, with a simulated typing delay for realism.
+// No API calls, no backend, no cost.
+// ============================================================
+(function () {
+  var KB = [
+    {
+      keywords: ['menu', 'food', 'eat', 'coffee', 'dish', 'pastry', 'breakfast', 'lunch', 'serve', 'items', 'dinner'],
+      answer: "Here's what's popular: <br>&bull; Flat White &mdash; &#8377;180<br>&bull; Cold Brew &mdash; &#8377;190<br>&bull; Avocado Toast &mdash; &#8377;250<br>&bull; Berry Pancakes &mdash; &#8377;220<br>&bull; Vegan Buddha Bowl &mdash; &#8377;280<br>Want to know about allergens or delivery?"
+    },
+    {
+      keywords: ['hour', 'open', 'close', 'timing', 'time'],
+      answer: "We're open <b>8 AM &ndash; 10 PM</b>, all seven days. Kitchen closes 30 minutes before closing for last orders."
+    },
+    {
+      keywords: ['where', 'location', 'address', 'find', 'direction'],
+      answer: "You'll find us at 14 Koregaon Park Lane, Pune. Free parking round the back."
+    },
+    {
+      keywords: ['deliver', 'delivery', 'swiggy', 'zomato', 'takeaway', 'pickup', 'online order'],
+      answer: "We deliver via Swiggy &amp; Zomato within 5km, or call ahead for pickup &mdash; ready in about 15 minutes."
+    },
+    {
+      keywords: ['wifi', 'wi-fi', 'internet', 'laptop', 'work here', 'study'],
+      answer: "Yep &mdash; free WiFi and plenty of plug points. Stay as long as you like."
+    },
+    {
+      keywords: ['allerg', 'gluten', 'nut', 'dairy', 'vegan', 'vegetarian'],
+      answer: "Most dishes can be made gluten-free or dairy-free on request &mdash; the full allergen chart is on the last page of the menu."
+    },
+    {
+      keywords: ['loyalty', 'reward', 'discount', 'points', 'membership'],
+      answer: "Our loyalty card gets you a free coffee after every 8 visits &mdash; ask at the counter, it's free to join."
+    },
+    {
+      keywords: ['book', 'reserve', 'table', 'reservation', 'group', 'party'],
+      answer: "For groups of 6 or more we recommend booking ahead &mdash; just message us here and we'll hold a table."
+    },
+    {
+      keywords: ['who are you', 'are you real', 'are you ai', 'human or', 'robot', 'built you', 'made you'],
+      answer: "I'm Volt Cafe's AI front-desk assistant &mdash; built by CodeVolt to handle the questions a team gets asked fifty times a day, so the humans can focus on the people in front of them."
+    },
+    {
+      keywords: ['price', 'cost', 'expensive', 'cheap', 'how much'],
+      answer: "Coffees run &#8377;150&ndash;220, mains &#8377;220&ndash;320. Ask me about a specific dish and I'll give you the exact price."
+    }
+  ];
+
+  var FALLBACKS = [
+    "I don't have an answer for that one &mdash; try asking about the menu, hours, delivery, or booking a table.",
+    "I'm not trained on that yet. I'm best with menu, hours, location, delivery and bookings!"
+  ];
+
+  var SUGGESTIONS = ["What's on the menu?", "Are you open now?", "Do you deliver?", "Can I book a table?"];
+
+  var messagesEl = document.getElementById('chatMessages');
+  var suggestionsEl = document.getElementById('chatSuggestions');
+  var inputEl = document.getElementById('chatInput');
+  var sendBtn = document.getElementById('chatSend');
+  var busy = false;
+
+  function esc(s) {
+    var d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  function addMessage(role, html) {
+    var msg = document.createElement('div');
+    msg.className = 'chat-msg ' + role;
+    msg.innerHTML = html;
+    messagesEl.appendChild(msg);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return msg;
+  }
+
+  function match(text) {
+    var lower = text.toLowerCase();
+    var best = null, bestScore = 0;
+    KB.forEach(function (entry) {
+      var score = 0;
+      entry.keywords.forEach(function (kw) {
+        if (lower.indexOf(kw) !== -1) score += kw.length; // longer/more-specific matches win ties
+      });
+      if (score > bestScore) { bestScore = score; best = entry; }
+    });
+    if (best) return best.answer;
+    return FALLBACKS[Math.floor(Math.random() * FALLBACKS.length)];
+  }
+
+  function setBusy(state) {
+    busy = state;
+    inputEl.disabled = state;
+    sendBtn.disabled = state;
+    Array.prototype.forEach.call(suggestionsEl.querySelectorAll('.chat-chip'), function (c) { c.disabled = state; });
+  }
+
+  function respond(userText) {
+    addMessage('user', esc(userText));
+    setBusy(true);
+
+    var typing = document.createElement('div');
+    typing.className = 'chat-typing';
+    typing.innerHTML = '<span></span><span></span><span></span>';
+    messagesEl.appendChild(typing);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+
+    var delay = 480 + Math.random() * 520;
+    setTimeout(function () {
+      typing.remove();
+      addMessage('bot', match(userText));
+      setBusy(false);
+      inputEl.focus();
+    }, delay);
+  }
+
+  function send() {
+    var text = inputEl.value.trim();
+    if (!text || busy) return;
+    inputEl.value = '';
+    respond(text);
+  }
+
+  sendBtn.addEventListener('click', send);
+  inputEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') send();
+  });
+
+  SUGGESTIONS.forEach(function (q) {
+    var chip = document.createElement('button');
+    chip.className = 'chat-chip';
+    chip.type = 'button';
+    chip.textContent = q;
+    chip.addEventListener('click', function () {
+      if (busy) return;
+      respond(q);
+    });
+    suggestionsEl.appendChild(chip);
+  });
+
+  // Greeting
+  addMessage('bot', "Hey! I'm Volt Cafe's AI assistant. Ask me about our menu, hours, delivery, or bookings &mdash; or tap a question below.");
+})();
+</script>
+
+<script>
+// ============================================================
+// AI Automation Demo — email classifier + invoice extractor
+// Fully client-side: keyword scoring for classification, regex
+// line-matching for field extraction. No API calls, no cost.
+// ============================================================
+(function () {
+  var EMAIL_CATEGORIES = {
+    urgent: {
+      label: 'Urgent · Escalate', color: '#ff6b6b',
+      keywords: ['refund', 'immediately', 'unacceptable', 'dispute', 'asap', 'urgent', 'not arrived', 'cancel my', 'furious', 'complaint'],
+      reply: "Hi there — I'm really sorry about this experience. I've flagged your case as urgent and a team member will personally follow up within the hour with a resolution. Your order reference has been logged for priority review."
+    },
+    sales: {
+      label: 'Sales Lead', color: '#46e0ff',
+      keywords: ['pricing', 'price', 'plan', 'trial', 'demo', 'quote', 'interested', 'purchase', 'buy', 'call this week'],
+      reply: "Thanks for reaching out! I'd love to walk you through pricing and find the right plan for you — here's a link to grab a slot on my calendar this week, or reply here with a good time and I'll call you directly."
+    },
+    spam: {
+      label: 'Spam · Auto-discard', color: '#6a7585',
+      keywords: ['congratulations', 'you have won', "you've been selected", 'claim your prize', 'click here now', 'free iphone', 'limited time offer', 'act fast'],
+      reply: "(No reply sent — flagged as spam and moved out of the inbox automatically.)"
+    },
+    support: {
+      label: 'Support Ticket', color: '#4cff91',
+      keywords: ['help', 'issue', 'problem', 'not working', 'how do i', 'question about', 'trouble', 'error'],
+      reply: "Thanks for letting us know — I've opened a support ticket for this. Could you share a screenshot or a bit more detail so our team can look into it right away?"
+    }
+  };
+
+  var EMAIL_SAMPLES = [
+    { label: 'Angry refund request', text: "Hi, I ordered a jacket two weeks ago and it still hasn't arrived. This is unacceptable — I want a full refund immediately or I'm disputing the charge with my bank. Order #48213." },
+    { label: 'Pricing question', text: "Hey! Loved the demo on your site. Could you tell me your pricing for a small business plan, and if there's a free trial? Happy to hop on a call this week." },
+    { label: 'Prize spam', text: "CONGRATULATIONS!!! You've been selected to WIN a FREE iPhone 15!! Click here now to claim your prize before it expires. Limited time offer, act fast!" }
+  ];
+
+  var DOC_SAMPLES = [
+    { label: 'Catering invoice', text: "INVOICE #INV-2291\nVendor: Spice Route Kitchen Pvt Ltd\nDate: 14 Feb 2026\nBill To: CodeVolt Studio\nItems: Catering services (40 covers)\nSubtotal: ₹42,000\nGST (18%): ₹7,560\nTotal Due: ₹49,560\nDue Date: 28 Feb 2026" },
+    { label: 'SaaS receipt', text: "Receipt from CloudHost Services\nInvoice No: CH-88213\nBilled To: ReplyDesk AI\nBilling Date: 03/03/2026\nPlan: Pro Monthly\nAmount Paid: ₹4,999\nPayment Method: Visa •••• 4242" }
+  ];
+
+  var mode = 'email';
+  var busy = false;
+
+  var barTitle = document.getElementById('autoBarTitle');
+  var tabs = document.querySelectorAll('.automation-tab');
+  var inputLabel = document.getElementById('autoInputLabel');
+  var inputEl = document.getElementById('autoInput');
+  var samplesEl = document.getElementById('autoSamples');
+  var analyzeBtn = document.getElementById('autoAnalyzeBtn');
+  var analyzeLabel = document.getElementById('autoAnalyzeLabel');
+  var outputEl = document.getElementById('autoOutput');
+
+  function esc(s) {
+    var d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  function renderSamples() {
+    samplesEl.innerHTML = '';
+    var list = mode === 'email' ? EMAIL_SAMPLES : DOC_SAMPLES;
+    list.forEach(function (s) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'automation-sample';
+      btn.textContent = s.label;
+      btn.addEventListener('click', function () {
+        if (busy) return;
+        inputEl.value = s.text;
+      });
+      samplesEl.appendChild(btn);
+    });
+  }
+
+  function resetOutput() {
+    outputEl.innerHTML = '<div class="automation-placeholder">Output will appear here once you analyze something.</div>';
+  }
+
+  function setMode(next) {
+    mode = next;
+    tabs.forEach(function (t) { t.classList.toggle('active', t.dataset.mode === next); });
+    if (mode === 'email') {
+      barTitle.textContent = 'Email Classifier';
+      inputLabel.textContent = 'Paste an email to classify';
+      inputEl.placeholder = 'Paste an email here…';
+      analyzeLabel.textContent = 'Classify email';
+    } else {
+      barTitle.textContent = 'Invoice Extractor';
+      inputLabel.textContent = 'Paste an invoice or receipt';
+      inputEl.placeholder = 'Paste invoice or receipt text here…';
+      analyzeLabel.textContent = 'Extract fields';
+    }
+    inputEl.value = '';
+    renderSamples();
+    resetOutput();
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      if (busy || t.dataset.mode === mode) return;
+      setMode(t.dataset.mode);
+    });
+  });
+
+  function classifyEmail(text) {
+    var lower = text.toLowerCase();
+    var best = null, bestScore = 0, totalScore = 0;
+    Object.keys(EMAIL_CATEGORIES).forEach(function (key) {
+      var cat = EMAIL_CATEGORIES[key];
+      var score = 0;
+      cat.keywords.forEach(function (kw) {
+        if (lower.indexOf(kw) !== -1) score += kw.length;
+      });
+      totalScore += score;
+      if (score > bestScore) { bestScore = score; best = key; }
+    });
+    if (!best) best = 'support';
+    var confidence = bestScore === 0 ? 58 : Math.min(97, Math.round(55 + (bestScore / Math.max(totalScore, bestScore)) * 40));
+    return { key: best, cat: EMAIL_CATEGORIES[best], confidence: confidence };
+  }
+
+  function extractDoc(text) {
+    var lines = text.split('\n');
+    var fields = { invoice: null, vendor: null, date: null, amount: null };
+    lines.forEach(function (raw) {
+      var line = raw.trim();
+      var m;
+      if (!fields.invoice && (m = line.match(/^(invoice\s*(no\.?|#)?|receipt\s*#)\s*:?\s*#?([A-Za-z0-9\-]+)/i))) fields.invoice = m[3];
+      if (!fields.vendor && (m = line.match(/^(vendor|from|receipt from|billed by)\s*:?\s*(.+)$/i))) fields.vendor = m[2];
+      if (!fields.date && (m = line.match(/^(date|billing date|invoice date)\s*:?\s*(.+)$/i))) fields.date = m[2];
+      if (!fields.amount && (m = line.match(/^(total( due)?|amount paid)\s*:?\s*(₹[\d,]+(\.\d+)?)/i))) fields.amount = m[3];
+    });
+    return fields;
+  }
+
+  function fieldHTML(label, value, accent, delay) {
+    return '<div class="automation-field" style="animation-delay:' + delay + 's;">' +
+      '<div class="automation-field-label">' + esc(label) + '</div>' +
+      '<div class="automation-field-value' + (accent ? ' accent' : '') + '">' + value + '</div>' +
+      '</div>';
+  }
+
+  function renderEmailResult(text) {
+    var result = classifyEmail(text);
+    var html = '';
+    html += fieldHTML('Category', esc(result.cat.label), true, 0);
+    html += '<div class="automation-field" style="animation-delay:.15s;">' +
+      '<div class="automation-field-label">Confidence</div>' +
+      '<div class="automation-field-value">' + result.confidence + '%</div>' +
+      '<div class="automation-confidence-bar"><div class="automation-confidence-fill" id="confFill"></div></div>' +
+      '</div>';
+    html += '<div class="automation-field-label" style="margin-top:.3rem;">Suggested reply</div>';
+    html += '<div class="automation-reply-box">' + esc(result.cat.reply) + '</div>';
+    outputEl.innerHTML = html;
+    requestAnimationFrame(function () {
+      var fill = document.getElementById('confFill');
+      if (fill) fill.style.width = result.confidence + '%';
+    });
+  }
+
+  function renderDocResult(text) {
+    var fields = extractDoc(text);
+    var html = '';
+    html += fieldHTML('Invoice / Receipt #', fields.invoice ? esc(fields.invoice) : '<span style="color:var(--muted-2);">Not found</span>', true, 0);
+    html += fieldHTML('Vendor', fields.vendor ? esc(fields.vendor) : '<span style="color:var(--muted-2);">Not found</span>', false, .1);
+    html += fieldHTML('Date', fields.date ? esc(fields.date) : '<span style="color:var(--muted-2);">Not found</span>', false, .2);
+    html += fieldHTML('Amount Due', fields.amount ? esc(fields.amount) : '<span style="color:var(--muted-2);">Not found</span>', true, .3);
+    outputEl.innerHTML = html;
+  }
+
+  function analyze() {
+    var text = inputEl.value.trim();
+    if (!text || busy) return;
+    busy = true;
+    analyzeBtn.disabled = true;
+    Array.prototype.forEach.call(samplesEl.querySelectorAll('.automation-sample'), function (b) { b.disabled = true; });
+
+    outputEl.innerHTML = '<div class="automation-processing"><span class="automation-spinner"></span>' + (mode === 'email' ? 'Classifying…' : 'Extracting fields…') + '</div>';
+
+    var delay = 550 + Math.random() * 500;
+    setTimeout(function () {
+      if (mode === 'email') renderEmailResult(text); else renderDocResult(text);
+      busy = false;
+      analyzeBtn.disabled = false;
+      Array.prototype.forEach.call(samplesEl.querySelectorAll('.automation-sample'), function (b) { b.disabled = false; });
+    }, delay);
+  }
+
+  analyzeBtn.addEventListener('click', analyze);
+
+  renderSamples();
+})();
+</script>
+
+<script>
+// ============================================================
+// StockSync Inventory Demo — real client-side CRUD
+// State lives in localStorage. No API calls, no backend, no cost.
+// ============================================================
+(function () {
+  var STORAGE_KEY = 'codevolt-stocksync-demo';
+
+  var SEED = [
+    { id: 1, sku: 'SKU-0001', name: 'LED Bulb 9W',            category: 'Lighting',          stock: 42, reorder: 15, price: 149 },
+    { id: 2, sku: 'SKU-0002', name: 'Extension Cord 5m',      category: 'Cables & Chargers',  stock: 8,  reorder: 10, price: 399 },
+    { id: 3, sku: 'SKU-0003', name: 'USB-C Cable 1m',         category: 'Cables & Chargers',  stock: 60, reorder: 20, price: 199 },
+    { id: 4, sku: 'SKU-0004', name: 'Bluetooth Speaker Mini', category: 'Audio',              stock: 3,  reorder: 8,  price: 1299 },
+    { id: 5, sku: 'SKU-0005', name: 'Smart Plug WiFi',        category: 'Smart Home',         stock: 0,  reorder: 12, price: 899 },
+    { id: 6, sku: 'SKU-0006', name: 'Power Bank 10000mAh',    category: 'Cables & Chargers',  stock: 21, reorder: 10, price: 1099 },
+    { id: 7, sku: 'SKU-0007', name: 'Ceiling Fan 48"',        category: 'Appliances',         stock: 5,  reorder: 6,  price: 2199 },
+    { id: 8, sku: 'SKU-0008', name: 'LED Strip Light 5m',     category: 'Lighting',           stock: 14, reorder: 10, price: 649 }
+  ];
+
+  var items = [];
+  var nextId = 1;
+  var editingId = null;
+  var searchTerm = '';
+
+  var tbody = document.getElementById('invTableBody');
+  var searchEl = document.getElementById('invSearch');
+  var addToggle = document.getElementById('invAddToggle');
+  var addForm = document.getElementById('invAddForm');
+  var addSave = document.getElementById('invAddSave');
+  var addCancel = document.getElementById('invAddCancel');
+  var resetBtn = document.getElementById('invResetBtn');
+  var statTotal = document.getElementById('invStatTotal');
+  var statLow = document.getElementById('invStatLow');
+  var statOut = document.getElementById('invStatOut');
+
+  function esc(s) {
+    var d = document.createElement('div');
+    d.textContent = String(s);
+    return d.innerHTML;
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        items = JSON.parse(raw);
+        nextId = items.reduce(function (m, it) { return Math.max(m, it.id); }, 0) + 1;
+        return;
+      }
+    } catch (e) { /* fall through to seed */ }
+    items = SEED.map(function (it) { return Object.assign({}, it); });
+    nextId = items.length + 1;
+  }
+
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (e) { /* storage unavailable — demo still works in-memory */ }
+  }
+
+  function statusFor(item) {
+    if (item.stock <= 0) return { cls: 'out', label: 'Out of Stock' };
+    if (item.stock <= item.reorder) return { cls: 'low', label: 'Low Stock' };
+    return { cls: 'ok', label: 'In Stock' };
+  }
+
+  function currency(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
+
+  function renderStats() {
+    var low = 0, out = 0;
+    items.forEach(function (it) {
+      if (it.stock <= 0) out++;
+      else if (it.stock <= it.reorder) low++;
+    });
+    statTotal.textContent = items.length;
+    statLow.textContent = low;
+    statOut.textContent = out;
+  }
+
+  function filtered() {
+    if (!searchTerm) return items;
+    var q = searchTerm.toLowerCase();
+    return items.filter(function (it) {
+      return it.name.toLowerCase().indexOf(q) !== -1 ||
+             it.category.toLowerCase().indexOf(q) !== -1 ||
+             it.sku.toLowerCase().indexOf(q) !== -1;
+    });
+  }
+
+  function rowHTML(item) {
+    var st = statusFor(item);
+    if (editingId === item.id) {
+      return '' +
+        '<tr class="editing" data-id="' + item.id + '">' +
+        '<td class="num">' + esc(item.sku) + '</td>' +
+        '<td><input class="inv-input" data-field="name" value="' + esc(item.name) + '"></td>' +
+        '<td>' +
+          '<select class="inv-select" data-field="category">' +
+          ['Lighting', 'Cables & Chargers', 'Audio', 'Smart Home', 'Appliances'].map(function (c) {
+            return '<option' + (c === item.category ? ' selected' : '') + '>' + esc(c) + '</option>';
+          }).join('') +
+          '</select>' +
+        '</td>' +
+        '<td><input class="inv-input" data-field="stock" type="number" min="0" value="' + item.stock + '" style="width:70px;"></td>' +
+        '<td><input class="inv-input" data-field="reorder" type="number" min="0" value="' + item.reorder + '" style="width:70px;"></td>' +
+        '<td><input class="inv-input" data-field="price" type="number" min="0" value="' + item.price + '" style="width:85px;"></td>' +
+        '<td><span class="inv-badge ' + st.cls + '">' + st.label + '</span></td>' +
+        '<td class="inv-actions">' +
+          '<button class="inv-icon-btn" data-action="save" title="Save">&#10003;</button>' +
+          '<button class="inv-icon-btn" data-action="cancel" title="Cancel">&#10005;</button>' +
+        '</td>' +
+        '</tr>';
+    }
+    return '' +
+      '<tr data-id="' + item.id + '">' +
+      '<td class="num">' + esc(item.sku) + '</td>' +
+      '<td>' + esc(item.name) + '</td>' +
+      '<td>' + esc(item.category) + '</td>' +
+      '<td class="num">' + item.stock + '</td>' +
+      '<td class="num">' + item.reorder + '</td>' +
+      '<td class="num">' + currency(item.price) + '</td>' +
+      '<td><span class="inv-badge ' + st.cls + '">' + st.label + '</span></td>' +
+      '<td class="inv-actions">' +
+        '<button class="inv-icon-btn" data-action="edit" title="Edit">&#9998;</button>' +
+        '<button class="inv-icon-btn danger" data-action="delete" title="Delete">&#128465;</button>' +
+      '</td>' +
+      '</tr>';
+  }
+
+  function render() {
+    var list = filtered();
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="8"><div class="inventory-empty">' +
+        (items.length ? 'No items match your search.' : 'No items yet — add your first SKU above.') +
+        '</div></td></tr>';
+    } else {
+      tbody.innerHTML = list.map(rowHTML).join('');
+    }
+    renderStats();
+  }
+
+  // ---- Add item ----
+  function openAddForm() {
+    addForm.classList.add('open');
+    document.getElementById('invNewName').focus();
+  }
+  function closeAddForm() {
+    addForm.classList.remove('open');
+    document.getElementById('invNewName').value = '';
+    document.getElementById('invNewStock').value = '0';
+    document.getElementById('invNewReorder').value = '5';
+    document.getElementById('invNewPrice').value = '0';
+  }
+  addToggle.addEventListener('click', function () {
+    addForm.classList.contains('open') ? closeAddForm() : openAddForm();
+  });
+  addCancel.addEventListener('click', closeAddForm);
+  addSave.addEventListener('click', function () {
+    var name = document.getElementById('invNewName').value.trim();
+    if (!name) { document.getElementById('invNewName').focus(); return; }
+    var category = document.getElementById('invNewCategory').value;
+    var stock = Math.max(0, parseInt(document.getElementById('invNewStock').value, 10) || 0);
+    var reorder = Math.max(0, parseInt(document.getElementById('invNewReorder').value, 10) || 0);
+    var price = Math.max(0, parseInt(document.getElementById('invNewPrice').value, 10) || 0);
+    var id = nextId++;
+    items.push({ id: id, sku: 'SKU-' + String(id).padStart(4, '0'), name: name, category: category, stock: stock, reorder: reorder, price: price });
+    save();
+    closeAddForm();
+    render();
+  });
+
+  // ---- Search ----
+  searchEl.addEventListener('input', function () {
+    searchTerm = searchEl.value.trim();
+    render();
+  });
+
+  // ---- Reset demo data ----
+  resetBtn.addEventListener('click', function () {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    editingId = null;
+    load();
+    render();
+  });
+
+  // ---- Row actions (edit / save / cancel / delete via event delegation) ----
+  var pendingDeleteId = null;
+  var pendingDeleteTimer = null;
+
+  function clearPendingDelete() {
+    pendingDeleteId = null;
+    if (pendingDeleteTimer) { clearTimeout(pendingDeleteTimer); pendingDeleteTimer = null; }
+  }
+
+  tbody.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    var tr = btn.closest('tr');
+    var id = tr && parseInt(tr.dataset.id, 10);
+    var action = btn.dataset.action;
+
+    if (action === 'edit') {
+      clearPendingDelete();
+      editingId = id;
+      render();
+      return;
+    }
+
+    if (action === 'cancel') {
+      editingId = null;
+      render();
+      return;
+    }
+
+    if (action === 'save') {
+      var item = items.find(function (it) { return it.id === id; });
+      if (!item) return;
+      var nameInput = tr.querySelector('[data-field="name"]');
+      var name = nameInput.value.trim();
+      if (!name) { nameInput.focus(); return; }
+      item.name = name;
+      item.category = tr.querySelector('[data-field="category"]').value;
+      item.stock = Math.max(0, parseInt(tr.querySelector('[data-field="stock"]').value, 10) || 0);
+      item.reorder = Math.max(0, parseInt(tr.querySelector('[data-field="reorder"]').value, 10) || 0);
+      item.price = Math.max(0, parseInt(tr.querySelector('[data-field="price"]').value, 10) || 0);
+      editingId = null;
+      save();
+      render();
+      return;
+    }
+
+    if (action === 'delete') {
+      if (pendingDeleteId === id) {
+        items = items.filter(function (it) { return it.id !== id; });
+        clearPendingDelete();
+        save();
+        render();
+        return;
+      }
+      clearPendingDelete();
+      pendingDeleteId = id;
+      btn.classList.add('confirming');
+      btn.innerHTML = 'Confirm?';
+      btn.title = 'Click again to confirm delete';
+      pendingDeleteTimer = setTimeout(function () {
+        clearPendingDelete();
+        render();
+      }, 3000);
+    }
+  });
+
+  load();
+  render();
+})();
+</script>
+
+<script>
+// ============================================================
+// PulseFlow Data Pipeline Demo — simulated real-time monitoring
+// Pure client-side interval loop generating plausible pipeline
+// telemetry. No API calls, no backend, no cost.
+// ============================================================
+(function () {
+  var counts = { ingest: 0, validate: 0, transform: 0, load: 0 };
+  var throughputHistory = [];
+  var errorWindow = []; // rolling 1/0 per tick, capped at 20
+  var uptimeSeconds = 0;
+  var running = true;
+  var errorInjected = false;
+  var errorInjectTimer = null;
+  var tickTimer = null;
+  var uptimeTimer = null;
+
+  var speedSelect = document.getElementById('pipelineSpeed');
+  var pauseBtn = document.getElementById('pipelinePause');
+  var injectBtn = document.getElementById('pipelineInjectError');
+  var alertBox = document.getElementById('pipelineAlert');
+  var alertText = document.getElementById('pipelineAlertText');
+  var logEl = document.getElementById('pipelineLog');
+  var sparkEl = document.getElementById('pipelineSpark');
+  var statThroughput = document.getElementById('statThroughput');
+  var statTotal = document.getElementById('statTotal');
+  var statErrorRate = document.getElementById('statErrorRate');
+  var statUptime = document.getElementById('statUptime');
+  var flowEl = document.getElementById('pipelineFlow');
+
+  var STAGE_NODES = {
+    ingest: flowEl.querySelector('[data-stage="ingest"]'),
+    validate: flowEl.querySelector('[data-stage="validate"]'),
+    transform: flowEl.querySelector('[data-stage="transform"]'),
+    load: flowEl.querySelector('[data-stage="load"]')
+  };
+  var COUNT_EL = {
+    ingest: document.getElementById('countIngest'),
+    validate: document.getElementById('countValidate'),
+    transform: document.getElementById('countTransform'),
+    load: document.getElementById('countLoad')
+  };
+  var PACKETS = [document.getElementById('packet0'), document.getElementById('packet1'), document.getElementById('packet2')];
+
+  var INFO_MSGS = [
+    'Ingested batch from orders-topic',
+    'Validation passed for batch',
+    'Transformed batch → normalized schema',
+    'Loaded batch into warehouse.orders',
+    'Checkpoint committed'
+  ];
+  var WARN_MSGS = [
+    'Batch contained records with missing tax_id — auto-corrected',
+    'Retrying warehouse write (attempt 2/3)',
+    'Schema drift detected on field ‘discount_pct’ — coerced to float'
+  ];
+  var ERROR_MSGS = {
+    validate: 'Validation failed — {n} record(s) rejected (invalid currency code)',
+    transform: 'Transform step threw on field ‘customer_region’ — {n} record(s) dropped',
+    load: 'Warehouse write timeout — {n} record(s) queued for retry'
+  };
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function formatUptime(sec) {
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return pad2(m) + ':' + pad2(s);
+  }
+
+  function nowStamp() {
+    var d = new Date();
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+
+  function rollingErrorRate() {
+    if (!errorWindow.length) return 0;
+    var sum = errorWindow.reduce(function (a, b) { return a + b; }, 0);
+    return Math.round((sum / errorWindow.length) * 100);
+  }
+
+  function pushErrorTick(isError) {
+    errorWindow.push(isError ? 1 : 0);
+    if (errorWindow.length > 20) errorWindow.shift();
+  }
+
+  function addLog(level, msg) {
+    var line = document.createElement('div');
+    line.className = 'pipeline-log-line';
+    line.innerHTML =
+      '<span class="pipeline-log-time">' + nowStamp() + '</span>' +
+      '<span class="pipeline-log-level ' + level + '">' + level.toUpperCase() + '</span>' +
+      '<span class="pipeline-log-msg">' + msg + '</span>';
+    logEl.appendChild(line);
+    if (logEl.children.length > 40) logEl.removeChild(logEl.firstChild);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function flashNode(stage, cls, duration) {
+    var node = STAGE_NODES[stage];
+    if (!node) return;
+    node.classList.add(cls);
+    setTimeout(function () { node.classList.remove(cls); }, duration);
+  }
+
+  function flyPacket(index, isError, duration) {
+    var p = PACKETS[index];
+    if (!p) return;
+    p.classList.remove('flying', 'erroring');
+    void p.offsetWidth; // restart animation
+    if (isError) p.classList.add('erroring');
+    p.classList.add('flying');
+    setTimeout(function () { p.classList.remove('flying', 'erroring'); }, duration);
+  }
+
+  function renderSpark() {
+    var w = 90, h = 28, pad = 2;
+    var data = throughputHistory.slice(-20);
+    if (data.length < 2) { sparkEl.innerHTML = ''; return; }
+    var max = Math.max.apply(null, data), min = Math.min.apply(null, data);
+    if (max === min) max = min + 1;
+    var stepX = (w - pad * 2) / (data.length - 1);
+    var points = data.map(function (v, i) {
+      var x = pad + i * stepX;
+      var y = pad + (1 - (v - min) / (max - min)) * (h - pad * 2);
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    });
+    var areaPoints = points.join(' ') + ' ' + (pad + (data.length - 1) * stepX).toFixed(1) + ',' + (h - pad) + ' ' + pad + ',' + (h - pad);
+    sparkEl.innerHTML =
+      '<polygon points="' + areaPoints + '" fill="rgba(61,126,255,.14)"></polygon>' +
+      '<polyline points="' + points.join(' ') + '" fill="none" stroke="#3d7eff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>';
+  }
+
+  function setAlert(show, stage) {
+    if (show) {
+      alertText.textContent = 'Error rate above threshold — check the ' + stage.charAt(0).toUpperCase() + stage.slice(1) + ' stage.';
+      alertBox.classList.add('show');
+    } else {
+      alertBox.classList.remove('show');
+    }
+  }
+
+  function tick() {
+    var speedMs = parseInt(speedSelect.value, 10);
+    var batch = 3 + Math.floor(Math.random() * 7); // 3-9 records
+
+    counts.ingest += batch;
+    COUNT_EL.ingest.textContent = counts.ingest;
+    flashNode('ingest', 'active', Math.min(speedMs, 900));
+    flyPacket(0, false, Math.min(speedMs, 900));
+
+    var errorChance = errorInjected ? 0.75 : 0.07;
+    var isError = Math.random() < errorChance;
+    var isWarn = !isError && Math.random() < 0.14;
+
+    var errStages = ['validate', 'transform', 'load'];
+    var errStage = errStages[Math.floor(Math.random() * errStages.length)];
+    var rejected = isError ? 1 + Math.floor(Math.random() * Math.min(3, batch)) : 0;
+    var passed = batch - rejected;
+
+    counts.validate += passed;
+    counts.transform += passed;
+    counts.load += passed;
+    COUNT_EL.validate.textContent = counts.validate;
+    COUNT_EL.transform.textContent = counts.transform;
+    COUNT_EL.load.textContent = counts.load;
+
+    flashNode('validate', 'active', Math.min(speedMs, 900));
+    flashNode('transform', 'active', Math.min(speedMs, 900));
+    flashNode('load', 'active', Math.min(speedMs, 900));
+    flyPacket(1, isError && errStage !== 'load', Math.min(speedMs, 900));
+    flyPacket(2, isError && errStage === 'load', Math.min(speedMs, 900));
+
+    if (isError) {
+      flashNode(errStage, 'erroring', Math.min(speedMs * 1.2, 1100));
+      addLog('error', ERROR_MSGS[errStage].replace('{n}', rejected));
+    } else if (isWarn) {
+      addLog('warn', WARN_MSGS[Math.floor(Math.random() * WARN_MSGS.length)]);
+    } else {
+      addLog('info', INFO_MSGS[Math.floor(Math.random() * INFO_MSGS.length)]);
+    }
+
+    pushErrorTick(isError);
+    var errorRate = rollingErrorRate();
+    statErrorRate.textContent = errorRate + '%';
+    statErrorRate.className = 'inv-stat-num' + (errorRate >= 30 ? ' danger' : errorRate >= 15 ? ' warn' : '');
+    setAlert(errorRate >= 15, errStage);
+
+    var throughputPerSec = Math.round(batch / (speedMs / 1000));
+    throughputHistory.push(throughputPerSec);
+    if (throughputHistory.length > 20) throughputHistory.shift();
+    statThroughput.innerHTML = throughputPerSec + '<span style="font-size:.9rem;color:var(--muted);">/s</span>';
+    statTotal.textContent = counts.load;
+    renderSpark();
+  }
+
+  function scheduleTick() {
+    if (tickTimer) clearInterval(tickTimer);
+    if (!running) return;
+    var speedMs = parseInt(speedSelect.value, 10);
+    tickTimer = setInterval(tick, speedMs);
+  }
+
+  pauseBtn.addEventListener('click', function () {
+    running = !running;
+    pauseBtn.textContent = running ? 'Pause' : 'Resume';
+    pauseBtn.classList.toggle('active', running);
+    document.getElementById('pipelineDot').style.opacity = running ? '1' : '.3';
+    if (running) { scheduleTick(); } else if (tickTimer) { clearInterval(tickTimer); }
+  });
+
+  speedSelect.addEventListener('change', function () {
+    if (running) scheduleTick();
+  });
+
+  injectBtn.addEventListener('click', function () {
+    errorInjected = true;
+    injectBtn.classList.add('active');
+    injectBtn.textContent = 'Injecting…';
+    if (errorInjectTimer) clearTimeout(errorInjectTimer);
+    errorInjectTimer = setTimeout(function () {
+      errorInjected = false;
+      injectBtn.classList.remove('active');
+      injectBtn.textContent = 'Inject Error';
+    }, 4000);
+  });
+
+  uptimeTimer = setInterval(function () {
+    if (!running) return;
+    uptimeSeconds++;
+    statUptime.textContent = formatUptime(uptimeSeconds);
+  }, 1000);
+
+  addLog('info', 'Pipeline started — listening on orders-topic');
+  scheduleTick();
+})();
+</script>
+
+<script>
+// ============================================================
+// LogLens — Athena + Grafana style log analytics demo
+// Sample SQL queries mapped to generated datasets via keyword
+// detection (same pattern as the email classifier). Pure
+// client-side SVG chart rendering. No API calls, no cost.
+// ============================================================
+(function () {
+  var SAMPLES = [
+    {
+      id: 'hourly', label: 'Requests by hour',
+      sql: "SELECT date_trunc('hour', event_time) AS hour,\n       status_code,\n       COUNT(*) AS requests\nFROM logs.access_logs\nWHERE event_time >= now() - interval '24' hour\nGROUP BY 1, 2\nORDER BY 1"
+    },
+    {
+      id: 'errors', label: 'Top error endpoints',
+      sql: "SELECT path, COUNT(*) AS errors\nFROM logs.access_logs\nWHERE status_code >= 500\n  AND event_time >= now() - interval '24' hour\nGROUP BY path\nORDER BY errors DESC\nLIMIT 5"
+    },
+    {
+      id: 'latency', label: 'P95 latency by service',
+      sql: "SELECT service,\n       approx_percentile(duration_ms, 0.95) AS p95_latency_ms\nFROM logs.request_traces\nWHERE event_time >= now() - interval '1' hour\nGROUP BY service\nORDER BY p95_latency_ms DESC"
+    },
+    {
+      id: 'spike', label: '5xx error spike detection',
+      sql: "SELECT date_trunc('minute', event_time) AS minute,\n       COUNT(*) FILTER (WHERE status_code >= 500) AS errors,\n       COUNT(*) AS total\nFROM logs.access_logs\nWHERE event_time >= now() - interval '2' hour\nGROUP BY 1\nORDER BY 1"
+    }
+  ];
+
+  function detectMode(text) {
+    var t = text.toLowerCase();
+    if (t.indexOf('percentile') !== -1 || t.indexOf('p95') !== -1 || t.indexOf('latency') !== -1) return 'latency';
+    if (t.indexOf('minute') !== -1) return 'spike';
+    if (t.indexOf('path') !== -1) return 'errors';
+    return 'hourly';
+  }
+
+  function randRange(min, max) { return min + Math.random() * (max - min); }
+
+  function genHourly() {
+    var labels = [];
+    for (var i = 23; i >= 0; i--) labels.push(i === 0 ? 'now' : '-' + i + 'h');
+    var series = [];
+    for (var i = 0; i < 24; i++) {
+      var wave = 320 + 260 * Math.sin((i / 24) * Math.PI * 1.6 - 0.5);
+      series.push(Math.max(40, Math.round(wave + randRange(-35, 35))));
+    }
+    var tableRows = [];
+    for (var i = 18; i < 24; i++) {
+      var total = series[i];
+      var hasErr = Math.random() < 0.35;
+      var errCount = hasErr ? Math.max(1, Math.round(total * randRange(0.01, 0.04))) : 0;
+      tableRows.push([labels[i], '200', String(total - errCount)]);
+      if (errCount > 0) tableRows.push([labels[i], '500', String(errCount)]);
+    }
+    return {
+      chartType: 'line', title: 'Requests per Hour (last 24h)',
+      xLabels: labels, series: series,
+      columns: ['Hour', 'Status Code', 'Requests'], tableRows: tableRows,
+      meta: { scannedMB: randRange(70, 210).toFixed(1), runtimeMs: Math.round(randRange(260, 680)), costUSD: randRange(0.0003, 0.001) },
+      annotation: null
+    };
+  }
+
+  function genErrors() {
+    var endpoints = ['/api/checkout', '/api/payments/webhook', '/api/search', '/api/upload', '/api/auth/refresh'];
+    var base = [42, 31, 19, 11, 6];
+    var rows = endpoints.map(function (ep, i) {
+      return { label: ep, value: Math.max(1, base[i] + Math.round(randRange(-4, 4))) };
+    });
+    rows.sort(function (a, b) { return b.value - a.value; });
+    rows.forEach(function (r, i) {
+      r.unit = ''; r.flag = i === 0 ? 'danger' : (i === 1 ? 'warn' : null); r.badge = null;
+    });
+    return {
+      chartType: 'bars', title: 'Top Error Endpoints (5xx, last 24h)', barRows: rows,
+      meta: { scannedMB: randRange(70, 210).toFixed(1), runtimeMs: Math.round(randRange(180, 440)), costUSD: randRange(0.0002, 0.0007) },
+      annotation: null
+    };
+  }
+
+  function genLatency() {
+    var services = ['checkout-service', 'payments-service', 'search-service', 'auth-service', 'notifications-service'];
+    var base = [180, 620, 140, 95, 430];
+    var rows = services.map(function (s, i) {
+      return { label: s, value: Math.max(20, base[i] + Math.round(randRange(-30, 30))) };
+    });
+    rows.forEach(function (r) {
+      if (r.value > 600) { r.flag = 'danger'; r.badge = 'SLA'; }
+      else if (r.value > 350) { r.flag = 'warn'; r.badge = 'SLA'; }
+      else { r.flag = null; r.badge = null; }
+      r.unit = 'ms';
+    });
+    rows.sort(function (a, b) { return b.value - a.value; });
+    return {
+      chartType: 'bars', title: 'P95 Latency by Service (last 1h)', barRows: rows,
+      meta: { scannedMB: randRange(30, 90).toFixed(1), runtimeMs: Math.round(randRange(140, 360)), costUSD: randRange(0.0001, 0.0004) },
+      annotation: rows[0].flag ? { text: rows[0].label + ' exceeded its 400ms P95 SLA (' + rows[0].value + 'ms)', critical: rows[0].flag === 'danger' } : null
+    };
+  }
+
+  function genSpike() {
+    var n = 24;
+    var labels = [];
+    for (var i = n - 1; i >= 0; i--) labels.push(i === 0 ? 'now' : '-' + (i * 5) + 'm');
+    var spikeStart = 8 + Math.floor(Math.random() * 8);
+    var spikeLen = 2 + Math.floor(Math.random() * 2);
+    var series = [], totals = [], errCounts = [];
+    for (var i = 0; i < n; i++) {
+      var total = Math.round(180 + randRange(-30, 30));
+      var inSpike = i >= spikeStart && i < spikeStart + spikeLen;
+      var rate = inSpike ? randRange(10, 18) : randRange(0.5, 2);
+      var errs = Math.round(total * rate / 100);
+      series.push(Math.round(rate * 10) / 10);
+      totals.push(total); errCounts.push(errs);
+    }
+    var peakIdx = spikeStart, peakRate = series[spikeStart];
+    for (var i = spikeStart; i < spikeStart + spikeLen; i++) {
+      if (series[i] > peakRate) { peakRate = series[i]; peakIdx = i; }
+    }
+    var tableRows = [];
+    for (var i = Math.max(0, spikeStart - 1); i < Math.min(n, spikeStart + spikeLen + 2); i++) {
+      tableRows.push([labels[i], String(errCounts[i]), String(totals[i]), series[i] + '%']);
+    }
+    return {
+      chartType: 'line', title: '5xx Error Rate (last 2h, 5-min buckets)',
+      xLabels: labels, series: series,
+      columns: ['Time', 'Errors', 'Total', 'Error Rate'], tableRows: tableRows,
+      meta: { scannedMB: randRange(40, 130).toFixed(1), runtimeMs: Math.round(randRange(200, 500)), costUSD: randRange(0.0002, 0.0006) },
+      annotation: { text: 'Anomaly detected — 5xx rate spiked to ' + peakRate + '% at ' + labels[peakIdx], critical: peakRate >= 15 }
+    };
+  }
+
+  var GENERATORS = { hourly: genHourly, errors: genErrors, latency: genLatency, spike: genSpike };
+
+  function esc(s) {
+    var d = document.createElement('div');
+    d.textContent = String(s);
+    return d.innerHTML;
+  }
+
+  function buildLineChart(el, data) {
+    var labels = data.xLabels, series = data.series;
+    var W = 640, H = 200, padL = 34, padR = 10, padT = 10, padB = 20;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var max = Math.max.apply(null, series), min = Math.min.apply(null, series);
+    if (max === min) max = min + 1;
+    var stepX = plotW / (series.length - 1);
+    var pts = series.map(function (v, i) {
+      var x = padL + i * stepX;
+      var y = padT + (1 - (v - min) / (max - min)) * plotH;
+      return { x: x, y: y, v: v };
+    });
+    var linePts = pts.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
+    var areaPts = linePts + ' ' + pts[pts.length - 1].x.toFixed(1) + ',' + (padT + plotH) + ' ' + pts[0].x.toFixed(1) + ',' + (padT + plotH);
+
+    var gridLines = '';
+    for (var g = 0; g <= 3; g++) {
+      var gy = padT + (g / 3) * plotH;
+      gridLines += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (padL + plotW) + '" y2="' + gy.toFixed(1) + '" stroke="rgba(255,255,255,.06)" stroke-width="1"></line>';
+    }
+    var yLabels = '';
+    [max, (max + min) / 2, min].forEach(function (v, idx) {
+      var gy = padT + (idx / 2) * plotH;
+      yLabels += '<text x="2" y="' + (gy + 3).toFixed(1) + '">' + Math.round(v) + '</text>';
+    });
+    var xLabels = '';
+    var tickCount = Math.min(6, labels.length);
+    for (var t = 0; t < tickCount; t++) {
+      var idx = Math.round(t * (labels.length - 1) / (tickCount - 1));
+      xLabels += '<text x="' + pts[idx].x.toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle">' + esc(labels[idx]) + '</text>';
+    }
+    var dots = pts.map(function (p, i) {
+      return '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="2.5" fill="#3d7eff"><title>' + esc(labels[i]) + ': ' + p.v + '</title></circle>';
+    }).join('');
+
+    el.innerHTML = '<svg class="logquery-svg" viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="200" preserveAspectRatio="none">' +
+      gridLines +
+      '<polygon points="' + areaPts + '" fill="rgba(61,126,255,.14)"></polygon>' +
+      '<polyline points="' + linePts + '" fill="none" stroke="#3d7eff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>' +
+      dots + yLabels + xLabels +
+      '</svg>';
+  }
+
+  function buildBarChart(el, rows) {
+    var max = Math.max.apply(null, rows.map(function (r) { return r.value; }));
+    var html = '<div class="logquery-bars">';
+    rows.forEach(function (r) {
+      var pct = Math.max(4, Math.round((r.value / max) * 100));
+      var fillClass = r.flag ? ' ' + r.flag : '';
+      var badge = r.badge ? '<span class="logquery-bar-badge">' + esc(r.badge) + '</span>' : '';
+      html += '<div class="logquery-bar-row">' +
+        '<span class="logquery-bar-label">' + esc(r.label) + '</span>' +
+        '<span class="logquery-bar-track"><span class="logquery-bar-fill' + fillClass + '" style="width:' + pct + '%;"></span></span>' +
+        '<span class="logquery-bar-value">' + r.value + r.unit + badge + '</span>' +
+        '</div>';
+    });
+    html += '</div>';
+    el.innerHTML = html;
+  }
+
+  function buildTable(el, columns, rows) {
+    var thead = '<tr>' + columns.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr>';
+    var tbody = rows.map(function (r) {
+      return '<tr>' + r.map(function (cell, ci) {
+        var cls = '';
+        if (columns[ci] === 'Status Code') cls = cell === '200' ? ' class="status-ok"' : ' class="status-error"';
+        return '<td' + cls + '>' + esc(cell) + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    el.innerHTML = '<div class="logquery-table-wrap"><table class="logquery-table"><thead>' + thead + '</thead><tbody>' + tbody + '</tbody></table></div>';
+  }
+
+  var samplesEl = document.getElementById('logQuerySamples');
+  var inputEl = document.getElementById('logQueryInput');
+  var runBtn = document.getElementById('logQueryRunBtn');
+  var outputEl = document.getElementById('logQueryOutput');
+
+  SAMPLES.forEach(function (s) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'automation-sample';
+    btn.textContent = s.label;
+    btn.addEventListener('click', function () { inputEl.value = s.sql; });
+    samplesEl.appendChild(btn);
+  });
+
+  function renderResults(data) {
+    var html = '<div class="logquery-results show">' +
+      '<div class="logquery-meta">' +
+      '<span>Data scanned: <b>' + data.meta.scannedMB + ' MB</b></span>' +
+      '<span>Runtime: <b>' + data.meta.runtimeMs + ' ms</b></span>' +
+      '<span>Est. cost: <b>$' + data.meta.costUSD.toFixed(4) + '</b></span>' +
+      '</div>' +
+      '<div>' +
+      '<div class="logquery-panel-title">' + esc(data.title) + '</div>' +
+      '<div class="logquery-chart-wrap" id="logQueryChart"></div>' +
+      (data.annotation ? '<div class="logquery-annotation' + (data.annotation.critical ? ' critical' : '') + '"><span class="logquery-annotation-dot"></span>' + esc(data.annotation.text) + '</div>' : '') +
+      '</div>' +
+      (data.tableRows ? '<div id="logQueryTable"></div>' : '') +
+      '</div>';
+    outputEl.innerHTML = html;
+    var chartEl = document.getElementById('logQueryChart');
+    if (data.chartType === 'line') buildLineChart(chartEl, data);
+    else buildBarChart(chartEl, data.barRows);
+    if (data.tableRows) buildTable(document.getElementById('logQueryTable'), data.columns, data.tableRows);
+  }
+
+  function runQuery() {
+    var text = inputEl.value.trim();
+    if (!text) return;
+    var mode = detectMode(text);
+    outputEl.innerHTML = '<div class="automation-processing" style="margin:1.5rem auto;"><span class="automation-spinner"></span>Scanning S3 partitions…</div>';
+    runBtn.disabled = true;
+    setTimeout(function () {
+      renderResults(GENERATORS[mode]());
+      runBtn.disabled = false;
+    }, 500 + Math.random() * 450);
+  }
+
+  runBtn.addEventListener('click', runQuery);
+  inputEl.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') runQuery();
+  });
+
+  inputEl.value = SAMPLES[0].sql;
+  outputEl.innerHTML = '<div class="automation-placeholder" style="margin:1.5rem auto;">Run a query to see results.</div>';
+})();
+</script>
+
+<script>
+// ============================================================
+// Bloom Salon Booking Demo — real multi-step appointment flow
+// Simulated availability, no real booking. Pure client-side.
+// ============================================================
+(function () {
+  var SERVICES = [
+    { id: 'cut', name: 'Signature Haircut & Style', desc: 'Consultation, precision cut and blow-dry finish.', duration: 45, price: 899 },
+    { id: 'color', name: 'Global Colour', desc: 'Full-head colour with ammonia-free formula.', duration: 120, price: 3499 },
+    { id: 'balayage', name: 'Balayage & Highlights', desc: 'Hand-painted dimensional colour, toner included.', duration: 150, price: 5999 },
+    { id: 'mani', name: 'Classic Manicure', desc: 'Shape, soak, cuticle care and polish.', duration: 40, price: 599 },
+    { id: 'facial', name: 'Radiance Facial', desc: 'Vitamin C brightening facial with LED finish.', duration: 60, price: 1799 },
+    { id: 'massage', name: 'Aroma Full Body Massage', desc: '60-minute relaxation massage with essential oils.', duration: 60, price: 2499 }
+  ];
+  var STYLISTS = ['Any Available', 'Riya Mehta', 'Ankita Kulkarni', 'Sana Parekh', 'Neha Verma'];
+  var TIME_SLOTS = ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '12:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30'];
+  var STEP_LABELS = ['Service', 'Date & Time', 'Your Details', 'Confirmed'];
+  var DAY_NAMES = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+
+  var state = { step: 1, service: null, stylist: 'Any Available', dateIdx: null, slot: null, availability: [], name: '', phone: '', email: '' };
+
+  var stepperEl = document.getElementById('bookingStepper');
+  var summaryEl = document.getElementById('bookingSummaryBar');
+  var panelEl = document.getElementById('bookingPanel');
+
+  function esc(s) {
+    var d = document.createElement('div');
+    d.textContent = String(s);
+    return d.innerHTML;
+  }
+
+  function getDays() {
+    var days = [];
+    var today = new Date();
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+      days.push({ label: i === 0 ? 'Today' : DAY_NAMES[d.getDay()], num: d.getDate() });
+    }
+    return days;
+  }
+  var DAYS = getDays();
+
+  function regenerateAvailability() {
+    state.availability = TIME_SLOTS.map(function (t) { return { time: t, available: Math.random() > 0.35 }; });
+    state.slot = null;
+  }
+
+  function goToStep(n) {
+    state.step = n;
+    renderAll();
+  }
+
+  function renderStepper() {
+    var html = '';
+    STEP_LABELS.forEach(function (label, i) {
+      var n = i + 1;
+      var cls = n < state.step ? 'done' : (n === state.step ? 'active' : '');
+      html += '<div class="booking-step ' + cls + '">' +
+        '<div class="booking-step-badge">' + (n < state.step ? '&#10003;' : n) + '</div>' +
+        '<div class="booking-step-label">' + esc(label) + '</div>' +
+        '</div>';
+      if (n < STEP_LABELS.length) html += '<div class="booking-step-line' + (n < state.step ? ' done' : '') + '"></div>';
+    });
+    stepperEl.innerHTML = html;
+  }
+
+  function renderSummaryBar() {
+    if (!state.service || state.step >= 4) { summaryEl.classList.remove('show'); return; }
+    var parts = ['<span>Service: <b>' + esc(state.service.name) + '</b></span>'];
+    if (state.step >= 2 && state.stylist) parts.push('<span>Stylist: <b>' + esc(state.stylist) + '</b></span>');
+    if (state.dateIdx !== null && state.slot) {
+      parts.push('<span>When: <b>' + esc(DAYS[state.dateIdx].label) + ' at ' + esc(state.slot) + '</b></span>');
+    }
+    summaryEl.innerHTML = parts.join('');
+    summaryEl.classList.add('show');
+  }
+
+  function renderServiceStep() {
+    var html = '<div class="booking-panel-title">Choose a Service</div>' +
+      '<div class="booking-panel-sub">Select the treatment you\'d like to book.</div>' +
+      '<div class="booking-service-grid">';
+    SERVICES.forEach(function (s) {
+      var selected = state.service && state.service.id === s.id;
+      html += '<button type="button" class="booking-service-card' + (selected ? ' selected' : '') + '" data-id="' + s.id + '">' +
+        '<span class="booking-service-name">' + esc(s.name) + '</span>' +
+        '<span class="booking-service-desc">' + esc(s.desc) + '</span>' +
+        '<span class="booking-service-meta"><span>' + s.duration + ' min</span><span class="price">&#8377;' + s.price.toLocaleString('en-IN') + '</span></span>' +
+        '</button>';
+    });
+    html += '</div>';
+    panelEl.innerHTML = html;
+    panelEl.querySelectorAll('.booking-service-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        state.service = SERVICES.find(function (s) { return s.id === card.dataset.id; });
+        renderPanel();
+        setTimeout(function () { goToStep(2); }, 320);
+      });
+    });
+  }
+
+  function renderDateTimeStep() {
+    var html = '<div class="booking-panel-title">Pick a Stylist, Date &amp; Time</div>' +
+      '<div class="booking-panel-sub">Availability updates live based on your stylist and date.</div>' +
+      '<div class="booking-field-label">Stylist</div>' +
+      '<div class="booking-chips" id="stylistChips">';
+    STYLISTS.forEach(function (name) {
+      html += '<button type="button" class="booking-chip' + (state.stylist === name ? ' selected' : '') + '" data-name="' + esc(name) + '">' + esc(name) + '</button>';
+    });
+    html += '</div>' +
+      '<div class="booking-field-label">Date</div>' +
+      '<div class="booking-chips" id="dateChips">';
+    DAYS.forEach(function (d, i) {
+      html += '<button type="button" class="booking-chip' + (state.dateIdx === i ? ' selected' : '') + '" data-idx="' + i + '">' + esc(d.label) + '<span class="day-num">' + d.num + '</span></button>';
+    });
+    html += '</div>';
+    if (state.dateIdx === null) {
+      html += '<div class="booking-field-label">Pick a date above to see open times.</div>';
+    } else {
+      html += '<div class="booking-field-label">Available Times</div><div class="booking-slots" id="timeSlots">';
+      state.availability.forEach(function (s) {
+        var cls = s.available ? (state.slot === s.time ? 'selected' : '') : 'unavailable';
+        html += '<button type="button" class="booking-slot ' + cls + '" data-time="' + s.time + '"' + (s.available ? '' : ' disabled') + '>' + s.time + '</button>';
+      });
+      html += '</div>';
+    }
+    html += '<div class="booking-nav">' +
+      '<button class="btn btn-ghost btn-sm" id="dtBack" type="button">Back</button>' +
+      '<button class="btn btn-primary btn-sm" id="dtContinue" type="button"' + (state.slot ? '' : ' disabled') + '><span>Continue</span></button>' +
+      '</div>';
+    panelEl.innerHTML = html;
+
+    panelEl.querySelectorAll('#stylistChips .booking-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        state.stylist = chip.dataset.name;
+        if (state.dateIdx !== null) regenerateAvailability();
+        renderPanel();
+      });
+    });
+    panelEl.querySelectorAll('#dateChips .booking-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        state.dateIdx = parseInt(chip.dataset.idx, 10);
+        regenerateAvailability();
+        renderPanel();
+      });
+    });
+    var slotsEl = document.getElementById('timeSlots');
+    if (slotsEl) {
+      slotsEl.querySelectorAll('.booking-slot:not(.unavailable)').forEach(function (slotBtn) {
+        slotBtn.addEventListener('click', function () {
+          state.slot = slotBtn.dataset.time;
+          renderPanel();
+        });
+      });
+    }
+    document.getElementById('dtBack').addEventListener('click', function () { goToStep(1); });
+    var contBtn = document.getElementById('dtContinue');
+    if (!contBtn.disabled) contBtn.addEventListener('click', function () { goToStep(3); });
+  }
+
+  function renderDetailsStep() {
+    var canConfirm = state.name.trim() && state.phone.trim();
+    var html = '<div class="booking-panel-title">Your Details</div>' +
+      '<div class="booking-panel-sub">We\'ll hold your slot for 10 minutes while you fill this in.</div>' +
+      '<div class="booking-form-grid">' +
+      '<div class="full"><label class="booking-field-label" for="bkName">Full name</label><input class="inv-input" id="bkName" type="text" placeholder="e.g. Priya Sharma" value="' + esc(state.name) + '"></div>' +
+      '<div><label class="booking-field-label" for="bkPhone">Phone</label><input class="inv-input" id="bkPhone" type="tel" placeholder="98765 43210" value="' + esc(state.phone) + '"></div>' +
+      '<div><label class="booking-field-label" for="bkEmail">Email (optional)</label><input class="inv-input" id="bkEmail" type="email" placeholder="you@email.com" value="' + esc(state.email) + '"></div>' +
+      '</div>' +
+      '<div class="booking-nav">' +
+      '<button class="btn btn-ghost btn-sm" id="detBack" type="button">Back</button>' +
+      '<button class="btn btn-primary btn-sm" id="detConfirm" type="button"' + (canConfirm ? '' : ' disabled') + '><span>Confirm Booking</span></button>' +
+      '</div>';
+    panelEl.innerHTML = html;
+
+    var nameEl = document.getElementById('bkName'), phoneEl = document.getElementById('bkPhone'), emailEl = document.getElementById('bkEmail');
+    var confirmBtn = document.getElementById('detConfirm');
+    function syncEnable() {
+      state.name = nameEl.value; state.phone = phoneEl.value; state.email = emailEl.value;
+      confirmBtn.disabled = !(state.name.trim() && state.phone.trim());
+    }
+    nameEl.addEventListener('input', syncEnable);
+    phoneEl.addEventListener('input', syncEnable);
+    emailEl.addEventListener('input', syncEnable);
+
+    document.getElementById('detBack').addEventListener('click', function () { goToStep(2); });
+    confirmBtn.addEventListener('click', function () {
+      confirmBtn.disabled = true;
+      panelEl.querySelector('.booking-nav').insertAdjacentHTML('beforebegin',
+        '<div class="automation-processing" style="margin:.5rem auto;"><span class="automation-spinner"></span>Confirming your appointment…</div>');
+      setTimeout(function () { goToStep(4); }, 700);
+    });
+  }
+
+  function renderConfirmStep() {
+    var day = DAYS[state.dateIdx];
+    var html = '<div class="booking-confirm">' +
+      '<div class="booking-confirm-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div>' +
+      '<div class="booking-panel-title">You\'re Booked!</div>' +
+      '<div class="booking-panel-sub">A confirmation would normally be sent by SMS and email.</div>' +
+      '<div class="booking-confirm-card">' +
+      '<div class="booking-confirm-row"><span>Service</span><span>' + esc(state.service.name) + '</span></div>' +
+      '<div class="booking-confirm-row"><span>Stylist</span><span>' + esc(state.stylist) + '</span></div>' +
+      '<div class="booking-confirm-row"><span>When</span><span>' + esc(day.label) + ' &middot; ' + esc(state.slot) + '</span></div>' +
+      '<div class="booking-confirm-row"><span>Duration</span><span>' + state.service.duration + ' min</span></div>' +
+      '<div class="booking-confirm-row"><span>Total</span><span>&#8377;' + state.service.price.toLocaleString('en-IN') + '</span></div>' +
+      '</div>' +
+      '<div class="booking-confirm-note">This is a demo confirmation &mdash; no real appointment was booked and no message was sent.</div>' +
+      '<div style="margin-top:1.3rem;"><button class="btn btn-ghost btn-sm" id="bookAnother" type="button">Book Another Appointment</button></div>' +
+      '</div>';
+    panelEl.innerHTML = html;
+    document.getElementById('bookAnother').addEventListener('click', function () {
+      state = { step: 1, service: null, stylist: 'Any Available', dateIdx: null, slot: null, availability: [], name: '', phone: '', email: '' };
+      renderAll();
+    });
+  }
+
+  function renderPanel() {
+    if (state.step === 1) renderServiceStep();
+    else if (state.step === 2) renderDateTimeStep();
+    else if (state.step === 3) renderDetailsStep();
+    else renderConfirmStep();
+  }
+
+  function renderAll() {
+    renderStepper();
+    renderSummaryBar();
+    renderPanel();
+  }
+
+  renderAll();
+})();
 </script>
 </body>
 </html>

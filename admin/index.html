@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login — CodeVolt</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="login-page">
+
+<div class="login-wrap">
+  <div class="login-logo">
+    <svg viewBox="0 0 32 32" fill="none" width="36" height="36">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d7eff"/><stop offset="1" stop-color="#46e0ff"/></linearGradient></defs>
+      <path d="M16 5 25.5 10.5V21.5L16 27 6.5 21.5V10.5Z" fill="none" stroke="url(#g)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M18.3 8 11 17.4h4.1L13.5 24 21.2 13.9h-4.2L18.3 8z" fill="url(#g)"/>
+    </svg>
+    <span>CODEVOLT <span class="lt">ADMIN</span></span>
+  </div>
+
+  <form class="login-form" id="loginForm">
+    <h1>Sign in</h1>
+    <p class="login-sub">Admin access only</p>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" required placeholder="admin@codevolt.dev" autocomplete="email">
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" type="password" required placeholder="••••••••" autocomplete="current-password">
+    </div>
+
+    <div class="error-msg hidden" id="errorMsg"></div>
+
+    <button class="btn-save" type="submit" id="loginBtn">Sign in</button>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../assets/supabase-client.js"></script>
+<script>
+  if (!window.sb) {
+    document.getElementById('errorMsg').textContent = 'Supabase is not configured. Update assets/supabase-client.js first.';
+    document.getElementById('errorMsg').classList.remove('hidden');
+    document.getElementById('loginBtn').disabled = true;
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('loginBtn');
+    const err = document.getElementById('errorMsg');
+    btn.textContent = 'Signing in…';
+    btn.disabled = true;
+    err.classList.add('hidden');
+
+    const email    = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    const { error } = await window.sb.auth.signInWithPassword({ email, password });
+    if (error) {
+      err.textContent = error.message;
+      err.classList.remove('hidden');
+      btn.textContent = 'Sign in';
+      btn.disabled = false;
+    } else {
+      window.location.href = 'dashboard.html';
+    }
+  });
+</script>
+</body>
+</html>

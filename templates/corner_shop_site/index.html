@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corner & Co — Your Neighborhood General Store</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="#home" class="nav-logo">CORNER <span>&amp; CO</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <div class="nav-icons">
+      <span class="nav-icon" title="Search"><i class="fas fa-search"></i></span>
+      <span class="nav-icon" title="Cart">
+        <i class="fas fa-basket-shopping"></i>
+        <span class="badge" id="cartBadge">0</span>
+      </span>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <p class="hero-eyebrow"><i class="fas fa-leaf"></i> Koregaon Park, Pune</p>
+        <h1 class="hero-title">Little shop.<br>Big <em>warmth.</em></h1>
+        <p class="hero-desc">Pantry staples, cosy home goods, small-batch snacks and thoughtful gifts — all picked by hand, all from your block. Come in, say hi, stay a while.</p>
+        <div class="hero-buttons">
+          <a href="#shop" class="btn btn-primary">Shop Now</a>
+          <a href="#visit" class="btn btn-outline">Visit Us</a>
+        </div>
+        <div class="hero-meta">
+          <div class="hero-meta-item"><i class="fas fa-star"></i> 4.9 rating &middot; 1,200+ neighbors</div>
+          <div class="hero-meta-item"><i class="fas fa-truck"></i> Same-day delivery nearby</div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-blob blob-1"></div>
+        <div class="hero-blob blob-2"></div>
+        <div class="hero-card card-1">
+          <i class="fas fa-jar"></i>
+          <span>Small-batch honey</span>
+        </div>
+        <div class="hero-card card-2">
+          <i class="fas fa-mug-hot"></i>
+          <span>Local roast coffee</span>
+        </div>
+        <div class="hero-card card-3">
+          <i class="fas fa-gift"></i>
+          <span>Wrapped &amp; ready</span>
+        </div>
+        <div class="hero-pattern"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section" id="categories">
+    <div class="section-header reveal">
+      <span class="section-label">Browse</span>
+      <h2 class="section-title">Featured <em>Categories</em></h2>
+      <p class="section-sub">Everything a good neighborhood shop should carry, curated with care.</p>
+    </div>
+    <div class="categories-grid">
+      <div class="category-card reveal" style="transition-delay:0.05s">
+        <div class="category-icon"><i class="fas fa-basket-shopping"></i></div>
+        <h3>Pantry</h3>
+        <p>Grains, spices, oils and everyday staples from small Indian producers.</p>
+      </div>
+      <div class="category-card reveal" style="transition-delay:0.1s">
+        <div class="category-icon"><i class="fas fa-house"></i></div>
+        <h3>Home &amp; Living</h3>
+        <p>Candles, linens, ceramics and little touches that make a house feel lived-in.</p>
+      </div>
+      <div class="category-card reveal" style="transition-delay:0.15s">
+        <div class="category-icon"><i class="fas fa-spa"></i></div>
+        <h3>Self-Care</h3>
+        <p>Soaps, balms and bath goods made in small batches, close to home.</p>
+      </div>
+      <div class="category-card reveal" style="transition-delay:0.2s">
+        <div class="category-icon"><i class="fas fa-gift"></i></div>
+        <h3>Gifting</h3>
+        <p>Pre-wrapped hampers and pick-your-own bundles for any occasion.</p>
+      </div>
+      <div class="category-card reveal" style="transition-delay:0.25s">
+        <div class="category-icon"><i class="fas fa-cookie-bite"></i></div>
+        <h3>Snacks &amp; Drinks</h3>
+        <p>Local roasts, teas, chips and treats you won't find at the supermarket.</p>
+      </div>
+      <div class="category-card reveal" style="transition-delay:0.3s">
+        <div class="category-icon"><i class="fas fa-pen-nib"></i></div>
+        <h3>Stationery</h3>
+        <p>Notebooks, cards and desk bits for the paper-lovers among us.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEST SELLERS -->
+  <section class="section section-alt" id="shop">
+    <div class="section-header reveal">
+      <span class="section-label">Loved by Regulars</span>
+      <h2 class="section-title">Best <em>Sellers</em></h2>
+      <p class="section-sub">The stuff that flies off our shelves — restocked weekly.</p>
+    </div>
+    <div class="products-grid" id="productsGrid">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- WHY SHOP WITH US -->
+  <section class="section" id="about">
+    <div class="section-header reveal">
+      <span class="section-label">The Corner & Co Way</span>
+      <h2 class="section-title">Why Shop <em>With Us</em></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal" style="transition-delay:0.05s">
+        <div class="feature-icon"><i class="fas fa-bicycle"></i></div>
+        <h3>Same-day local delivery</h3>
+        <p>Order by 4pm and it's on your doorstep by evening, anywhere within Koregaon Park &amp; Kalyani Nagar.</p>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:0.1s">
+        <div class="feature-icon"><i class="fas fa-seedling"></i></div>
+        <h3>Curated small-batch brands</h3>
+        <p>We visit every maker ourselves. If it's on our shelf, someone we trust made it by hand.</p>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:0.15s">
+        <div class="feature-icon"><i class="fas fa-rotate-left"></i></div>
+        <h3>Easy returns</h3>
+        <p>Not quite right? Bring it back within 7 days, no questions, no receipt-hunting.</p>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:0.2s">
+        <div class="feature-icon"><i class="fas fa-heart"></i></div>
+        <h3>Loyalty rewards</h3>
+        <p>Every ₹500 spent earns a stamp. Fill a card, get ₹250 off your next basket.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section section-alt" id="testimonials">
+    <div class="section-header reveal">
+      <span class="section-label">Kind Words</span>
+      <h2 class="section-title">From Our <em>Neighbors</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal" style="transition-delay:0.05s">
+        <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="testimonial-quote">"I stop by every morning for the filter coffee beans alone. The staff remembers my order — it feels like family, not a shop."</p>
+        <div class="testimonial-author">
+          <div class="avatar-circle">RA</div>
+          <div>
+            <p class="author-name">Riya Apte</p>
+            <p class="author-role">Regular since 2023</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:0.1s">
+        <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="testimonial-quote">"Ordered a last-minute gift hamper and it arrived beautifully wrapped in two hours. Saved me completely."</p>
+        <div class="testimonial-author">
+          <div class="avatar-circle">SK</div>
+          <div>
+            <p class="author-name">Sameer Kulkarni</p>
+            <p class="author-role">Kalyani Nagar</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:0.15s">
+        <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="testimonial-quote">"Corner & Co is the reason I stopped ordering candles online. The scent selection is better, and I get to smell before I buy."</p>
+        <div class="testimonial-author">
+          <div class="avatar-circle">MP</div>
+          <div>
+            <p class="author-name">Meera Pillai</p>
+            <p class="author-role">Regular since 2022</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="newsletter-inner reveal">
+      <h2>Get the weekly shelf update</h2>
+      <p>New arrivals, restocks and the odd discount code — straight to your inbox, once a week, no spam.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" id="newsletterEmail" placeholder="you@email.com" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="newsletter-confirm" id="newsletterConfirm">Thanks! Check your inbox for a welcome note. 🎉</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="visit">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="footer-logo">CORNER <span>&amp; CO</span></a>
+        <p>A neighborhood general store on North Main Road, bringing you pantry staples, home goods and small-batch finds since 2019.</p>
+        <div class="footer-social">
+          <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" title="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#visit">Visit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Shop Hours</h4>
+        <ul class="hours-list">
+          <li><span>Mon – Sat</span><span>8:00 AM – 9:00 PM</span></li>
+          <li><span>Sunday</span><span>9:00 AM – 6:00 PM</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Find Us</h4>
+        <ul>
+          <li><i class="fas fa-location-dot"></i> 14 North Main Road, Koregaon Park, Pune 411001</li>
+          <li><i class="fas fa-phone"></i> <a href="tel:+912026001122">+91 20 2600 1122</a></li>
+          <li><i class="fas fa-envelope"></i> <a href="mailto:hello@cornerandco.in">hello@cornerandco.in</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Corner & Co. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
